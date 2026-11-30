@@ -7,6 +7,8 @@ const PATH := "user://settings.json"
 const DEFAULTS := {
 	"reduce_motion": false,
 	"fullscreen": false,
+	"music_volume": 0.8,
+	"sfx_volume": 0.9,
 }
 
 var values: Dictionary = DEFAULTS.duplicate()

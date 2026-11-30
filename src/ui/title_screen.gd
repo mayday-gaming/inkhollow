@@ -10,6 +10,14 @@ var _ui: Control
 
 func _ready() -> void:
 	var def := Data.area(GameState.START_AREA)
+	GameState.slot = -1
+	TimeOfDay.running = false
+	TimeOfDay.set_time(0.71)
+	Weather.force("clear", true)
+	Weather.wetness = 0.0
+	Weather.cold = 0.0
+	Weather.rainbow = 0.0
+	AudioDirector.play_theme(GameState.START_AREA, true)
 	var art := str(def.art)
 	var sky := PaintedSky.new()
 	add_child(sky)
@@ -24,6 +32,8 @@ func _ready() -> void:
 	add_child(parallax)
 	parallax.build(def.parallax, art, float(def.camera.rest_y))
 	parallax.camera = _cam
+	var tod := TimeOfDay.sample()
+	parallax.set_atmosphere(tod.haze, tod.haze_amount, Color.WHITE, 0.0)
 
 	var motes := Motes.new()
 	motes.camera = _cam
@@ -156,7 +166,9 @@ func _pick_slot(i: int, used: bool) -> void:
 
 func _show_options() -> void:
 	_clear()
-	var first := MenuFactory.toggle(_menu, Data.text("options.reduce_motion"), "reduce_motion")
+	var first := MenuFactory.slider(_menu, Data.text("options.music"), "music_volume")
+	MenuFactory.slider(_menu, Data.text("options.sfx"), "sfx_volume")
+	MenuFactory.toggle(_menu, Data.text("options.reduce_motion"), "reduce_motion")
 	MenuFactory.toggle(_menu, Data.text("options.fullscreen"), "fullscreen")
 	MenuFactory.button(_menu, Data.text("title.back"), _show_main)
 	first.grab_focus()

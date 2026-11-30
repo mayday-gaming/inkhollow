@@ -18,6 +18,10 @@ Settings="*res://src/autoload/settings.gd"
 InputHub="*res://src/autoload/input_hub.gd"
 GameState="*res://src/autoload/game_state.gd"
 SaveSystem="*res://src/autoload/save_system.gd"
+TimeOfDay="*res://src/autoload/time_of_day.gd"
+Weather="*res://src/autoload/weather.gd"
+FxPool="*res://src/autoload/fx_pool.gd"
+AudioDirector="*res://src/autoload/audio_director.gd"
 SceneRouter="*res://src/autoload/scene_router.gd"
 
 [display]
@@ -43,3 +47,10 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=1
 environment/defaults/default_clear_color=Color(0.07, 0.05, 0.09, 1)
+
+[shader_globals]
+
+wind_strength={
+"type": "float",
+"value": 0.0
+}

@@ -9,49 +9,500 @@
 	},
 	"camera": {
 		"rest_y": 450,
-		"limits": { "left": 0, "right": 4800, "top": -1600, "bottom": 860 }
+		"limits": {
+			"left": 0,
+			"right": 5600,
+			"top": -1600,
+			"bottom": 860
+		}
 	},
 	"sky": {
 		"texture": "sky.png",
-		"sun": [820, 330],
+		"sun": [
+			820,
+			330
+		],
 		"sun_color": "#ffdcae"
 	},
 	"parallax": [
-		{ "id": "islands", "texture": "islands.png", "scroll": [0.06, 0.03], "screen_y": 30, "z": -90 },
-		{ "id": "mountains", "texture": "mountains.png", "scroll": [0.14, 0.07], "screen_y": 175, "z": -80 },
-		{ "id": "hills", "texture": "hills.png", "scroll": [0.26, 0.13], "screen_y": 300, "z": -70 },
-		{ "id": "forest_far", "texture": "forest_far.png", "scroll": [0.42, 0.25], "screen_y": 300, "z": -60 },
-		{ "id": "forest_near", "texture": "forest_near.png", "scroll": [0.66, 0.45], "screen_y": 170, "z": -50 },
-		{ "id": "foreground", "texture": "foreground.png", "scroll": [1.35, 0.0], "screen_y": 560, "z": 60,
-		  "shader": "wind_sway", "shader_params": { "strength": 0.006, "speed": 1.1, "frequency": 9.0 } }
+		{
+			"id": "islands",
+			"texture": "islands.png",
+			"scroll": [
+				0.06,
+				0.03
+			],
+			"screen_y": 30,
+			"z": -90
+		},
+		{
+			"id": "mountains",
+			"texture": "mountains.png",
+			"scroll": [
+				0.14,
+				0.07
+			],
+			"screen_y": 175,
+			"z": -80
+		},
+		{
+			"id": "hills",
+			"texture": "hills.png",
+			"scroll": [
+				0.26,
+				0.13
+			],
+			"screen_y": 300,
+			"z": -70
+		},
+		{
+			"id": "fog_far",
+			"texture": "res://assets/art/fx/fog.png",
+			"fog": true,
+			"scroll": [
+				0.34,
+				0.18
+			],
+			"screen_y": 300,
+			"z": -66,
+			"scale": [
+				2.2,
+				1.3
+			],
+			"opacity": 0.85,
+			"drift": 0.003
+		},
+		{
+			"id": "forest_far",
+			"texture": "forest_far.png",
+			"scroll": [
+				0.42,
+				0.25
+			],
+			"screen_y": 300,
+			"z": -60
+		},
+		{
+			"id": "fog_mid",
+			"texture": "res://assets/art/fx/fog.png",
+			"fog": true,
+			"scroll": [
+				0.55,
+				0.35
+			],
+			"screen_y": 360,
+			"z": -55,
+			"scale": [
+				1.8,
+				1.2
+			],
+			"opacity": 0.75,
+			"drift": 0.005
+		},
+		{
+			"id": "forest_near",
+			"texture": "forest_near.png",
+			"scroll": [
+				0.66,
+				0.45
+			],
+			"screen_y": 170,
+			"z": -50
+		},
+		{
+			"id": "fog_ground",
+			"texture": "res://assets/art/fx/fog.png",
+			"fog": true,
+			"scroll": [
+				1.12,
+				0.0
+			],
+			"screen_y": 470,
+			"z": 8,
+			"scale": [
+				1.6,
+				1.0
+			],
+			"opacity": 0.45,
+			"drift": 0.008
+		},
+		{
+			"id": "foreground",
+			"texture": "foreground.png",
+			"scroll": [
+				1.35,
+				0.0
+			],
+			"screen_y": 560,
+			"z": 60,
+			"sway": 0.006
+		}
 	],
-	"spawn": [260, 600],
+	"spawn": [
+		260,
+		600
+	],
 	"kill_y": 1100,
-	"walls": [0, 4800],
+	"walls": [
+		0,
+		5600
+	],
 	"ground": [
-		[-400, 600], [0, 600], [700, 606], [900, 596], [1150, 560], [1300, 562],
-		[1360, 616], [1420, 662], [1540, 662], [1600, 616], [1660, 566], [1900, 566],
-		[2180, 560], [2200, 560], [2206, 390], [2240, 384], [2700, 380], [3000, 388],
-		[3300, 370], [3600, 300], [3900, 250], [4300, 246], [4450, 300], [4800, 330], [5200, 330]
+		[
+			-400,
+			600
+		],
+		[
+			0,
+			600
+		],
+		[
+			700,
+			606
+		],
+		[
+			900,
+			596
+		],
+		[
+			1150,
+			560
+		],
+		[
+			1300,
+			562
+		],
+		[
+			1360,
+			616
+		],
+		[
+			1420,
+			662
+		],
+		[
+			1540,
+			662
+		],
+		[
+			1600,
+			616
+		],
+		[
+			1660,
+			566
+		],
+		[
+			1900,
+			566
+		],
+		[
+			2180,
+			560
+		],
+		[
+			2200,
+			560
+		],
+		[
+			2206,
+			390
+		],
+		[
+			2240,
+			384
+		],
+		[
+			2700,
+			380
+		],
+		[
+			3000,
+			388
+		],
+		[
+			3300,
+			370
+		],
+		[
+			3600,
+			300
+		],
+		[
+			3900,
+			250
+		],
+		[
+			4300,
+			246
+		],
+		[
+			4450,
+			300
+		],
+		[
+			4540,
+			332
+		],
+		[
+			4580,
+			350
+		],
+		[
+			4596,
+			470
+		],
+		[
+			4964,
+			470
+		],
+		[
+			4980,
+			352
+		],
+		[
+			5020,
+			330
+		],
+		[
+			5600,
+			330
+		],
+		[
+			5900,
+			330
+		]
 	],
 	"water": [
-		{ "from": 1350, "to": 1610, "surface": 636, "bottom": 704 }
+		{
+			"from": 1350,
+			"to": 1610,
+			"surface": 636,
+			"bottom": 704
+		},
+		{
+			"from": 4578,
+			"to": 4985,
+			"surface": 362,
+			"bottom": 470,
+			"deep": true,
+			"freezable": true,
+			"respawn": [
+				4500,
+				318
+			]
+		}
 	],
 	"ledges": [
-		[1480, 540, 170], [2060, 452, 160], [1880, 352, 180], [2110, 268, 190],
-		[2930, 230, 200], [3170, 165, 170], [3420, 120, 160]
+		[
+			1480,
+			540,
+			170,
+			"do5"
+		],
+		[
+			1380,
+			470,
+			110,
+			"mi5"
+		],
+		[
+			1590,
+			430,
+			110,
+			"sol5"
+		],
+		[
+			2060,
+			452,
+			160
+		],
+		[
+			1880,
+			352,
+			180
+		],
+		[
+			2110,
+			268,
+			190
+		],
+		[
+			2930,
+			230,
+			200
+		],
+		[
+			3170,
+			165,
+			170
+		],
+		[
+			3420,
+			120,
+			160
+		],
+		[
+			3640,
+			-150,
+			140
+		]
 	],
-	"mushrooms": [ { "x": 1985 }, { "x": 2840, "scale": 0.9 } ],
-	"vines": [ { "x": 2192, "top": 392, "bottom": 560, "wall_side": 1 } ],
-	"checkpoints": [ { "id": "inizio", "x": 520 }, { "id": "pianoro", "x": 2620 }, { "id": "belvedere", "x": 3990 } ],
-	"tufts": [180, 430, 780, 1050, 1250, 1720, 2350, 2500, 2780, 3080, 3350, 3700, 4080, 4520, 4650],
-	"props": [ { "texture": "lone_tree.png", "x": 4210, "z": -2, "offset_y": 6 } ],
+	"mushrooms": [
+		{
+			"x": 1985
+		},
+		{
+			"x": 2840,
+			"scale": 0.9
+		}
+	],
+	"vines": [
+		{
+			"x": 2192,
+			"top": 392,
+			"bottom": 560,
+			"wall_side": 1
+		}
+	],
+	"checkpoints": [
+		{
+			"id": "inizio",
+			"x": 520
+		},
+		{
+			"id": "pianoro",
+			"x": 2620
+		},
+		{
+			"id": "belvedere",
+			"x": 3990
+		}
+	],
+	"tufts": [
+		180,
+		430,
+		780,
+		1050,
+		1250,
+		1720,
+		2350,
+		2500,
+		2780,
+		3080,
+		3350,
+		3700,
+		4080,
+		4520,
+		4650,
+		5100,
+		5300,
+		5480
+	],
+	"props": [
+		{
+			"texture": "lone_tree.png",
+			"x": 4210,
+			"z": -2,
+			"offset_y": 6
+		}
+	],
 	"camera_zones": [
-		{ "id": "ruscello", "from": 1330, "to": 1640, "zoom": 1.07, "offset": [0, 10], "speed": 0.8 },
-		{ "id": "collina", "from": 3880, "to": 4360, "zoom": 0.92, "offset": [0, -30], "speed": 0.6 }
+		{
+			"id": "ruscello",
+			"from": 1330,
+			"to": 1640,
+			"zoom": 1.07,
+			"offset": [
+				0,
+				10
+			],
+			"speed": 0.8
+		},
+		{
+			"id": "collina",
+			"from": 3880,
+			"to": 4360,
+			"zoom": 0.92,
+			"offset": [
+				0,
+				-30
+			],
+			"speed": 0.6
+		},
+		{
+			"id": "riva",
+			"from": 5040,
+			"to": 5600,
+			"zoom": 0.95,
+			"offset": [
+				0,
+				-20
+			],
+			"speed": 0.6
+		}
 	],
 	"belvedere": {
-		"from": 3960, "to": 4280,
-		"surprise": { "id": "finestra_accesa", "layer": "islands", "window": [521, 102] }
-	}
+		"from": 3960,
+		"to": 4280,
+		"surprise": {
+			"id": "finestra_accesa",
+			"layer": "islands",
+			"window": [
+				521,
+				102
+			]
+		}
+	},
+	"sprouts": [
+		{
+			"x": 3480,
+			"scale": 1.6
+		}
+	],
+	"lanterns": [
+		600,
+		2560,
+		3920,
+		5150
+	],
+	"notes": [
+		{
+			"id": "nota_pioggia",
+			"x": 3640,
+			"y": -200
+		},
+		{
+			"id": "nota_riva",
+			"x": 5400,
+			"y": 280
+		}
+	],
+	"shy_spots": [
+		1180,
+		2950,
+		4150
+	],
+	"fireflies": {
+		"from": 1300,
+		"to": 1700,
+		"top": 500,
+		"bottom": 620
+	},
+	"song": {
+		"sequence": [
+			"do5",
+			"mi5",
+			"sol5"
+		],
+		"flag": "ruscello_canterino"
+	},
+	"sounds": [
+		{
+			"stream": "stream",
+			"x": 1480,
+			"y": 640,
+			"volume": -3
+		}
+	]
 }

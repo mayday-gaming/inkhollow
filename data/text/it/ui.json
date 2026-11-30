@@ -21,20 +21,55 @@
 		"resume": "Riprendi",
 		"save": "Annota la storia",
 		"saved": "Annotata.",
-		"to_title": "Torna alla copertina"
+		"to_title": "Torna alla copertina",
+		"options": "Opzioni",
+		"lab": "Laboratorio",
+		"back": "Indietro"
 	},
 	"options": {
 		"reduce_motion": "Movimenti di camera ridotti",
-		"fullscreen": "Schermo intero"
+		"fullscreen": "Schermo intero",
+		"music": "Musica",
+		"sfx": "Effetti",
+		"title": "Opzioni"
 	},
 	"toast": {
 		"autosave": "La storia è stata annotata.",
-		"checkpoint": "Una pietra-segnalibro: da qui la fiaba potrà ripartire."
+		"checkpoint": "Una pietra-segnalibro: da qui la fiaba potrà ripartire.",
+		"note": "Una nota della melodia nascosta (%d/%d)",
+		"song": "Il ruscello ha imparato una canzone.",
+		"pond": "L'acqua del laghetto è troppo fonda… la fiaba riprova dalla riva."
 	},
 	"misc": {
 		"rotate": "Gira il telefono:\nle fiabe si leggono in orizzontale."
 	},
 	"areas": {
 		"primalba": "Bosco di Primalba"
+	},
+	"lab": {
+		"heading": "Laboratorio",
+		"subtitle": "per provare ore e meteo",
+		"time": "Ora del giorno",
+		"weather": "Meteo",
+		"times": {
+			"alba": 0.27,
+			"giorno": 0.45,
+			"tramonto": 0.71,
+			"notte": 0.95
+		},
+		"weathers": {
+			"clear": "Sereno",
+			"rain": "Pioggia",
+			"wind": "Vento",
+			"fog": "Nebbia",
+			"snow": "Neve"
+		},
+		"time_names": {
+			"alba": "Alba",
+			"giorno": "Giorno",
+			"tramonto": "Tramonto",
+			"notte": "Notte"
+		},
+		"speed": "Tempo veloce"
 	}
 }

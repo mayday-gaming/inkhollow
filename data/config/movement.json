@@ -22,5 +22,11 @@
 	"bounce_velocity_held": 1180,
 	"water_speed_scale": 0.6,
 	"touch_run_delay": 0.6,
-	"stick_run_threshold": 0.85
+	"stick_run_threshold": 0.85,
+	"slide_friction": 420,
+	"ice_grip": 0.22,
+	"glide_min_wind": 0.25,
+	"glide_gravity_scale": 0.16,
+	"glide_max_fall": 110,
+	"glide_push": 260
 }

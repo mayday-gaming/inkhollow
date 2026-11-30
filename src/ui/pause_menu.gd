@@ -1,10 +1,12 @@
 class_name PauseMenu
 extends CanvasLayer
 ## Pausa: la scena si ferma sotto un velo e la storia "attende".
+## Pagine: principale, Opzioni (volumi e accessibilità), Laboratorio (ora e meteo).
 
 var world: World
-var _panel: Control
-var _first: Button
+var _box: VBoxContainer
+var _heading: Label
+var _sub: Label
 var _save_button: Button
 
 
@@ -12,43 +14,42 @@ func _ready() -> void:
 	layer = 60
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
-	_panel = Control.new()
-	_panel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_panel)
+	var panel := Control.new()
+	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(panel)
 	var veil := ColorRect.new()
-	veil.color = Color(0.1, 0.05, 0.12, 0.62)
+	veil.color = Color(0.1, 0.05, 0.12, 0.66)
 	veil.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_panel.add_child(veil)
+	panel.add_child(veil)
 
-	var box := VBoxContainer.new()
-	box.custom_minimum_size = Vector2(620, 0)
-	box.position = Vector2(330, 150)
-	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", 4)
-	_panel.add_child(box)
-
-	var heading := Label.new()
-	heading.text = Data.text("pause.heading")
-	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	heading.add_theme_font_override("font", UiTheme.serif_italic(600))
-	heading.add_theme_font_size_override("font_size", 56)
-	box.add_child(heading)
+	var outer := VBoxContainer.new()
+	outer.position = Vector2(240, 96)
+	outer.custom_minimum_size = Vector2(800, 0)
+	outer.add_theme_constant_override("separation", 4)
+	panel.add_child(outer)
+	_heading = Label.new()
+	_heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_heading.add_theme_font_override("font", UiTheme.serif_italic(600))
+	_heading.add_theme_font_size_override("font_size", 56)
+	outer.add_child(_heading)
+	_sub = Label.new()
+	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_sub.add_theme_font_override("font", UiTheme.serif_italic(500))
+	_sub.add_theme_font_size_override("font_size", 24)
+	_sub.modulate.a = 0.75
+	outer.add_child(_sub)
 	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 18)
-	box.add_child(spacer)
-
-	_first = MenuFactory.button(box, Data.text("pause.resume"), close)
-	_save_button = MenuFactory.button(box, Data.text("pause.save"), _save)
-	MenuFactory.toggle(box, Data.text("options.reduce_motion"), "reduce_motion")
-	MenuFactory.toggle(box, Data.text("options.fullscreen"), "fullscreen")
-	MenuFactory.button(box, Data.text("pause.to_title"), _to_title)
+	spacer.custom_minimum_size = Vector2(0, 14)
+	outer.add_child(spacer)
+	_box = VBoxContainer.new()
+	_box.add_theme_constant_override("separation", 4)
+	outer.add_child(_box)
 
 
 func open() -> void:
 	visible = true
-	_save_button.text = Data.text("pause.save")
 	get_tree().paused = true
-	_first.grab_focus()
+	_show_main()
 
 
 func close() -> void:
@@ -60,6 +61,72 @@ func _unhandled_input(event: InputEvent) -> void:
 	if visible and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
 		get_viewport().set_input_as_handled()
 		close()
+
+
+func _page(heading: String, sub := "") -> void:
+	_heading.text = heading
+	_sub.text = sub
+	_sub.visible = sub != ""
+	for c in _box.get_children():
+		_box.remove_child(c)
+		c.queue_free()
+
+
+func _show_main() -> void:
+	_page(Data.text("pause.heading"))
+	var first := MenuFactory.button(_box, Data.text("pause.resume"), close)
+	_save_button = MenuFactory.button(_box, Data.text("pause.save"), _save)
+	MenuFactory.button(_box, Data.text("pause.options"), _show_options)
+	MenuFactory.button(_box, Data.text("pause.lab"), _show_lab)
+	MenuFactory.button(_box, Data.text("pause.to_title"), _to_title)
+	first.grab_focus()
+
+
+func _show_options() -> void:
+	_page(Data.text("options.title"))
+	var first := MenuFactory.slider(_box, Data.text("options.music"), "music_volume")
+	MenuFactory.slider(_box, Data.text("options.sfx"), "sfx_volume")
+	MenuFactory.toggle(_box, Data.text("options.reduce_motion"), "reduce_motion")
+	MenuFactory.toggle(_box, Data.text("options.fullscreen"), "fullscreen")
+	MenuFactory.button(_box, Data.text("pause.back"), _show_main)
+	first.grab_focus()
+
+
+func _show_lab() -> void:
+	_page(Data.text("lab.heading"), Data.text("lab.subtitle"))
+	var times: Dictionary = Data.load_json("res://data/text/it/ui.json").lab.times
+	var names: Dictionary = Data.load_json("res://data/text/it/ui.json").lab.time_names
+	var time_items := []
+	for k in times:
+		time_items.append([times[k], names[k]])
+	var first: Array[Button] = MenuFactory.chips(_box, Data.text("lab.time"), time_items, _pick_time)
+	var weathers: Dictionary = Data.load_json("res://data/text/it/ui.json").lab.weathers
+	var weather_items := []
+	for k in Weather.KINDS:
+		weather_items.append([k, weathers[k]])
+	MenuFactory.chips(_box, Data.text("lab.weather"), weather_items, _pick_weather)
+	var spacer := Control.new()
+	spacer.custom_minimum_size = Vector2(0, 10)
+	_box.add_child(spacer)
+	var fast := CheckButton.new()
+	fast.text = Data.text("lab.speed")
+	fast.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	fast.button_pressed = TimeOfDay.speed > 1.0
+	fast.toggled.connect(func(on: bool) -> void: TimeOfDay.speed = 12.0 if on else 1.0)
+	_box.add_child(fast)
+	MenuFactory.button(_box, Data.text("pause.back"), _show_main)
+	first[0].grab_focus()
+
+
+func _pick_time(t: float) -> void:
+	TimeOfDay.set_time(t)
+
+
+func _pick_weather(k: String) -> void:
+	Weather.force(k, true)
+	if k == "clear":
+		Weather.wetness = 0.0
+		Weather.cold = 0.0
 
 
 func _save() -> void:

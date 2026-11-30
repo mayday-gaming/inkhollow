@@ -80,4 +80,30 @@ static func build() -> Theme:
 		focus.set_corner_radius_all(22)
 		focus.draw_center = true
 		t.set_stylebox("focus", type, focus)
+	# Cursori dei volumi: binario sottile e pomello caldo.
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(1, 0.9, 0.8, 0.25)
+	track.content_margin_top = 3
+	track.content_margin_bottom = 3
+	track.set_corner_radius_all(3)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = ACCENT
+	fill.content_margin_top = 3
+	fill.content_margin_bottom = 3
+	fill.set_corner_radius_all(3)
+	t.set_stylebox("slider", "HSlider", track)
+	t.set_stylebox("grabber_area", "HSlider", fill)
+	t.set_stylebox("grabber_area_highlight", "HSlider", fill)
+	var knob := _knob(Color("#fff3e6"))
+	t.set_icon("grabber", "HSlider", knob)
+	t.set_icon("grabber_highlight", "HSlider", _knob(ACCENT))
 	return t
+
+
+static func _knob(c: Color) -> Texture2D:
+	var img := Image.create(24, 24, false, Image.FORMAT_RGBA8)
+	for y in 24:
+		for x in 24:
+			var d := Vector2(x - 11.5, y - 11.5).length()
+			img.set_pixel(x, y, Color(c.r, c.g, c.b, clampf(10.5 - d, 0.0, 1.0)))
+	return ImageTexture.create_from_image(img)

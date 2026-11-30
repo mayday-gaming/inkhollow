@@ -49,6 +49,7 @@ func _physics_process(_delta: float) -> void:
 func _start_panorama() -> void:
 	_panorama = true
 	world.set_ui_hidden("panorama", true)
+	AudioDirector.panorama = true
 	if surprise and not surprise.seen():
 		surprise.play()
 	else:
@@ -57,6 +58,7 @@ func _start_panorama() -> void:
 
 func _end_panorama() -> void:
 	_panorama = false
+	AudioDirector.panorama = false
 	world.camera.pop_override("panorama")
 	world.set_ui_hidden("panorama", false)
 

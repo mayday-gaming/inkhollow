@@ -8,6 +8,9 @@ var def: Dictionary
 var art: String
 var ground: PackedVector2Array
 var checkpoints: Array[Checkpoint] = []
+var grass_lines: Array[Line2D] = []
+var tufts: Array[Sprite2D] = []
+var ledge_sprites: Array[Sprite2D] = []
 
 
 func _init(p_world: World, p_def: Dictionary) -> void:
@@ -32,13 +35,28 @@ func build(level: Node2D) -> void:
 	_build_ground(level)
 	_build_walls(level)
 	for l in def.get("ledges", []):
-		_ledge(level, float(l[0]), float(l[1]), float(l[2]))
+		_ledge(level, float(l[0]), float(l[1]), float(l[2]), str(l[3]) if l.size() > 3 else "")
 	for m in def.get("mushrooms", []):
 		var mush := Mushroom.new()
 		mush.art_path = art
 		mush.position = Vector2(float(m.x), ground_y(float(m.x)) + 4.0)
 		mush.scale = Vector2.ONE * float(m.get("scale", 1.0))
 		level.add_child(mush)
+	for sp in def.get("sprouts", []):
+		var sprout := Mushroom.new()
+		sprout.art_path = art
+		sprout.grows_with_rain = true
+		sprout.max_scale = float(sp.get("scale", 1.4))
+		sprout.position = Vector2(float(sp.x), ground_y(float(sp.x)) + 4.0)
+		level.add_child(sprout)
+	for x in def.get("lanterns", []):
+		var lantern := LanternPost.new()
+		level.add_child(lantern)
+		lantern.setup(float(x), ground_y(float(x)), art)
+	for n in def.get("notes", []):
+		var note := MelodyNote.new()
+		level.add_child(note)
+		note.setup(n)
 	for v in def.get("vines", []):
 		var vine := Vine.new()
 		level.add_child(vine)
@@ -61,6 +79,29 @@ func build(level: Node2D) -> void:
 		s.position = Vector2(float(p.x), ground_y(float(p.x)) + float(p.get("offset_y", 0)))
 		s.z_index = int(p.get("z", -1))
 		level.add_child(s)
+
+
+## Creature e presenze che hanno bisogno del protagonista già in scena.
+func build_life(level: Node2D) -> void:
+	for x in def.get("shy_spots", []):
+		var wisp := FogWisp.new()
+		level.add_child(wisp)
+		wisp.setup(Vector2(float(x), ground_y(float(x)) - 110.0), world.player)
+	if def.has("fireflies"):
+		var ff := Fireflies.new()
+		level.add_child(ff)
+		ff.setup(def.fireflies, world)
+	for snd in def.get("sounds", []):
+		var p := AudioStreamPlayer2D.new()
+		var stream: AudioStreamOggVorbis = load("res://assets/audio/ambience/%s.ogg" % snd.stream)
+		stream.loop = true
+		p.stream = stream
+		p.position = Vector2(snd.x, snd.y)
+		p.volume_db = float(snd.get("volume", 0.0))
+		p.max_distance = 1100.0
+		p.bus = "Ambience"
+		p.autoplay = true
+		level.add_child(p)
 
 
 func build_zones(level: Node2D) -> void:
@@ -118,6 +159,7 @@ func _grass_line(level: Node2D, pts: PackedVector2Array) -> void:
 	line.joint_mode = Line2D.LINE_JOINT_ROUND
 	line.z_index = -4
 	level.add_child(line)
+	grass_lines.append(line)
 
 
 func _build_walls(level: Node2D) -> void:
@@ -132,9 +174,12 @@ func _build_walls(level: Node2D) -> void:
 		level.add_child(body)
 
 
-func _ledge(level: Node2D, cx: float, top: float, width: float) -> void:
+func _ledge(level: Node2D, cx: float, top: float, width: float, note := "") -> void:
 	var body := StaticBody2D.new()
 	body.position = Vector2(cx, top)
+	body.set_meta("surface", "wood")
+	if note != "":
+		body.set_meta("note", note)
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	rect.size = Vector2(width - 16.0, 16.0)
@@ -148,6 +193,9 @@ func _ledge(level: Node2D, cx: float, top: float, width: float) -> void:
 	spr.position = Vector2(0, 20)
 	spr.z_index = -3
 	body.add_child(spr)
+	ledge_sprites.append(spr)
+	if note != "":
+		body.set_meta("sprite", spr)
 	level.add_child(body)
 
 
@@ -170,4 +218,5 @@ func _build_tufts(level: Node2D) -> void:
 		mat.set_shader_parameter("phase", float(x) * 0.01)
 		s.material = mat
 		level.add_child(s)
+		tufts.append(s)
 		i += 1

@@ -1,0 +1,19 @@
+{
+	"first_change_after": 40,
+	"ramp_seconds": 9,
+	"kinds": {
+		"clear": { "weight": 4.0, "duration": [80, 180] },
+		"rain": { "weight": 2.0, "duration": [70, 130] },
+		"wind": { "weight": 2.0, "duration": [60, 110] },
+		"fog": { "weight": 1.5, "duration": [60, 120] },
+		"snow": { "weight": 1.0, "duration": [70, 120] }
+	},
+	"night_weights": { "fog": 1.4, "snow": 1.2, "clear": 1.2 },
+	"wetness_rate": 0.05,
+	"dry_rate": 0.008,
+	"cold_rate": 0.045,
+	"thaw_rate": 0.01,
+	"rainbow_chance": 0.7,
+	"rainbow_seconds": 45,
+	"shooting_star_interval": [14, 40]
+}

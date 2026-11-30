@@ -1,0 +1,15 @@
+{
+	"day_length_seconds": 960,
+	"start_time": 0.70,
+	"sun": { "rise": 0.25, "set": 0.77 },
+	"keys": [
+		{ "t": 0.00, "name": "notte", "sky_top": "#0c0e2c", "sky_mid": "#1c2250", "sky_low": "#37386a", "ambient": "#6b72a8", "haze": "#28305e", "haze_amount": 0.35, "rim": "#a9bcff", "rim_strength": 0.4, "stars": 1.0, "lights": 1.0, "clouds": "#3a3f6e" },
+		{ "t": 0.21, "name": "notte", "sky_top": "#141a40", "sky_mid": "#2c3062", "sky_low": "#5a4a78", "ambient": "#7a7aa8", "haze": "#3a3a70", "haze_amount": 0.33, "rim": "#a9bcff", "rim_strength": 0.35, "stars": 0.8, "lights": 0.9, "clouds": "#4a4a7a" },
+		{ "t": 0.27, "name": "alba", "sky_top": "#5d6aa8", "sky_mid": "#e9a6b0", "sky_low": "#ffd0a0", "ambient": "#e0c8cc", "haze": "#f0c0b8", "haze_amount": 0.32, "rim": "#ffd2a0", "rim_strength": 0.85, "stars": 0.05, "lights": 0.3, "clouds": "#ffc6b4" },
+		{ "t": 0.38, "name": "giorno", "sky_top": "#6c9fd6", "sky_mid": "#a6cce6", "sky_low": "#f2e8cc", "ambient": "#ffffff", "haze": "#d8e6ee", "haze_amount": 0.22, "rim": "#fff2d6", "rim_strength": 0.35, "stars": 0.0, "lights": 0.0, "clouds": "#ffffff" },
+		{ "t": 0.60, "name": "giorno", "sky_top": "#6c9fd6", "sky_mid": "#b0cce0", "sky_low": "#f6e2c0", "ambient": "#fff8ee", "haze": "#e2e4e6", "haze_amount": 0.22, "rim": "#fff0d0", "rim_strength": 0.45, "stars": 0.0, "lights": 0.0, "clouds": "#fff6ec" },
+		{ "t": 0.71, "name": "tramonto", "sky_top": "#5e4e86", "sky_mid": "#c98aa0", "sky_low": "#ffd6a0", "ambient": "#ffe6d6", "haze": "#f6c6a6", "haze_amount": 0.25, "rim": "#ffc890", "rim_strength": 0.95, "stars": 0.0, "lights": 0.25, "clouds": "#ffd2b8" },
+		{ "t": 0.80, "name": "crepuscolo", "sky_top": "#2a2658", "sky_mid": "#74578a", "sky_low": "#e0928a", "ambient": "#b49cc0", "haze": "#80679a", "haze_amount": 0.3, "rim": "#ffaa88", "rim_strength": 0.6, "stars": 0.45, "lights": 0.85, "clouds": "#b47a98" },
+		{ "t": 0.88, "name": "notte", "sky_top": "#0c0e2c", "sky_mid": "#1c2250", "sky_low": "#37386a", "ambient": "#6b72a8", "haze": "#28305e", "haze_amount": 0.35, "rim": "#a9bcff", "rim_strength": 0.4, "stars": 1.0, "lights": 1.0, "clouds": "#3a3f6e" }
+	]
+}

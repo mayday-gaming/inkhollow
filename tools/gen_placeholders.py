@@ -420,7 +420,7 @@ def gen_props(out, rng):
 
 # --------------------------------------------------------------- effetti ---
 
-def gen_fx(out):
+def gen_fx(out, rng):
     s = 256
     ys, xs = np.mgrid[0:s, 0:s] / (s - 1) * 2 - 1
     r = np.sqrt(xs ** 2 + ys ** 2)
@@ -431,38 +431,179 @@ def gen_fx(out):
     a = np.clip(1 - np.sqrt(xs ** 2 + ys ** 2), 0, 1) ** 1.6
     save(to_rgba(np.ones((s2, s2, 3)), a), out, "fx/mote.png")
 
+    # Goccia di pioggia: un filo sfumato
+    w, h = 6, 48
+    ys = np.linspace(0, 1, h)[:, None]
+    xs = np.abs(np.linspace(-1, 1, w))[None, :]
+    a = (1 - xs) ** 2 * smoothstep(0.0, 0.4, ys) * (1 - smoothstep(0.8, 1.0, ys))
+    save(to_rgba(np.ones((h, w, 3)) * hexc("#dfe8ff"), a * 0.8), out, "fx/raindrop.png")
+
+    # Foglia (per vento e petali)
+    img = Image.new("L", (64, 40), 0)
+    d = ImageDraw.Draw(img)
+    d.ellipse([4, 8, 60, 32], fill=255)
+    img = img.filter(ImageFilter.GaussianBlur(1.2)).resize((32, 20), Image.LANCZOS)
+    a = np.asarray(img, dtype=np.float32) / 255.0
+    save(to_rgba(np.ones((20, 32, 3)), a), out, "fx/leaf.png")
+
+    # Nuvole dipinte (ripetibili), tinte dal cielo in tempo reale: grappoli di sbuffi
+    # ellittici sfumati, schiacciati in orizzontale.
+    cw, ch = 2048, 420
+    m = Image.new("L", (cw * 3, ch), 0)
+    d = ImageDraw.Draw(m)
+    clouds = [(rng.random() * cw, 50 + rng.random() * 220, 0.3 + rng.random() * 0.55) for _ in range(20)]
+    for off in (0, cw, 2 * cw):
+        for cx, cy, sz in clouds:
+            for _ in range(6):
+                ex = cx + off + (rng.random() - 0.5) * 260 * sz
+                ey = cy + (rng.random() - 0.5) * 30 * sz
+                rx = (50 + rng.random() * 70) * sz
+                ry = rx * (0.35 + rng.random() * 0.15)
+                d.ellipse([ex - rx, ey - ry, ex + rx, ey + ry], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(10))
+    a = (np.asarray(m, dtype=np.float32) / 255.0)[:, cw:2 * cw]
+    a = smoothstep(0.1, 0.9, a)
+    # Pancia delle nuvole più scura: la luce arriva dall'alto.
+    under = np.clip(a - np.roll(a, -10, axis=0), 0, 1)
+    shade = 0.92 - 0.25 * under + 0.06 * (brush(cw, ch, rng, 60, 10) - 0.5)
+    rgb = np.ones((ch, cw, 3)) * shade[..., None]
+    save(to_rgba(rgb, a * 0.7), out, "fx/clouds.png")
+
+    # Banco di nebbia (ripetibile in orizzontale)
+    fw, fh = 1024, 256
+    n = fbm(fw, fh, 4, 4, rng, aspect=0.4)
+    n = np.asarray(Image.fromarray((n * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), dtype=np.float32) / 255.0
+    ys = np.linspace(0, 1, fh)[:, None]
+    a = smoothstep(0.35, 0.7, n) * np.sin(np.pi * ys) ** 1.5
+    save(to_rgba(np.ones((fh, fw, 3)), a * 0.9), out, "fx/fog.png")
+
+    # Arcobaleno
+    rw, rh = 1024, 520
+    yy, xx = np.mgrid[0:rh, 0:rw]
+    r = np.sqrt((xx - rw / 2) ** 2 + (yy - rh) ** 2) / (rw / 2)
+    bands = [hexc("#ff6b6b"), hexc("#ffb36b"), hexc("#ffe58a"), hexc("#8fe39a"), hexc("#7ec8ff"), hexc("#b38cff")]
+    rgb = np.zeros((rh, rw, 3))
+    a = np.zeros((rh, rw))
+    for i, c in enumerate(bands):
+        lo = 0.82 + i * 0.025
+        m = smoothstep(lo - 0.012, lo, r) * (1 - smoothstep(lo + 0.025, lo + 0.037, r))
+        rgb += m[..., None] * c
+        a = np.maximum(a, m)
+    fade = smoothstep(0.0, 0.5, 1 - yy / rh)
+    save(to_rgba(rgb / np.maximum(a[..., None], 1e-3), a * fade * 0.8), out, "fx/rainbow.png")
+
+
+def gen_lantern(out, rng):
+    w, h = 60, 180
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([27, 40, 33, 180], fill=(70, 50, 44, 255))
+    d.line([(30, 44), (46, 44), (46, 54)], fill=(70, 50, 44, 255), width=4)
+    d.polygon([(36, 54), (56, 54), (52, 84), (40, 84)], fill=(90, 66, 52, 255))
+    d.rectangle([40, 58, 52, 80], fill=(255, 220, 150, 255))
+    d.polygon([(34, 54), (58, 54), (46, 44)], fill=(70, 50, 44, 255))
+    img = img.filter(ImageFilter.GaussianBlur(0.6))
+    save(img, out, "environments/primalba/lantern_post.png")
+
 
 # ------------------------------------------------------------- personaggio -
 
 def gen_hero(out, rng):
-    def part(w, h, top, bottom, radius, rel, taper=0.0):
-        m = Image.new("L", (w * 2, h * 2), 0)
-        d = ImageDraw.Draw(m)
-        if taper > 0:
-            t = int(w * 2 * taper)
-            d.polygon([(t, 2), (w * 2 - t, 2), (w * 2 - 2, h * 2 - 8), (2, h * 2 - 8)], fill=255)
-            d.rounded_rectangle([2, h * 2 - 30, w * 2 - 2, h * 2 - 2], radius=12, fill=255)
-            d.rounded_rectangle([t - 4, 2, w * 2 - t + 4, 40], radius=18, fill=255)
-        else:
-            d.rounded_rectangle([2, 2, w * 2 - 3, h * 2 - 3], radius=radius * 2, fill=255)
-        m = m.filter(ImageFilter.GaussianBlur(1.2)).resize((w, h), Image.LANCZOS)
-        a = np.asarray(m, dtype=np.float32) / 255.0
-        rgb = painterly_fill(h, w, top, bottom, rng, brush_amt=0.10)
-        save(to_rgba(rgb, a), out, f"characters/hero/{rel}.png")
+    """Parti del protagonista a doppia risoluzione (il rig le scala a 0.5).
+    Perni: in alto al centro per gli arti, centro per testa e torso."""
+    SS = 3  # sovracampionamento della maschera
 
-    part(44, 46, P["cream"] * 1.02, hexc("#e3c9ad"), 22, "head")
-    part(50, 58, P["cloak"], P["cloak_dark"], 10, "torso", taper=0.22)
-    part(15, 36, P["cloak"], P["cloak_dark"], 7, "arm")
-    part(16, 38, P["trousers"] * 1.1, P["trousers"] * 0.85, 7, "leg")
-    # Ciuffo di capelli
-    m = Image.new("L", (68, 52), 0)
-    d = ImageDraw.Draw(m)
-    d.pieslice([2, 6, 66, 90], 180, 360, fill=255)
-    d.polygon([(6, 46), (0, 52), (20, 44)], fill=255)
-    d.polygon([(40, 10), (54, 0), (50, 16)], fill=255)
-    m = m.filter(ImageFilter.GaussianBlur(1.2)).resize((34, 26), Image.LANCZOS)
-    a = np.asarray(m, dtype=np.float32) / 255.0
-    save(to_rgba(painterly_fill(26, 34, P["hair"] * 1.15, P["hair"] * 0.8, rng), a), out, "characters/hero/hair.png")
+    def sprite(rel, w, h, draw_fn, top, bottom, brush_amt=0.10, shade=None):
+        m = Image.new("L", (w * SS, h * SS), 0)
+        d = ImageDraw.Draw(m)
+        draw_fn(d, SS)
+        m = m.filter(ImageFilter.GaussianBlur(SS * 0.6)).resize((w, h), Image.LANCZOS)
+        a = np.asarray(m, dtype=np.float32) / 255.0
+        rgb = painterly_fill(h, w, top, bottom, rng, brush_amt=brush_amt)
+        if shade is not None:
+            rgb = shade(rgb, w, h)
+        img = to_rgba(rgb, a)
+        save(img, out, f"characters/hero/{rel}.png")
+        return img
+
+    def poly(d, s, pts):
+        d.polygon([(x * s, y * s) for x, y in pts], fill=255)
+
+    def ell(d, s, x0, y0, x1, y1):
+        d.ellipse([x0 * s, y0 * s, x1 * s, y1 * s], fill=255)
+
+    def rrect(d, s, x0, y0, x1, y1, r):
+        d.rounded_rectangle([x0 * s, y0 * s, x1 * s, y1 * s], radius=r * s, fill=255)
+
+    def side_light(rgb, w, h):
+        xs = np.linspace(0, 1, w)[None, :, None]
+        return rgb * (0.9 + 0.2 * xs)
+
+    skin_t, skin_b = hexc("#f6e4cc"), hexc("#e4c4a6")
+    cloak_t, cloak_b = hexc("#6a9d93"), hexc("#3f6a68")
+    hood_t, hood_b = hexc("#5a8b83"), hexc("#355a5a")
+    trou_t, trou_b = hexc("#4d4057"), hexc("#342b3d")
+    hair_t, hair_b = hexc("#7a4634"), hexc("#4a2a22")
+    leather_t, leather_b = hexc("#8a5a3a"), hexc("#5a3826")
+
+    sprite("head", 92, 96, lambda d, s: ell(d, s, 6, 8, 86, 92), skin_t, skin_b, 0.06, side_light)
+    sprite("hair_back", 104, 100, lambda d, s: (ell(d, s, 2, 0, 100, 80),
+           poly(d, s, [(4, 50), (22, 98), (40, 70), (60, 96), (78, 66), (98, 86), (100, 40)])), hair_t, hair_b, 0.14)
+    sprite("fringe", 84, 46, lambda d, s: (ell(d, s, 0, 0, 84, 40),
+           poly(d, s, [(30, 20), (52, 46), (58, 22), (74, 42), (82, 18)])), hair_t * 1.08, hair_b, 0.14)
+
+    def torso(d, s):
+        poly(d, s, [(18, 6), (70, 6), (84, 92), (60, 102), (28, 102), (4, 92)])
+        rrect(d, s, 14, 0, 74, 18, 9)
+    def torso_shade(rgb, w, h):
+        ys = np.linspace(0, 1, h)[:, None, None]
+        belt = ((ys > 0.62) & (ys < 0.72)).astype(np.float32)
+        rgb = mix(rgb, leather_b[None, None, :] * 1.1, belt * 0.95)
+        hem = smoothstep(0.88, 0.98, ys)
+        rgb = mix(rgb, cloak_b[None, None, :] * 0.75, hem * 0.6)
+        return side_light(rgb, w, h)
+    img = sprite("torso", 88, 104, torso, cloak_t, cloak_b, 0.12, torso_shade)
+    dd = ImageDraw.Draw(img)
+    dd.rounded_rectangle([52, 64, 64, 74], radius=2, outline=(240, 205, 140, 255), width=2)
+    save(img, out, "characters/hero/torso.png")
+
+    sprite("hood", 84, 46, lambda d, s: (ell(d, s, 0, 6, 84, 46), poly(d, s, [(8, 20), (42, 0), (76, 20)])), hood_t, hood_b, 0.12)
+    sprite("upper_arm", 28, 48, lambda d, s: rrect(d, s, 2, 0, 26, 46, 11), cloak_t, cloak_b, 0.1, side_light)
+
+    def forearm(d, s):
+        rrect(d, s, 3, 0, 23, 34, 9)
+    def forearm_shade(rgb, w, h):
+        ys = np.linspace(0, 1, h)[:, None, None]
+        cuff = smoothstep(0.5, 0.56, ys) * (1 - smoothstep(0.62, 0.66, ys))
+        return side_light(mix(rgb, cloak_b[None, None, :] * 0.8, cuff), w, h)
+    img = sprite("forearm", 26, 48, forearm, cloak_t, cloak_b, 0.1, forearm_shade)
+    hand = Image.new("L", (26 * SS, 48 * SS), 0)
+    ImageDraw.Draw(hand).ellipse([3 * SS, 28 * SS, 23 * SS, 47 * SS], fill=255)
+    hand = hand.filter(ImageFilter.GaussianBlur(SS * 0.6)).resize((26, 48), Image.LANCZOS)
+    ha = np.asarray(hand, dtype=np.float32) / 255.0
+    hand_img = to_rgba(painterly_fill(48, 26, skin_t, skin_b, rng, brush_amt=0.05), ha)
+    save(Image.alpha_composite(hand_img, img), out, "characters/hero/forearm.png")
+
+    sprite("thigh", 30, 48, lambda d, s: rrect(d, s, 2, 0, 28, 46, 12), trou_t, trou_b, 0.1, side_light)
+
+    def shin(d, s):
+        rrect(d, s, 4, 0, 26, 40, 10)
+        poly(d, s, [(2, 32), (28, 32), (40, 46), (40, 54), (2, 54)])
+    def shin_shade(rgb, w, h):
+        ys = np.linspace(0, 1, h)[:, None, None]
+        boot = smoothstep(0.52, 0.58, ys)
+        rgb = mix(rgb, leather_t[None, None, :] * 0.85, boot)
+        sole = smoothstep(0.9, 0.95, ys)
+        return mix(rgb, hexc("#2e2420")[None, None, :], sole * 0.9)
+    sprite("shin", 42, 56, shin, trou_t, trou_b, 0.1, shin_shade)
+
+    def satchel(d, s):
+        rrect(d, s, 2, 6, 34, 32, 7)
+    img = sprite("satchel", 36, 34, satchel, leather_t, leather_b, 0.15)
+    dd = ImageDraw.Draw(img)
+    dd.pieslice([2, -6, 34, 22], 0, 180, fill=(110, 70, 46, 255))
+    dd.ellipse([16, 14, 21, 19], fill=(240, 205, 140, 255))
+    save(img, out, "characters/hero/satchel.png")
 
 
 # ------------------------------------------------------------------ UI -----
@@ -519,7 +660,8 @@ def main():
     gen_foreground(out, rng)
     gen_ground_tiles(out, rng)
     gen_props(out, rng)
-    gen_fx(out)
+    gen_fx(out, rng)
+    gen_lantern(out, rng)
     gen_hero(out, rng)
     gen_ui(out)
     print("Finestra della sorpresa (coordinate nel livello islands):", meta["window"])

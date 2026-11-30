@@ -21,6 +21,8 @@ static func blank() -> Dictionary:
 		"checkpoint": {},
 		"flags": {},
 		"surprises_seen": [],
+		"notes": [],
+		"world": {},
 		"play_time": 0.0,
 		"created_at": Time.get_unix_time_from_system(),
 		"saved_at": 0.0,
