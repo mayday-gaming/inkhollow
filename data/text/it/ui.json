@@ -1,0 +1,40 @@
+{
+	"title": {
+		"name": "Le Pagine Perdute",
+		"tagline": "una fiaba che non vuole essere dimenticata",
+		"continue": "Continua la storia",
+		"new": "Una nuova fiaba",
+		"options": "Opzioni",
+		"quit": "Chiudi il libro",
+		"back": "Indietro",
+		"choose_slot": "Su quale pagina vuoi scrivere?",
+		"slot_empty": "Pagina bianca",
+		"slot_used": "%s · %s",
+		"overwrite": "Questa fiaba ha già qualche riga. Ricominciare da capo?",
+		"overwrite_yes": "Sì, una pagina bianca",
+		"overwrite_no": "No, lasciala com'è",
+		"hint_keys": "Frecce o A D  cammina  ·  Shift  corri  ·  Spazio  salta  ·  Su  arrampicati  ·  Esc  pausa",
+		"hint_touch": "Tieni premuta una freccia per correre"
+	},
+	"pause": {
+		"heading": "La storia attende",
+		"resume": "Riprendi",
+		"save": "Annota la storia",
+		"saved": "Annotata.",
+		"to_title": "Torna alla copertina"
+	},
+	"options": {
+		"reduce_motion": "Movimenti di camera ridotti",
+		"fullscreen": "Schermo intero"
+	},
+	"toast": {
+		"autosave": "La storia è stata annotata.",
+		"checkpoint": "Una pietra-segnalibro: da qui la fiaba potrà ripartire."
+	},
+	"misc": {
+		"rotate": "Gira il telefono:\nle fiabe si leggono in orizzontale."
+	},
+	"areas": {
+		"primalba": "Bosco di Primalba"
+	}
+}

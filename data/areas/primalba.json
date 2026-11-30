@@ -1,0 +1,57 @@
+{
+	"id": "primalba",
+	"name_key": "areas.primalba",
+	"subtitle": "dove il sole tramonta per primo",
+	"art": "res://assets/art/environments/primalba/",
+	"palette": {
+		"grade": "#ffe8d6",
+		"vignette": "#2a1a2e"
+	},
+	"camera": {
+		"rest_y": 450,
+		"limits": { "left": 0, "right": 4800, "top": -1600, "bottom": 860 }
+	},
+	"sky": {
+		"texture": "sky.png",
+		"sun": [820, 330],
+		"sun_color": "#ffdcae"
+	},
+	"parallax": [
+		{ "id": "islands", "texture": "islands.png", "scroll": [0.06, 0.03], "screen_y": 30, "z": -90 },
+		{ "id": "mountains", "texture": "mountains.png", "scroll": [0.14, 0.07], "screen_y": 175, "z": -80 },
+		{ "id": "hills", "texture": "hills.png", "scroll": [0.26, 0.13], "screen_y": 300, "z": -70 },
+		{ "id": "forest_far", "texture": "forest_far.png", "scroll": [0.42, 0.25], "screen_y": 300, "z": -60 },
+		{ "id": "forest_near", "texture": "forest_near.png", "scroll": [0.66, 0.45], "screen_y": 170, "z": -50 },
+		{ "id": "foreground", "texture": "foreground.png", "scroll": [1.35, 0.0], "screen_y": 560, "z": 60,
+		  "shader": "wind_sway", "shader_params": { "strength": 0.006, "speed": 1.1, "frequency": 9.0 } }
+	],
+	"spawn": [260, 600],
+	"kill_y": 1100,
+	"walls": [0, 4800],
+	"ground": [
+		[-400, 600], [0, 600], [700, 606], [900, 596], [1150, 560], [1300, 562],
+		[1360, 616], [1420, 662], [1540, 662], [1600, 616], [1660, 566], [1900, 566],
+		[2180, 560], [2200, 560], [2206, 390], [2240, 384], [2700, 380], [3000, 388],
+		[3300, 370], [3600, 300], [3900, 250], [4300, 246], [4450, 300], [4800, 330], [5200, 330]
+	],
+	"water": [
+		{ "from": 1350, "to": 1610, "surface": 636, "bottom": 704 }
+	],
+	"ledges": [
+		[1480, 540, 170], [2060, 452, 160], [1880, 352, 180], [2110, 268, 190],
+		[2930, 230, 200], [3170, 165, 170], [3420, 120, 160]
+	],
+	"mushrooms": [ { "x": 1985 }, { "x": 2840, "scale": 0.9 } ],
+	"vines": [ { "x": 2192, "top": 392, "bottom": 560, "wall_side": 1 } ],
+	"checkpoints": [ { "id": "inizio", "x": 520 }, { "id": "pianoro", "x": 2620 }, { "id": "belvedere", "x": 3990 } ],
+	"tufts": [180, 430, 780, 1050, 1250, 1720, 2350, 2500, 2780, 3080, 3350, 3700, 4080, 4520, 4650],
+	"props": [ { "texture": "lone_tree.png", "x": 4210, "z": -2, "offset_y": 6 } ],
+	"camera_zones": [
+		{ "id": "ruscello", "from": 1330, "to": 1640, "zoom": 1.07, "offset": [0, 10], "speed": 0.8 },
+		{ "id": "collina", "from": 3880, "to": 4360, "zoom": 0.92, "offset": [0, -30], "speed": 0.6 }
+	],
+	"belvedere": {
+		"from": 3960, "to": 4280,
+		"surprise": { "id": "finestra_accesa", "layer": "islands", "window": [521, 102] }
+	}
+}

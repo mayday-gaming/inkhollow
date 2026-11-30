@@ -1,0 +1,14 @@
+{
+	"follow_x": 3.4,
+	"follow_y": 2.6,
+	"fall_catchup": 6.0,
+	"air_band": 140,
+	"lookahead": 110,
+	"lookahead_speed": 1.6,
+	"vertical_offset": -150,
+	"zoom": 1.0,
+	"zoom_speed": 1.4,
+	"handheld_amplitude": 2.2,
+	"handheld_rotation": 0.0025,
+	"handheld_frequency": 0.35
+}

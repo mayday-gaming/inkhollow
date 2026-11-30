@@ -1,0 +1,45 @@
+; Le Pagine Perdute — progetto Godot 4.7
+
+config_version=5
+
+[application]
+
+config/name="Le Pagine Perdute"
+config/description="Un'avventura fiabesca a scorrimento laterale."
+run/main_scene="res://scenes/boot/boot.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.07, 0.05, 0.09, 1)
+boot_splash/show_image=false
+
+[autoload]
+
+Data="*res://src/autoload/data.gd"
+Settings="*res://src/autoload/settings.gd"
+InputHub="*res://src/autoload/input_hub.gd"
+GameState="*res://src/autoload/game_state.gd"
+SaveSystem="*res://src/autoload/save_system.gd"
+SceneRouter="*res://src/autoload/scene_router.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=0
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=true
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=1
+environment/defaults/default_clear_color=Color(0.07, 0.05, 0.09, 1)
