@@ -1,0 +1,395 @@
+{
+	"id": "fungaia",
+	"name_key": "areas.fungaia",
+	"subtitle": "dove ogni casa ha un cappello",
+	"art": "res://assets/art/environments/fungaia/",
+	"palette": {
+		"grade": "#ffe8d6",
+		"vignette": "#2a1a22"
+	},
+	"camera": {
+		"rest_y": 450,
+		"limits": {
+			"left": 0,
+			"right": 3200,
+			"top": -1600,
+			"bottom": 860
+		}
+	},
+	"sky": {
+		"texture": "sky.png",
+		"sun": [
+			820,
+			330
+		],
+		"sun_color": "#ffdcae"
+	},
+	"parallax": [
+		{
+			"id": "islands",
+			"texture": "islands.png",
+			"scroll": [
+				0.06,
+				0.03
+			],
+			"screen_y": 30,
+			"z": -90
+		},
+		{
+			"id": "mountains",
+			"texture": "mountains.png",
+			"scroll": [
+				0.14,
+				0.07
+			],
+			"screen_y": 175,
+			"z": -80
+		},
+		{
+			"id": "hills",
+			"texture": "hills.png",
+			"scroll": [
+				0.26,
+				0.13
+			],
+			"screen_y": 300,
+			"z": -70
+		},
+		{
+			"id": "fog_far",
+			"texture": "res://assets/art/fx/fog.png",
+			"fog": true,
+			"scroll": [
+				0.34,
+				0.18
+			],
+			"screen_y": 300,
+			"z": -66,
+			"scale": [
+				2.2,
+				1.3
+			],
+			"opacity": 0.85,
+			"drift": 0.003
+		},
+		{
+			"id": "forest_far",
+			"texture": "forest_far.png",
+			"scroll": [
+				0.42,
+				0.25
+			],
+			"screen_y": 300,
+			"z": -60
+		},
+		{
+			"id": "fog_mid",
+			"texture": "res://assets/art/fx/fog.png",
+			"fog": true,
+			"scroll": [
+				0.55,
+				0.35
+			],
+			"screen_y": 360,
+			"z": -55,
+			"scale": [
+				1.8,
+				1.2
+			],
+			"opacity": 0.75,
+			"drift": 0.005
+		},
+		{
+			"id": "forest_near",
+			"texture": "forest_near.png",
+			"scroll": [
+				0.66,
+				0.45
+			],
+			"screen_y": 170,
+			"z": -50
+		},
+		{
+			"id": "fog_ground",
+			"texture": "res://assets/art/fx/fog.png",
+			"fog": true,
+			"scroll": [
+				1.12,
+				0.0
+			],
+			"screen_y": 470,
+			"z": 8,
+			"scale": [
+				1.6,
+				1.0
+			],
+			"opacity": 0.45,
+			"drift": 0.008
+		},
+		{
+			"id": "foreground",
+			"texture": "foreground.png",
+			"scroll": [
+				1.35,
+				0.0
+			],
+			"screen_y": 560,
+			"z": 60,
+			"sway": 0.006
+		}
+	],
+	"spawn": [
+		200,
+		600
+	],
+	"kill_y": 1100,
+	"walls": [
+		0,
+		3200
+	],
+	"ground": [
+		[
+			-400,
+			600
+		],
+		[
+			0,
+			600
+		],
+		[
+			500,
+			602
+		],
+		[
+			800,
+			590
+		],
+		[
+			1100,
+			600
+		],
+		[
+			1700,
+			600
+		],
+		[
+			2000,
+			586
+		],
+		[
+			2400,
+			596
+		],
+		[
+			2800,
+			600
+		],
+		[
+			3200,
+			600
+		],
+		[
+			3600,
+			600
+		]
+	],
+	"ledges": [
+		[
+			620,
+			470,
+			140
+		],
+		[
+			760,
+			400,
+			120
+		],
+		[
+			2150,
+			470,
+			140
+		],
+		[
+			2300,
+			390,
+			120
+		]
+	],
+	"mushrooms": [
+		{
+			"x": 980,
+			"scale": 0.8
+		}
+	],
+	"checkpoints": [
+		{
+			"id": "piazza",
+			"x": 1600
+		}
+	],
+	"tufts": [
+		150,
+		330,
+		700,
+		1050,
+		1250,
+		1750,
+		1950,
+		2250,
+		2600,
+		2900,
+		3050
+	],
+	"lanterns": [
+		450,
+		1150,
+		1750,
+		2450,
+		2950
+	],
+	"props": [
+		{
+			"texture": "house_0.png",
+			"x": 330,
+			"z": -3,
+			"offset_y": 8
+		},
+		{
+			"texture": "house_1.png",
+			"x": 820,
+			"z": -3,
+			"offset_y": 8
+		},
+		{
+			"texture": "house_2.png",
+			"x": 2050,
+			"z": -3,
+			"offset_y": 8
+		},
+		{
+			"texture": "house_0.png",
+			"x": 2650,
+			"z": -3,
+			"offset_y": 8
+		},
+		{
+			"texture": "lone_tree.png",
+			"x": 1300,
+			"z": -4,
+			"offset_y": 6
+		}
+	],
+	"lectern": [
+		1450
+	],
+	"npcs": [
+		{
+			"id": "madama",
+			"x": 1360,
+			"art": "res://assets/art/characters/madama/body.png",
+			"scale": 0.55,
+			"dialogues": [
+				{
+					"when": {
+						"flag": "pagina_2_nel_libro"
+					},
+					"id": "madama_dopo2"
+				},
+				{
+					"when": {
+						"flag": "pagina_1_nel_libro"
+					},
+					"id": "madama_dopo1"
+				},
+				{
+					"id": "madama_prima"
+				}
+			]
+		},
+		{
+			"id": "tartufo",
+			"x": 900,
+			"art": "res://assets/art/characters/tartufo/body.png",
+			"scale": 0.5,
+			"dialogues": [
+				{
+					"when": {
+						"flag": "pagina_2"
+					},
+					"id": "tartufo_lago"
+				},
+				{
+					"id": "tartufo"
+				}
+			]
+		}
+	],
+	"story_triggers": [
+		{
+			"scene": "borgo_arrivo",
+			"from": 120,
+			"to": 3100,
+			"when": {
+				"flag": "pagina_1",
+				"not_flag": "pagina_1_nel_libro"
+			}
+		},
+		{
+			"scene": "libro_pagina_2",
+			"from": 1200,
+			"to": 1700,
+			"when": {
+				"flag": "pagina_2",
+				"not_flag": "pagina_2_nel_libro"
+			}
+		}
+	],
+	"fading_pages": [
+		0.4,
+		0.18,
+		0.0
+	],
+	"exits": [
+		{
+			"from": -40,
+			"to": 40,
+			"area": "primalba",
+			"entry": "da_borgo"
+		},
+		{
+			"from": 3160,
+			"to": 3240,
+			"area": "lago",
+			"entry": "da_borgo",
+			"when": {
+				"flag": "pagina_1_nel_libro"
+			},
+			"blocked": "Il ponte per il lago è ancora disegnato a matita. Forse il Libro deve ricordarselo."
+		}
+	],
+	"gates": [
+		{
+			"x": 3120,
+			"when": {
+				"flag": "pagina_1_nel_libro"
+			}
+		}
+	],
+	"entries": {
+		"da_primalba": [
+			160,
+			600,
+			1
+		],
+		"da_lago": [
+			3020,
+			600,
+			-1
+		],
+		"map": [
+			1700,
+			600,
+			1
+		]
+	}
+}

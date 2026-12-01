@@ -356,7 +356,15 @@ func _ground_y(x: float, ref_y: float) -> float:
 	var from := Vector2(x, ref_y - 150.0)
 	var q := PhysicsRayQueryParameters2D.create(from, from + Vector2(0, 650), 1)
 	var hit := get_world_2d().direct_space_state.intersect_ray(q)
-	return float(hit.position.y) if not hit.is_empty() else NAN
+	if hit.is_empty():
+		return NAN
+	var y := float(hit.position.y)
+	# Il fondo di un lago profondo non è un appoggio: Lumo non nuota.
+	for w in get_tree().get_nodes_in_group("water"):
+		var wz := w as WaterZone
+		if wz.deep and not wz._frozen and x > wz.span.x and x < wz.span.y and y > wz.surface_y + 20.0:
+			return NAN
+	return y
 
 
 func _ground_or(x: float, fallback: float) -> float:

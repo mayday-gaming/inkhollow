@@ -10,7 +10,14 @@ Avventura 2D fiabesca a scorrimento laterale, in Godot 4.7 (GDScript, renderer C
 - **Audio segnaposto:** `python3 tools/gen_audio.py` sintetizza musica a strati, ambienti ed effetti
   (richiede numpy, scipy e ffmpeg con libvorbis). Ogni file si sostituisce con una registrazione vera.
 - **Playtest automatico:** `godot res://tools/playtest.tscn` gioca l'intero capitolo 1 (screenshot in
-  /tmp/shots); `godot res://tools/playtest_prologue.tscn` fotografa il prologo.
+  /tmp/shots); `godot res://tools/playtest_ch2.tscn` gioca il ritorno al Borgo e tutto il capitolo 2
+  (screenshot in /tmp/shots2); `godot res://tools/playtest_prologue.tscn` fotografa il prologo.
+
+## Storia e capitoli
+La trama completa è in `docs/trama.md`. Ogni capitolo si chiude riportando la pagina ritrovata al
+Grande Libro nel Borgo di Fungaia, il villaggio-centro: lì il mondo si ricolora e si apre la strada
+del capitolo successivo. Giocabili: capitolo 1 (Primalba) e capitolo 2 (Il lago che ricordava).
+La mappa nel menu di pausa è un libro illustrato: dai luoghi già visitati si viaggia con "Vai".
 
 ## Struttura
 - `assets/` solo file sostituibili (arte, font, shader, audio). Un PNG con lo stesso nome li rimpiazza.
@@ -32,6 +39,6 @@ Avventura 2D fiabesca a scorrimento laterale, in Godot 4.7 (GDScript, renderer C
 ## Comandi
 Frecce/A-D cammina · Shift corri · Spazio salta (tieni premuto per saltare più in alto) ·
 Su arrampicati · Giù mentre corri: scivolata · Salto tenuto premuto in aria col vento: planata ·
-E interagisci (parla, accendi, accarezza Lumo) · Q chiama Lumo · Esc pausa (con Imprese, Opzioni e
+E interagisci (parla, accendi, accarezza Lumo) · Q chiama Lumo · R suona l'ocarina (dal capitolo 2) · Esc pausa (con Imprese, Opzioni e
 Laboratorio per scegliere ora, meteo e tappa del capitolo). Tenere premuto Esc salta una cutscene. Gamepad: stick spinto a fondo per correre. Touch: tieni
 premuta una freccia per correre.

@@ -151,7 +151,8 @@ def choir(f, d):
 # ------------------------------------------------------------- partitura ---
 
 CHORDS = ["F", "Dm", "Bb", "C", "F", "Am", "Bb", "C", "Dm", "Bb", "F", "C", "Bb", "C", "Dm", "C"]
-TONES = {"F": [53, 57, 60], "Dm": [50, 53, 57], "Bb": [46, 50, 53], "C": [48, 52, 55], "Am": [45, 48, 52]}
+TONES = {"F": [53, 57, 60], "Dm": [50, 53, 57], "Bb": [46, 50, 53], "C": [48, 52, 55], "Am": [45, 48, 52],
+         "G": [43, 47, 50], "Em": [52, 55, 59], "D": [50, 54, 57], "Bm": [47, 50, 54], "A": [45, 49, 52], "F#m": [42, 45, 49]}
 # (nota MIDI o None, durata in battiti) per battuta
 MELODY = [
     [(69, 1.5), (72, .5), (77, 1), (76, 1)],
@@ -171,6 +172,37 @@ MELODY = [
     [(77, 1), (76, 1), (74, 1), (69, 1)],
     [(72, 2), (70, 1), (67, 1)],
 ]
+
+
+THEMES = {
+    "primalba": {"bpm": 84, "chords": list(CHORDS), "melody": list(MELODY)},
+    "fungaia": {"bpm": 96, "chords": ["G", "C", "D", "G", "Em", "C", "D", "G", "C", "G", "Am", "D", "G", "Em", "C", "G"],
+                "melody": [
+                    [(67, .5), (71, .5), (74, 1), (71, .5), (74, .5), (76, 1)], [(76, 1), (74, .5), (72, .5), (71, 2)],
+                    [(69, .5), (71, .5), (72, 1), (74, 1), (72, 1)], [(71, 2), (None, 1), (67, 1)],
+                    [(71, .5), (74, .5), (79, 1), (78, .5), (76, .5), (74, 1)], [(71, 1.5), (72, .5), (74, 2)],
+                    [(72, 1), (71, .5), (69, .5), (66, 1), (69, 1)], [(67, 3), (None, 1)],
+                    [(72, 1), (76, 1), (79, 1.5), (76, .5)], [(74, 1), (71, 1), (67, 2)],
+                    [(69, 1), (72, 1), (76, 1), (74, 1)], [(74, 2), (78, 1), (74, 1)],
+                    [(76, 1), (72, .5), (76, .5), (79, 2)], [(76, 1), (74, 1), (71, 1), (67, 1)],
+                    [(72, 1), (71, 1), (69, 1), (72, 1)], [(71, 1), (69, 1), (67, 2)]]},
+    "lago": {"bpm": 72, "chords": ["D", "Bm", "G", "A", "D", "F#m", "G", "A", "Bm", "G", "D", "A", "G", "A", "Bm", "A"],
+             "melody": [
+                 [(78, 2), (76, 1), (74, 1)], [(71, 3), (74, 1)], [(74, 1.5), (76, .5), (78, 1), (81, 1)], [(76, 4)],
+                 [(78, 2), (81, 1), (83, 1)], [(81, 2), (78, 2)], [(79, 1), (78, 1), (76, 1), (74, 1)], [(76, 3), (None, 1)],
+                 [(83, 2), (81, 1), (78, 1)], [(79, 2), (74, 2)], [(78, 1.5), (76, .5), (74, 1), (78, 1)], [(76, 4)],
+                 [(74, 1), (76, 1), (79, 1), (83, 1)], [(81, 2), (85, 2)], [(86, 2), (83, 1), (78, 1)], [(76, 3), (None, 1)]]},
+}
+
+
+def use_theme(name):
+    global BPM, BEAT, LOOP, CHORDS, MELODY
+    t = THEMES[name]
+    BPM = t["bpm"]
+    BEAT = 60.0 / BPM
+    LOOP = BARS * 4 * BEAT
+    CHORDS = t["chords"]
+    MELODY = t["melody"]
 
 
 def bar_time(b, beat=0.0):
@@ -383,6 +415,12 @@ def sfx_set():
     for i, n in enumerate([77, 81, 84]):
         place(q, music_box(midi(n), 1.0) * 0.45, i * 0.1)
     s["quest"] = q
+    s["ocarina"] = flute(midi(72), 0.75) * 0.9  # do5: le altre note col pitch
+    t = t_axis(3.0)
+    s["bell"] = sum(np.sin(2 * np.pi * 880 * r * t) * np.exp(-t * (1.2 + k)) / (k + 1) for k, r in enumerate([1, 2.76, 5.4, 8.93])) * 0.5
+    t = t_axis(2.5)
+    s["carp"] = (np.sin(2 * np.pi * np.cumsum(90 + 30 * np.sin(np.pi * t / 2.5)) / SR) * np.sin(np.pi * t / 2.5) ** 2) * 0.8 \
+        + noise_burst(2.5, 80, 600, 0.8, 1.5) * 0.3
     s["light"] = noise_burst(0.8, 300, 3000, 0.15, 4) * 0.5 + music_box(midi(88), 0.8) * 0.2
     return s
 
@@ -398,20 +436,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "assets", "audio"))
     ap.add_argument("--sfx-only", action="store_true")
+    ap.add_argument("--themes", default="primalba,fungaia,lago")
+    ap.add_argument("--no-ambience", action="store_true")
     out = os.path.abspath(ap.parse_args().out)
-    mdir = os.path.join(out, "music", "primalba")
     adir = os.path.join(out, "ambience")
     sdir = os.path.join(out, "sfx")
-    for d in (mdir, adir, sdir):
+    for d in (adir, sdir):
         os.makedirs(d, exist_ok=True)
-    print(f"Tema di Primalba: {BPM} bpm, {BARS} battute, loop di {LOOP:.2f} s")
-    for name, (fn, wet, damp) in (STEMS.items() if not ap.parse_args().sfx_only else []):
-        x = render(fn)
-        x = reverb_wrap(x, wet=wet, damp=damp)
-        write_ogg(os.path.join(mdir, name + ".ogg"), norm(x, 0.8))
-        print("  musica", name)
+    for theme in ([] if ap.parse_args().sfx_only else ap.parse_args().themes.split(",")):
+        use_theme(theme)
+        mdir = os.path.join(out, "music", theme)
+        os.makedirs(mdir, exist_ok=True)
+        print(f"Tema {theme}: {BPM} bpm, {BARS} battute, loop di {LOOP:.2f} s")
+        for name, (fn, wet, damp) in STEMS.items():
+            x = render(fn)
+            x = reverb_wrap(x, wet=wet * (1.3 if theme == "lago" else 1.0), damp=damp)
+            write_ogg(os.path.join(mdir, name + ".ogg"), norm(x, 0.8))
     n = int(24.0 * SR)
-    for name, fn in ({} if ap.parse_args().sfx_only else {"wind": amb_wind, "rain": amb_rain, "birds": amb_birds, "crickets": amb_crickets, "stream": amb_stream}).items():
+    for name, fn in ({} if ap.parse_args().sfx_only or ap.parse_args().no_ambience else {"wind": amb_wind, "rain": amb_rain, "birds": amb_birds, "crickets": amb_crickets, "stream": amb_stream}).items():
         write_ogg(os.path.join(adir, name + ".ogg"), norm(fn(n), 0.7), 2)
         print("  ambiente", name)
     effects = sfx_set()

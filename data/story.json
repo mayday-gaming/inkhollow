@@ -1,0 +1,18 @@
+{
+	"title": "Le Pagine Perdute",
+	"chapters": [
+		{ "n": 1, "id": "capitolo1", "title": "La volpe e la lanterna", "area": "primalba", "page_flag": "pagina_1", "returned_flag": "pagina_1_nel_libro", "guardian": "Grisaglia, il gufo che conta le stelle", "power": "La luce di Lumo", "available": true },
+		{ "n": 2, "id": "capitolo2", "title": "Il lago che ricordava", "area": "lago", "page_flag": "pagina_2", "returned_flag": "pagina_2_nel_libro", "guardian": "La Carpa Luna", "power": "L'ocarina", "available": true },
+		{ "n": 3, "id": "capitolo3", "title": "Le isole sospese", "area": "isole", "page_flag": "pagina_3", "guardian": "Chi accende la finestra del castello", "power": "Ali di carta", "available": false },
+		{ "n": 4, "id": "capitolo4", "title": "L'inverno senza nome", "area": "valle", "page_flag": "pagina_4", "guardian": "Il freddo che fa dimenticare", "power": "La lanterna in mano a Tilde", "available": false },
+		{ "n": 5, "id": "capitolo5", "title": "L'ultima pagina", "area": "libro", "page_flag": "pagina_5", "guardian": "La pagina bianca", "power": "Il Diario della fiaba", "available": false }
+	],
+	"map": [
+		{ "area": "primalba", "name": "Bosco di Primalba", "pos": [170, 420], "chapter": 1 },
+		{ "area": "fungaia", "name": "Borgo di Fungaia", "pos": [420, 360], "chapter": 0 },
+		{ "area": "lago", "name": "Lago di Cristallo", "pos": [690, 430], "chapter": 2 },
+		{ "area": "isole", "name": "Le isole sospese", "pos": [820, 190], "chapter": 3 },
+		{ "area": "valle", "name": "Valle senza nome", "pos": [1010, 380], "chapter": 4 },
+		{ "area": "libro", "name": "Dentro il Libro", "pos": [1080, 170], "chapter": 5 }
+	]
+}

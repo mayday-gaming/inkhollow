@@ -1,0 +1,92 @@
+{
+	"id": "libro_pagina_2",
+	"emotion": "malinconia",
+	"story": true,
+	"steps": [
+		{
+			"do": "lock"
+		},
+		{
+			"do": "letterbox",
+			"on": true
+		},
+		{
+			"do": "move",
+			"who": "hero",
+			"to": 1400,
+			"wait": true
+		},
+		{
+			"do": "camera",
+			"focus": "libro",
+			"offset": [
+				0,
+				-80
+			],
+			"focus_weight": 0.8,
+			"zoom": 1.1,
+			"speed": 0.5,
+			"handheld": 0.5
+		},
+		{
+			"do": "music",
+			"panorama": true
+		},
+		{
+			"do": "call",
+			"method": "book_insert",
+			"wait": true
+		},
+		{
+			"do": "flag",
+			"name": "pagina_2_nel_libro"
+		},
+		{
+			"do": "event",
+			"name": "pagina_2_nel_libro"
+		},
+		{
+			"do": "say",
+			"who": "madama",
+			"text": "Due pagine! Guardate le case: i cappelli sono tornati rossi, verdi, gialli. Avevo dimenticato il giallo."
+		},
+		{
+			"do": "say",
+			"who": "madama",
+			"text": "Il Libro dice che la terza pagina è salita in alto, sulle isole sospese. Dove c'è il castello con la finestra accesa."
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "La finestra! L'abbiamo vista dal belvedere. Qualcuno la accende ogni sera."
+		},
+		{
+			"do": "say",
+			"who": "madama",
+			"text": "Qualcuno che aspetta. Ma la strada per le isole è ancora un abbozzo: il Libro deve riposare prima di disegnarla."
+		},
+		{
+			"do": "narrate",
+			"text": "Il Narratore guardò verso il castello. Conosceva quella finestra. La conosceva benissimo. E non sapeva perché."
+		},
+		{
+			"do": "chapter_title",
+			"text": "Continua nel terzo capitolo",
+			"sub": "Le isole sospese (ancora da scrivere)"
+		},
+		{
+			"do": "music",
+			"panorama": false
+		},
+		{
+			"do": "camera_release"
+		},
+		{
+			"do": "letterbox",
+			"on": false
+		},
+		{
+			"do": "unlock"
+		}
+	]
+}

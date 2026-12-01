@@ -733,5 +733,39 @@
 				"not_flag": "pagina_1"
 			}
 		}
+	],
+	"exits": [
+		{
+			"from": 5560,
+			"to": 5640,
+			"area": "fungaia",
+			"entry": "da_primalba",
+			"when": {
+				"flag": "pagina_1"
+			},
+			"blocked": "Il sentiero per il borgo è ancora disegnato a matita."
+		}
+	],
+	"entries": {
+		"da_borgo": [
+			5420,
+			330,
+			-1
+		],
+		"map": [
+			5300,
+			330,
+			-1
+		]
+	},
+	"bridges": [
+		{
+			"x": 4780,
+			"y": 356,
+			"w": 440,
+			"when": {
+				"flag": "pagina_1"
+			}
+		}
 	]
 }

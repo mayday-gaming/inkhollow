@@ -11,11 +11,40 @@
 				"rain_piano": -8.0,
 				"choir": -9.0
 			}
+		},
+		"fungaia": {
+			"path": "res://assets/audio/music/fungaia/",
+			"stems": {
+				"day_pad": -6.0,
+				"day_melody": -9.0,
+				"night_pad": -6.0,
+				"night_melody": -8.0,
+				"pizz": -10.0,
+				"rain_piano": -8.0,
+				"choir": -9.0
+			}
+		},
+		"lago": {
+			"path": "res://assets/audio/music/lago/",
+			"stems": {
+				"day_pad": -6.0,
+				"day_melody": -9.0,
+				"night_pad": -6.0,
+				"night_melody": -8.0,
+				"pizz": -10.0,
+				"rain_piano": -8.0,
+				"choir": -9.0
+			}
 		}
 	},
 	"ambience": {
 		"path": "res://assets/audio/ambience/",
-		"loops": { "wind": -10.0, "rain": -9.0, "birds": -16.0, "crickets": -18.0 }
+		"loops": {
+			"wind": -10.0,
+			"rain": -9.0,
+			"birds": -16.0,
+			"crickets": -18.0
+		}
 	},
 	"sfx_path": "res://assets/audio/sfx/",
 	"step_volume": -14.0,

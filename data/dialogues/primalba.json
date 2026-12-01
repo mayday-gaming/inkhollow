@@ -1,71 +1,302 @@
 {
 	"nonna_prima": {
 		"lines": [
-			{ "who": "nonna", "text": "Oh! Una viandante. Siediti, siediti. Anzi no, resta in piedi: sei giovane." },
-			{ "who": "nonna", "text": "Sto lavorando a maglia la nebbia di domani. Viene un po' storta, ultimamente." },
-			{ "who": "nonna", "text": "Il bosco sta perdendo i colori, sai? Laggiù, oltre il ruscello, brilla ancora qualcosa. Una lucina che non sta mai ferma." }
+			{
+				"who": "nonna",
+				"text": "Oh! Una viandante. Siediti, siediti. Anzi no, resta in piedi: sei giovane."
+			},
+			{
+				"who": "nonna",
+				"text": "Sto lavorando a maglia la nebbia di domani. Viene un po' storta, ultimamente."
+			},
+			{
+				"who": "nonna",
+				"text": "Il bosco sta perdendo i colori, sai? Laggiù, oltre il ruscello, brilla ancora qualcosa. Una lucina che non sta mai ferma."
+			}
 		],
-		"then": [ { "do": "flag", "name": "nonna_conosciuta" } ]
+		"then": [
+			{
+				"do": "flag",
+				"name": "nonna_conosciuta"
+			}
+		]
 	},
 	"nonna_dopo_lumo": {
 		"lines": [
-			{ "who": "nonna", "text": "Ma guarda chi c'è. La lucina che non stava mai ferma ora ti segue." },
-			{ "who": "lumo", "text": "Buonasera, signora Ghianda. Ho le zampe pulite, giuro." },
-			{ "who": "nonna", "text": "Mia nonna diceva che il ruscello conosce una canzone. Bastano tre passi: basso, a sinistra, a destra." },
-			{ "who": "nonna", "text": "Io non ci sono mai riuscita. Ho le ginocchia di una ghianda vecchia." }
+			{
+				"who": "nonna",
+				"text": "Ma guarda chi c'è. La lucina che non stava mai ferma ora ti segue."
+			},
+			{
+				"who": "lumo",
+				"text": "Buonasera, signora Ghianda. Ho le zampe pulite, giuro."
+			},
+			{
+				"who": "nonna",
+				"text": "Mia nonna diceva che il ruscello conosce una canzone. Bastano tre passi: basso, a sinistra, a destra."
+			},
+			{
+				"who": "nonna",
+				"text": "Io non ci sono mai riuscita. Ho le ginocchia di una ghianda vecchia."
+			}
 		],
 		"choices": [
-			{ "text": "Ci proverò io.", "then": [ { "do": "quest", "start": "ruscello_canterino" }, { "do": "flag", "name": "nonna_chiesto" } ] },
-			{ "text": "Magari più tardi.", "then": [] }
+			{
+				"text": "Ci proverò io.",
+				"then": [
+					{
+						"do": "quest",
+						"start": "ruscello_canterino"
+					},
+					{
+						"do": "flag",
+						"name": "nonna_chiesto"
+					}
+				]
+			},
+			{
+				"text": "Magari più tardi.",
+				"then": []
+			}
 		]
 	},
 	"nonna_canzone": {
 		"lines": [
-			{ "who": "nonna", "text": "L'ho sentita! Il ruscello che canta... era da cinquant'anni che non succedeva." },
-			{ "who": "nonna", "text": "Tieni. Era di mia nonna: una nota caduta da una vecchia ninna nanna. Forse sai dove metterla." }
+			{
+				"who": "nonna",
+				"text": "L'ho sentita! Il ruscello che canta... era da cinquant'anni che non succedeva."
+			},
+			{
+				"who": "nonna",
+				"text": "Tieni. Era di mia nonna: una nota caduta da una vecchia ninna nanna. Forse sai dove metterla."
+			}
 		],
-		"then": [ { "do": "event", "name": "nonna_canzone_raccontata" } ]
+		"then": [
+			{
+				"do": "event",
+				"name": "nonna_canzone_raccontata"
+			}
+		]
 	},
 	"nonna_generico": {
 		"lines": [
-			{ "who": "nonna", "text": "La nebbia di domani sarà più dritta, vedrai. Ho ripreso il filo." }
+			{
+				"who": "nonna",
+				"text": "La nebbia di domani sarà più dritta, vedrai. Ho ripreso il filo."
+			}
 		],
 		"variants": [
-			{ "when": { "night": true }, "lines": [ { "who": "nonna", "text": "Di notte la lana si ammorbidisce. Anche le persone, a volte." } ] },
-			{ "when": { "flag": "pagina_1" }, "lines": [ { "who": "nonna", "text": "Il bosco ha ripreso colore! Lo sapevo che eri il tipo da ritrovare le cose." } ] }
+			{
+				"when": {
+					"night": true
+				},
+				"lines": [
+					{
+						"who": "nonna",
+						"text": "Di notte la lana si ammorbidisce. Anche le persone, a volte."
+					}
+				]
+			},
+			{
+				"when": {
+					"flag": "pagina_1"
+				},
+				"lines": [
+					{
+						"who": "nonna",
+						"text": "Il bosco ha ripreso colore! Lo sapevo che eri il tipo da ritrovare le cose."
+					}
+				]
+			}
 		]
 	},
 	"bruno_prima": {
 		"lines": [
-			{ "who": "bruno", "text": "Disastro! Catastrofe! E anche un po' di vento!" },
-			{ "who": "bruno", "text": "Sono Bruno, il postino. Il vento mi ha rubato tre lettere. Le ha sparse dappertutto, come coriandoli." },
-			{ "who": "bruno", "text": "Una sarà finita in alto, sopra il ruscello. Una sui rami del pianoro. E una... oltre il laghetto, credo. Io non nuoto: sono rotondo." }
+			{
+				"who": "bruno",
+				"text": "Disastro! Catastrofe! E anche un po' di vento!"
+			},
+			{
+				"who": "bruno",
+				"text": "Sono Bruno, il postino. Il vento mi ha rubato tre lettere. Le ha sparse dappertutto, come coriandoli."
+			},
+			{
+				"who": "bruno",
+				"text": "Una sarà finita in alto, sopra il ruscello. Una sui rami del pianoro. E una... oltre il laghetto, credo. Io non nuoto: sono rotondo."
+			}
 		],
 		"choices": [
-			{ "text": "Te le ritrovo io.", "then": [ { "do": "quest", "start": "lettere_al_vento" } ] },
-			{ "text": "Che tipo di lettere?", "next": "bruno_curioso" }
+			{
+				"text": "Te le ritrovo io.",
+				"then": [
+					{
+						"do": "quest",
+						"start": "lettere_al_vento"
+					}
+				]
+			},
+			{
+				"text": "Che tipo di lettere?",
+				"next": "bruno_curioso"
+			}
 		]
 	},
 	"bruno_curioso": {
 		"lines": [
-			{ "who": "bruno", "text": "Private! Cioè... una è per un lupo, una è per una nonna, e una è per me. Me la scrivo da solo, ogni anno." },
-			{ "who": "bruno", "text": "Me le ritroveresti?" }
+			{
+				"who": "bruno",
+				"text": "Private! Cioè... una è per un lupo, una è per una nonna, e una è per me. Me la scrivo da solo, ogni anno."
+			},
+			{
+				"who": "bruno",
+				"text": "Me le ritroveresti?"
+			}
 		],
 		"choices": [
-			{ "text": "Certo.", "then": [ { "do": "quest", "start": "lettere_al_vento" } ] }
+			{
+				"text": "Certo.",
+				"then": [
+					{
+						"do": "quest",
+						"start": "lettere_al_vento"
+					}
+				]
+			}
 		]
 	},
 	"bruno_attesa": {
-		"lines": [ { "who": "bruno", "text": "Le lettere? Le lettere! Ah, non ancora. Respiro. Respiro." } ]
+		"lines": [
+			{
+				"who": "bruno",
+				"text": "Le lettere? Le lettere! Ah, non ancora. Respiro. Respiro."
+			}
+		]
 	},
 	"bruno_consegna": {
 		"lines": [
-			{ "who": "bruno", "text": "Tutte e tre! Non so come ringraziarti. Ah, sì: grazie." },
-			{ "who": "bruno", "text": "Questa è quella per me. Dice: «Caro Bruno, sei un bravo postino». Ha ragione." }
+			{
+				"who": "bruno",
+				"text": "Tutte e tre! Non so come ringraziarti. Ah, sì: grazie."
+			},
+			{
+				"who": "bruno",
+				"text": "Questa è quella per me. Dice: «Caro Bruno, sei un bravo postino». Ha ragione."
+			}
 		],
-		"then": [ { "do": "event", "name": "bruno_lettere_consegnate" } ]
+		"then": [
+			{
+				"do": "event",
+				"name": "bruno_lettere_consegnate"
+			}
+		]
 	},
 	"bruno_dopo": {
-		"lines": [ { "who": "bruno", "text": "Da oggi lego le lettere con lo spago. Al vento non piacciono i nodi." } ]
+		"lines": [
+			{
+				"who": "bruno",
+				"text": "Da oggi lego le lettere con lo spago. Al vento non piacciono i nodi."
+			}
+		]
+	},
+	"madama_prima": {
+		"lines": [
+			{
+				"who": "madama",
+				"text": "Shh! Questa è una piazza, non una biblioteca. Cioè, è anche una biblioteca. Parla piano lo stesso."
+			}
+		]
+	},
+	"madama_dopo1": {
+		"lines": [
+			{
+				"who": "madama",
+				"text": "Il Libro respira meglio, da quando gli hai ridato la prima pagina. Lo sento sfogliarsi da solo, di notte."
+			},
+			{
+				"who": "madama",
+				"text": "La seconda pagina è caduta nel Lago di Cristallo, a est. Il ponte ora regge: l'ho provato io. Due volte."
+			}
+		]
+	},
+	"madama_dopo2": {
+		"lines": [
+			{
+				"who": "madama",
+				"text": "Due pagine su sei. Il Borgo ha ripreso tutti i suoi colori: guarda i cappelli delle case!"
+			},
+			{
+				"who": "madama",
+				"text": "La prossima strada porta alle isole sospese. Ma è ancora un abbozzo: il Libro deve riposare prima di disegnarla."
+			}
+		]
+	},
+	"tartufo": {
+		"lines": [
+			{
+				"who": "tartufo",
+				"text": "Sono Tartufo, fornaio. Il pane di Fungaia cresce come i funghi: in una notte, e solo se piove."
+			},
+			{
+				"who": "tartufo",
+				"text": "Da quando il Libro sbiadisce, le pagnotte escono bianche. Bianche bianche. Non è normale, per una pagnotta."
+			}
+		],
+		"variants": [
+			{
+				"when": {
+					"flag": "pagina_1_nel_libro"
+				},
+				"lines": [
+					{
+						"who": "tartufo",
+						"text": "Stamattina una pagnotta è uscita dorata! Una sola, ma è un inizio."
+					}
+				]
+			}
+		]
+	},
+	"tartufo_lago": {
+		"lines": [
+			{
+				"who": "tartufo",
+				"text": "Hai l'odore del lago addosso. Tieni, una pagnotta a forma di pesce. Dorata, come si deve."
+			}
+		]
+	},
+	"ondina_muta": {
+		"lines": [
+			{
+				"who": "ondina",
+				"text": "(Ondina apre il becco. Non esce niente. Indica il canneto, poi il proprio cuore.)"
+			},
+			{
+				"who": "lumo",
+				"text": "Credo voglia dire: nel canneto c'è qualcosa che le appartiene. O che ha il singhiozzo."
+			}
+		]
+	},
+	"ondina_ocarina": {
+		"lines": [
+			{
+				"who": "ondina",
+				"text": "(Ondina guarda l'ocarina e chiude gli occhi. Muove il collo a tempo, come se ricordasse una canzone.)"
+			},
+			{
+				"who": "lumo",
+				"text": "Le ninfee dormono sotto l'acqua, oltre il canneto. Svegliale, e io salto dietro di te. Forse."
+			}
+		]
+	},
+	"ondina_voce": {
+		"lines": [
+			{
+				"who": "ondina",
+				"text": "La mia voce... è tornata. Il lago si è ricordato della sua canzone, e io della mia."
+			},
+			{
+				"who": "ondina",
+				"text": "Vi porto io al Borgo, quando vorrete. La mia barca ha sempre un posto per chi restituisce le cose."
+			}
+		]
 	}
 }

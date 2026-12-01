@@ -1,26 +1,94 @@
 {
 	"cooldown": 26,
 	"barks": {
-		"notte": [ "Ora la mia lanterna serve davvero. Mi piace quando servo.", { "text": "Ti ricordi le lucciole? Mi hanno disegnato. Io non ho mai disegnato nessuno.", "when": { "seen": "volpe_di_lucciole" } } ],
-		"pioggia": [ "Pioggia! Mi si bagna la coda, ma la lanterna no. Mistero.", "Senti l'odore? È l'odore dei funghi che crescono." ],
-		"neve": [ "Neve! Ogni fiocco è diverso. Questo l'ho già visto, però." ],
-		"vento": [ "Tieni premuto il salto quando sei in aria! Il vento ti porta. A me no, peso troppo di coda." ],
-		"nebbia": [ "Shh. Con la nebbia escono le Nebbioline. Se corri, scappano.", "Nella nebbia mi sento più coraggioso. Nessuno vede quando tremo." ],
-		"arcobaleno": [ "Un giorno troverò dove finisce. Un giorno." ],
-		"acqua": [ "Brr! L'acqua è bella da guardare. Da lontano.", "Io aspetto qui. Le volpi asciutte sono volpi felici." ],
-		"nota": [ "Una nota! Canticchiala, così non scappa." ],
-		"checkpoint": [ "Mi piacciono le pietre-segnalibro. Sanno sempre dove sei." ],
-		"caduta": [ "Ti ho quasi presa. Quasi. Ho le zampe corte.", "Va tutto bene? Il narratore ha riavvolto un pezzetto." ],
-		"inattivo": [ "Se aspettiamo ancora un po', il bosco ci racconta qualcosa.", "Ho fame. Le volpi hanno sempre un po' fame." ],
-		"carezza": [ "Mmh. Ancora un po' dietro l'orecchio.", "Questa la ricorderò.", "Grazie. Nessuno mi accarezzava da... da sempre, credo." ],
-		"comando_vuoto": [ "Qui non c'è niente da fare. Ma grazie per avermelo chiesto!", "Annuso... annuso... niente." ],
-		"bosco_sbiadito": [ "Resta vicino alla mia luce. Senza, quelle piattaforme non esistono." ],
-		"belvedere": [ "Da qui si vede tutto. Anche le cose che non ci sono più." ],
-		"bracieri": [ "Uno acceso! La luce si ricorda di sé." ],
-		"nebbiolina": [ "Hai fatto amicizia con una Nebbiolina! Io ci ho messo tre inverni." ],
-		"canzone": [ "Il ruscello canta! Io non so cantare. Però so ascoltare forte." ],
-		"nome_sbagliato": [ "LUMO. Con la U. Come in... lUce." ],
-		"coniglio": [ "Hai visto?! Aveva un CAPPELLO." ],
-		"pagina": [ { "text": "Ti ricordi quando ho starnutito sulla tua sciarpa? Guarda dove siamo arrivati.", "when": { "flag": "pagina_1" } } ]
+		"notte": [
+			"Ora la mia lanterna serve davvero. Mi piace quando servo.",
+			{
+				"text": "Ti ricordi le lucciole? Mi hanno disegnato. Io non ho mai disegnato nessuno.",
+				"when": {
+					"seen": "volpe_di_lucciole"
+				}
+			}
+		],
+		"pioggia": [
+			"Pioggia! Mi si bagna la coda, ma la lanterna no. Mistero.",
+			"Senti l'odore? È l'odore dei funghi che crescono."
+		],
+		"neve": [
+			"Neve! Ogni fiocco è diverso. Questo l'ho già visto, però."
+		],
+		"vento": [
+			"Tieni premuto il salto quando sei in aria! Il vento ti porta. A me no, peso troppo di coda."
+		],
+		"nebbia": [
+			"Shh. Con la nebbia escono le Nebbioline. Se corri, scappano.",
+			"Nella nebbia mi sento più coraggioso. Nessuno vede quando tremo."
+		],
+		"arcobaleno": [
+			"Un giorno troverò dove finisce. Un giorno."
+		],
+		"acqua": [
+			"Brr! L'acqua è bella da guardare. Da lontano.",
+			"Io aspetto qui. Le volpi asciutte sono volpi felici."
+		],
+		"nota": [
+			"Una nota! Canticchiala, così non scappa."
+		],
+		"checkpoint": [
+			"Mi piacciono le pietre-segnalibro. Sanno sempre dove sei."
+		],
+		"caduta": [
+			"Ti ho quasi presa. Quasi. Ho le zampe corte.",
+			"Va tutto bene? Il narratore ha riavvolto un pezzetto."
+		],
+		"inattivo": [
+			"Se aspettiamo ancora un po', il bosco ci racconta qualcosa.",
+			"Ho fame. Le volpi hanno sempre un po' fame."
+		],
+		"carezza": [
+			"Mmh. Ancora un po' dietro l'orecchio.",
+			"Questa la ricorderò.",
+			"Grazie. Nessuno mi accarezzava da... da sempre, credo."
+		],
+		"comando_vuoto": [
+			"Qui non c'è niente da fare. Ma grazie per avermelo chiesto!",
+			"Annuso... annuso... niente."
+		],
+		"bosco_sbiadito": [
+			"Resta vicino alla mia luce. Senza, quelle piattaforme non esistono."
+		],
+		"belvedere": [
+			"Da qui si vede tutto. Anche le cose che non ci sono più."
+		],
+		"bracieri": [
+			"Uno acceso! La luce si ricorda di sé."
+		],
+		"nebbiolina": [
+			"Hai fatto amicizia con una Nebbiolina! Io ci ho messo tre inverni."
+		],
+		"canzone": [
+			"Il ruscello canta! Io non so cantare. Però so ascoltare forte."
+		],
+		"nome_sbagliato": [
+			"LUMO. Con la U. Come in... lUce."
+		],
+		"coniglio": [
+			"Hai visto?! Aveva un CAPPELLO."
+		],
+		"pagina": [
+			{
+				"text": "Ti ricordi quando ho starnutito sulla tua sciarpa? Guarda dove siamo arrivati.",
+				"when": {
+					"flag": "pagina_1"
+				}
+			}
+		],
+		"lago": [
+			"Tanta. Acqua. Troppa acqua, per una volpe sola.",
+			"Se cado, mi riprendi? Bene. Volevo solo saperlo."
+		],
+		"ocarina": [
+			"Suona ancora! Le orecchie mi fanno il solletico."
+		]
 	}
 }

@@ -29,7 +29,8 @@
 		"journal_empty": "Nessuna impresa, per ora. Ma la fiaba è appena cominciata.",
 		"main": "Principale",
 		"side": "Secondaria",
-		"done": "compiuta"
+		"done": "compiuta",
+		"map": "Mappa"
 	},
 	"options": {
 		"reduce_motion": "Movimenti di camera ridotti",
@@ -43,13 +44,16 @@
 		"checkpoint": "Una pietra-segnalibro: da qui la fiaba potrà ripartire.",
 		"note": "Una nota della melodia nascosta (%d/%d)",
 		"song": "Il ruscello ha imparato una canzone.",
-		"pond": "L'acqua del laghetto è troppo fonda… la fiaba riprova dalla riva."
+		"pond": "L'acqua del laghetto è troppo fonda… la fiaba riprova dalla riva.",
+		"lake_pond": "Il lago è troppo profondo… la fiaba riprova dalla riva."
 	},
 	"misc": {
 		"rotate": "Gira il telefono:\nle fiabe si leggono in orizzontale."
 	},
 	"areas": {
-		"primalba": "Bosco di Primalba"
+		"primalba": "Bosco di Primalba",
+		"fungaia": "Borgo di Fungaia",
+		"lago": "Lago di Cristallo"
 	},
 	"lab": {
 		"heading": "Laboratorio",

@@ -3,35 +3,161 @@
 	"emotion": "gioia",
 	"story": true,
 	"steps": [
-		{ "do": "lock" },
-		{ "do": "wait", "t": 1.0 },
-		{ "do": "letterbox", "on": true },
-		{ "do": "camera", "focus": "owl", "focus_weight": 0.7, "zoom": 0.85, "speed": 0.45, "handheld": 0.6 },
-		{ "do": "narrate", "text": "Le tre luci si guardarono. Poi guardarono il gufo. E il gufo, finalmente, si ricordò di sé." },
-		{ "do": "call", "method": "owl_recolor", "wait": true },
-		{ "do": "anim", "who": "owl", "name": "spread" },
-		{ "do": "sfx", "name": "hoot", "pitch": 1.15, "volume": 0 },
-		{ "do": "say", "who": "grisaglia", "text": "Grisaglia! Mi chiamo Grisaglia. Sono il gufo che conta le stelle perché non si perdano." },
-		{ "do": "say", "who": "grisaglia", "text": "E questa... questa è vostra. L'ho tenuta al caldo." },
-		{ "do": "music", "panorama": true },
-		{ "do": "call", "method": "page_descend", "wait": true },
-		{ "do": "anim", "who": "hero", "name": "happy" },
-		{ "do": "narrate", "text": "La pagina tremava, come chi torna a casa dopo tanto tempo." },
-		{ "do": "camera", "focus": "hero", "offset": [0, -120], "zoom": 0.72, "speed": 0.35, "handheld": 0.4 },
-		{ "do": "call", "method": "recolor_wave", "wait": true },
-		{ "do": "flag", "name": "pagina_1" },
-		{ "do": "event", "name": "pagina_1" },
-		{ "do": "chapter_title", "text": "Fine del primo capitolo", "sub": "La volpe e la lanterna" },
-		{ "do": "anim", "who": "lumo", "name": "wag" },
-		{ "do": "sfx", "name": "yip" },
-		{ "do": "say", "who": "lumo", "text": "Una pagina! Ne mancano... quante?" },
-		{ "do": "narrate", "text": "Cinque. Ne mancano cinque." },
-		{ "do": "narrate", "text": "Lo so perché... be', perché lo so. I narratori sanno le cose. Di solito." },
-		{ "do": "music", "panorama": false },
-		{ "do": "anim", "who": "lumo", "name": "none" },
-		{ "do": "anim", "who": "hero", "name": "none" },
-		{ "do": "camera_release" },
-		{ "do": "letterbox", "on": false },
-		{ "do": "unlock" }
+		{
+			"do": "lock"
+		},
+		{
+			"do": "wait",
+			"t": 1.0
+		},
+		{
+			"do": "letterbox",
+			"on": true
+		},
+		{
+			"do": "camera",
+			"focus": "owl",
+			"focus_weight": 0.7,
+			"zoom": 0.85,
+			"speed": 0.45,
+			"handheld": 0.6
+		},
+		{
+			"do": "narrate",
+			"text": "Le tre luci si guardarono. Poi guardarono il gufo. E il gufo, finalmente, si ricordò di sé."
+		},
+		{
+			"do": "call",
+			"method": "owl_recolor",
+			"wait": true
+		},
+		{
+			"do": "anim",
+			"who": "owl",
+			"name": "spread"
+		},
+		{
+			"do": "sfx",
+			"name": "hoot",
+			"pitch": 1.15,
+			"volume": 0
+		},
+		{
+			"do": "say",
+			"who": "grisaglia",
+			"text": "Grisaglia! Mi chiamo Grisaglia. Sono il gufo che conta le stelle perché non si perdano."
+		},
+		{
+			"do": "say",
+			"who": "grisaglia",
+			"text": "E questa... questa è vostra. L'ho tenuta al caldo."
+		},
+		{
+			"do": "music",
+			"panorama": true
+		},
+		{
+			"do": "call",
+			"method": "page_descend",
+			"wait": true
+		},
+		{
+			"do": "anim",
+			"who": "hero",
+			"name": "happy"
+		},
+		{
+			"do": "narrate",
+			"text": "La pagina tremava, come chi torna a casa dopo tanto tempo."
+		},
+		{
+			"do": "camera",
+			"focus": "hero",
+			"offset": [
+				0,
+				-120
+			],
+			"zoom": 0.72,
+			"speed": 0.35,
+			"handheld": 0.4
+		},
+		{
+			"do": "call",
+			"method": "recolor_wave",
+			"wait": true
+		},
+		{
+			"do": "flag",
+			"name": "pagina_1"
+		},
+		{
+			"do": "event",
+			"name": "pagina_1"
+		},
+		{
+			"do": "chapter_title",
+			"text": "Fine del primo capitolo",
+			"sub": "La volpe e la lanterna"
+		},
+		{
+			"do": "anim",
+			"who": "lumo",
+			"name": "wag"
+		},
+		{
+			"do": "sfx",
+			"name": "yip"
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "Una pagina! Ne mancano... quante?"
+		},
+		{
+			"do": "narrate",
+			"text": "Cinque. Ne mancano cinque."
+		},
+		{
+			"do": "narrate",
+			"text": "Lo so perché... be', perché lo so. I narratori sanno le cose. Di solito."
+		},
+		{
+			"do": "say",
+			"who": "grisaglia",
+			"text": "Portatela al Grande Libro, nel Borgo di Fungaia. È a est, oltre il laghetto."
+		},
+		{
+			"do": "say",
+			"who": "grisaglia",
+			"text": "I miei amici del bosco vi hanno intrecciato un ponte di rami. È un po' storto, ma tiene."
+		},
+		{
+			"do": "call",
+			"method": "refresh_bridges"
+		},
+		{
+			"do": "music",
+			"panorama": false
+		},
+		{
+			"do": "anim",
+			"who": "lumo",
+			"name": "none"
+		},
+		{
+			"do": "anim",
+			"who": "hero",
+			"name": "none"
+		},
+		{
+			"do": "camera_release"
+		},
+		{
+			"do": "letterbox",
+			"on": false
+		},
+		{
+			"do": "unlock"
+		}
 	]
 }

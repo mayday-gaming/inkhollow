@@ -7,6 +7,7 @@ var deep := false
 var freezable := false
 var surface_y := 0.0
 var respawn := Vector2.ZERO
+var span := Vector2.ZERO
 
 var _water: Polygon2D
 var _ice_body: StaticBody2D
@@ -27,6 +28,8 @@ func setup(def: Dictionary, ground_y: Callable) -> void:
 	var top := float(def.surface)
 	var bottom := float(def.bottom)
 	surface_y = top
+	span = Vector2(x0, x1)
+	add_to_group("water")
 	if def.has("respawn"):
 		respawn = Vector2(def.respawn[0], def.respawn[1])
 

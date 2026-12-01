@@ -25,6 +25,7 @@ var surface := "grass"
 var pose := "none"            # posa da regia (cutscene): sleep, look_up, pet, wave...
 var emote_height := 118.0
 var _auto_x := INF
+var _song_cd := 0.0
 var rig: PlayerRig
 
 var _coyote := 0.0
@@ -79,6 +80,7 @@ func _physics_process(delta: float) -> void:
 
 	_buffer = float(cfg.jump_buffer) if jump_pressed else maxf(_buffer - delta, 0.0)
 	_climb_cooldown = maxf(_climb_cooldown - delta, 0.0)
+	_song_cd = maxf(_song_cd - delta, 0.0)
 
 	if state == State.CLIMB:
 		_climb(dir, vdir, jump_pressed)
@@ -333,6 +335,23 @@ func auto_walk(x: float) -> void:
 
 func auto_walking() -> bool:
 	return _auto_x != INF
+
+
+## L'ocarina: quattro note (do, mi, sol, do) che svegliano le cose addormentate.
+func play_song() -> void:
+	if _song_cd > 0.0:
+		return
+	_song_cd = 2.0
+	sitting = false
+	pose = "wave"
+	Events.emit_event("song", {"x": global_position.x, "y": global_position.y - 40.0})
+	for st in [0, 4, 7, 12]:
+		AudioDirector.sfx("ocarina", global_position, {"volume": -2.0, "pitch": pow(2.0, st / 12.0)})
+		var n := preload("res://src/player/music_note.gd").new()
+		get_parent().add_child(n)
+		n.global_position = global_position + Vector2(10 * facing, -90)
+		await get_tree().create_timer(0.22).timeout
+	pose = "none"
 
 
 func sit() -> void:

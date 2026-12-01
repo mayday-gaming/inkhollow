@@ -23,8 +23,8 @@ func _ready() -> void:
 	panel.add_child(veil)
 
 	var outer := VBoxContainer.new()
-	outer.position = Vector2(240, 96)
-	outer.custom_minimum_size = Vector2(800, 0)
+	outer.position = Vector2(100, 40)
+	outer.custom_minimum_size = Vector2(1080, 0)
 	outer.add_theme_constant_override("separation", 4)
 	panel.add_child(outer)
 	_heading = Label.new()
@@ -77,10 +77,23 @@ func _show_main() -> void:
 	var first := MenuFactory.button(_box, Data.text("pause.resume"), close)
 	_save_button = MenuFactory.button(_box, Data.text("pause.save"), _save)
 	MenuFactory.button(_box, Data.text("pause.journal"), _show_journal)
+	MenuFactory.button(_box, Data.text("pause.map"), _show_map)
 	MenuFactory.button(_box, Data.text("pause.options"), _show_options)
 	MenuFactory.button(_box, Data.text("pause.lab"), _show_lab)
 	MenuFactory.button(_box, Data.text("pause.to_title"), _to_title)
 	first.grab_focus()
+
+
+func _show_map() -> void:
+	_page(Data.text("pause.map"))
+	var map := MapPage.new()
+	map.current = world.area_id
+	map.travel_requested.connect(func(area: String) -> void:
+		close()
+		world.travel(area, "map"))
+	_box.add_child(map)
+	var back := MenuFactory.button(_box, Data.text("pause.back"), _show_main)
+	back.grab_focus()
 
 
 func _show_journal() -> void:

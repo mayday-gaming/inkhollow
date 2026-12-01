@@ -1,0 +1,55 @@
+{
+	"id": "capitolo2",
+	"kind": "main",
+	"title": "Il lago che ricordava",
+	"steps": [
+		{
+			"id": "ondina",
+			"text": "Raggiungi il Lago di Cristallo (a est del Borgo)",
+			"until": {
+				"event": "lago_arrivo"
+			}
+		},
+		{
+			"id": "conchiglia",
+			"text": "Cerca nel canneto ciò che Ondina ha perso",
+			"until": {
+				"event": "ocarina"
+			}
+		},
+		{
+			"id": "ninfee",
+			"text": "Suona l'ocarina e attraversa il lago sulle ninfee",
+			"until": {
+				"event": "ninfee_attraversate"
+			}
+		},
+		{
+			"id": "campane",
+			"text": "Fai suonare le tre campane di cristallo",
+			"until": {
+				"event": "campane_suonate"
+			}
+		},
+		{
+			"id": "isola",
+			"text": "Lasciati portare all'isola dalla Carpa Luna",
+			"until": {
+				"event": "pagina_2"
+			}
+		},
+		{
+			"id": "libro",
+			"text": "Riporta la seconda pagina al Grande Libro",
+			"until": {
+				"event": "pagina_2_nel_libro"
+			}
+		}
+	],
+	"on_complete": [
+		{
+			"do": "flag",
+			"name": "capitolo2_completo"
+		}
+	]
+}

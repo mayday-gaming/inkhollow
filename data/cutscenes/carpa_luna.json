@@ -1,0 +1,104 @@
+{
+	"id": "carpa_luna",
+	"emotion": "meraviglia",
+	"story": true,
+	"steps": [
+		{
+			"do": "lock"
+		},
+		{
+			"do": "letterbox",
+			"on": true
+		},
+		{
+			"do": "camera",
+			"focus": [
+				5500,
+				380
+			],
+			"focus_weight": 0.85,
+			"zoom": 0.72,
+			"speed": 0.35,
+			"handheld": 1.4
+		},
+		{
+			"do": "shake",
+			"amount": 5
+		},
+		{
+			"do": "narrate",
+			"text": "Le tre campane suonarono insieme. Il lago tremò come una tazza di tè quando passa un gigante."
+		},
+		{
+			"do": "anim",
+			"who": "carpa",
+			"name": "rise"
+		},
+		{
+			"do": "wait",
+			"t": 2.6
+		},
+		{
+			"do": "music",
+			"panorama": true
+		},
+		{
+			"do": "say",
+			"who": "carpa",
+			"text": "Chi suona la canzone del lago? Era tanto che nessuno la ricordava."
+		},
+		{
+			"do": "say",
+			"who": "carpa",
+			"text": "Io conservo i riflessi di chiunque mi abbia attraversato. Ricordo te, piccola luce. Eri qui, tanto tempo fa, prima di avere un nome."
+		},
+		{
+			"do": "emote",
+			"who": "lumo",
+			"icon": "?"
+		},
+		{
+			"do": "say",
+			"who": "carpa",
+			"text": "Ma tu, bambina... il lago non ti riflette. Non ho nessun ricordo di te. Come se non fossi di qui."
+		},
+		{
+			"do": "say",
+			"who": "tilde",
+			"text": "Io... non so da dove vengo."
+		},
+		{
+			"do": "say",
+			"who": "carpa",
+			"text": "Allora andiamo dove le cose si ritrovano. La vostra pagina dorme sull'isola. Salite."
+		},
+		{
+			"do": "event",
+			"name": "carpa_sveglia"
+		},
+		{
+			"do": "call",
+			"method": "carp_ride",
+			"wait": true
+		},
+		{
+			"do": "music",
+			"panorama": false
+		},
+		{
+			"do": "camera_release"
+		},
+		{
+			"do": "letterbox",
+			"on": false
+		},
+		{
+			"do": "unlock"
+		},
+		{
+			"do": "narrate",
+			"text": "Il Narratore prese nota: «Il lago non riflette Tilde». Poi cancellò la nota. Poi la riscrisse.",
+			"wait": false
+		}
+	]
+}

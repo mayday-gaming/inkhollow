@@ -32,6 +32,8 @@ var ink_ledges: Array = []
 var braziers: Array = []
 var fox_spots: Array = []
 var npcs: Array = []
+var song_targets: Array = []
+var pending_bridges: Array = []
 
 var _ui_hidden: Dictionary = {}
 var _respawning := false
@@ -100,6 +102,11 @@ func _ready() -> void:
 	actors["hero"] = player
 	actors["tilde"] = player
 	StoryObjects.build(self, level, area_def, builder)
+	AreaLinks.build(self, level, area_def, builder)
+	var visited: Array = GameState.data.get("visited", [])
+	if not visited.has(area_id):
+		visited.append(area_id)
+	GameState.data["visited"] = visited
 	_build_lumo()
 	fade_post = FadePost.new()
 	add_child(fade_post)
@@ -110,16 +117,22 @@ func _ready() -> void:
 	Events.fired.connect(_on_event)
 	player.jumped.connect(_on_jumped)
 
+	var arriving := str(GameState.data.get("entry", ""))
 	_place_player_from_save()
+	if lumo.is_friend():
+		lumo.global_position = Vector2(player.global_position.x - 70.0, builder.ground_y(player.global_position.x - 70.0))
 	camera.snap()
 	SurpriseDirector.running = true
+	if arriving != "":
+		location_title.show_title(Data.text(str(area_def.name_key)), str(area_def.get("subtitle", "")), 0.5)
+		return
 	_start_story()
 
 
 ## Inizio: la prima volta parte il risveglio; tornando a una partita, il narratore saluta.
 func _start_story() -> void:
 	await get_tree().create_timer(0.4).timeout
-	if not (GameState.data.get("scenes_seen", []) as Array).has("risveglio"):
+	if area_id == "primalba" and not (GameState.data.get("scenes_seen", []) as Array).has("risveglio"):
 		player.place(Vector2(area_def.spawn[0], area_def.spawn[1]))
 		camera.snap()
 		Cinema.play("risveglio")
@@ -137,6 +150,20 @@ func _build_lumo() -> void:
 	actors["lumo"] = lumo
 	if GameState.flag("lumo_amico"):
 		lumo.join()
+
+
+## Viaggio verso un'altra area (uscite, mappa): salva e ricarica la scena di gioco.
+func travel(target_area: String, entry: String) -> void:
+	if _respawning:
+		return
+	_respawning = true
+	player.controls_enabled = false
+	save_now(false)
+	GameState.data["area"] = target_area
+	GameState.data["entry"] = entry
+	GameState.data["player"] = {}
+	SaveSystem.autosave()
+	SceneRouter.goto("res://scenes/world/world.tscn", 0.6)
 
 
 func actor(id: String) -> Node2D:
@@ -180,6 +207,62 @@ func chapter_title(text: String, sub: String) -> void:
 	await chapter.show_chapter(text, sub)
 
 
+## Costruisce i ponti la cui condizione è diventata vera (es. dopo una pagina).
+func refresh_bridges() -> void:
+	for b in pending_bridges.duplicate():
+		if Conditions.check(b.get("when", {})):
+			builder.add_ledge(level, float(b.x), float(b.y), float(b.w))
+			pending_bridges.erase(b)
+			FxPool.burst("dust", Vector2(float(b.x), float(b.y)), {"amount": 14})
+
+
+## Una pagina scende dall'alto fino a Tilde (capitolo 2, il campanile dell'isola).
+func page_from_sky() -> void:
+	var page := Node2D.new()
+	page.set_script(preload("res://src/world/floating_page.gd"))
+	level.add_child(page)
+	await page.descend(player.global_position + Vector2(180, -320), player.global_position + Vector2(0, -95))
+
+
+## Onda di colore che parte da Tilde.
+func recolor_here() -> void:
+	await fade_post.wave(player.global_position.x)
+
+
+## Il Grande Libro riceve la pagina che Tilde ha in mano.
+func book_insert() -> void:
+	await actors["libro"].insert_page(player.global_position + Vector2(0, -90))
+	await fade_post.wave(actors["libro"].global_position.x, 3.0)
+
+
+## La Carpa Luna porta Tilde e Lumo dall'ultimo pontile all'isola.
+func carp_ride() -> void:
+	var carp: Node2D = actors["carpa"]
+	var start := Vector2(5330, 452)
+	var end_x := 6060.0
+	carp.global_position = Vector2(5350, 470)
+	player.set_physics_process(false)
+	lumo.scripted_move(lumo.global_position.x, 1.0, true)
+	var t := 0.0
+	var dur := 0.3 if Cinema.skipping else 7.0
+	while t < dur:
+		t += get_process_delta_time()
+		var k := t / dur
+		k = k * k * (3.0 - 2.0 * k)
+		carp.global_position = Vector2(lerpf(5350.0, end_x, k), 470.0 + sin(t * 1.6) * 6.0)
+		player.global_position = carp.global_position + Vector2(-20, -36)
+		lumo.global_position = carp.global_position + Vector2(-90, -30)
+		player.sitting = true
+		await get_tree().process_frame
+	player.global_position = Vector2(6150, builder.ground_y(6150) - 4.0)
+	lumo.global_position = Vector2(6090, builder.ground_y(6110))
+	player.sitting = false
+	player.velocity = Vector2.ZERO
+	player.set_physics_process(true)
+	lumo.release()
+	GameState.set_flag("carpa_sveglia")
+
+
 func give_note(id: String) -> void:
 	var notes: Array = GameState.data.get("notes", [])
 	if notes.has(id):
@@ -213,6 +296,15 @@ func _on_event(event_name: String, data: Dictionary) -> void:
 		"respawn": Narrator.event("caduta", true)
 		"nota": Narrator.event("nota", true)
 		"guardiano_visto": GameState.set_flag("guardiano_visto")
+		"bell_rung":
+			var all_rung := true
+			for t in song_targets:
+				if t.kind == "bell" and not t.active:
+					all_rung = false
+			if all_rung and not GameState.flag("carpa_sveglia"):
+				Events.emit_event("campane_suonate")
+				await get_tree().create_timer(1.5).timeout
+				Cinema.play("carpa_luna")
 		"bracieri_accesi":
 			await get_tree().create_timer(1.2).timeout
 			Cinema.play("pagina_ritrovata")
@@ -280,6 +372,12 @@ func _build_screen_layers() -> void:
 
 func _place_player_from_save() -> void:
 	var d := GameState.data
+	var entry := str(d.get("entry", ""))
+	if entry != "":
+		d["entry"] = ""
+		var e: Array = area_def.get("entries", {}).get(entry, area_def.spawn)
+		player.place(Vector2(e[0], builder.ground_y(float(e[0])) - 4.0), int(e[2]) if e.size() > 2 else 1)
+		return
 	var cp: Dictionary = d.get("checkpoint", {})
 	for c in builder.checkpoints:
 		if cp.get("area", "") == area_id and cp.get("id", "") == c.checkpoint_id:
@@ -360,6 +458,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact") and not busy and player.controls_enabled:
 		get_viewport().set_input_as_handled()
 		_interact()
+	elif event.is_action_pressed("song") and not busy and player.controls_enabled and GameState.flag("ocarina"):
+		get_viewport().set_input_as_handled()
+		player.play_song()
 	elif event.is_action_pressed("companion") and not busy and player.controls_enabled and lumo.is_friend():
 		get_viewport().set_input_as_handled()
 		_command_lumo()

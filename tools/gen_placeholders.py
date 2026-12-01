@@ -122,7 +122,12 @@ def clear_edges(img, top=3, bottom=2):
     return Image.fromarray(a, "RGBA")
 
 
+AREA = "primalba"
+
+
 def save(img, out, rel):
+    if AREA != "primalba" and rel.startswith("environments/primalba/"):
+        rel = rel.replace("environments/primalba/", "environments/%s/" % AREA)
     if "environments/" in rel and img.size[0] == W:
         img = clear_edges(img)
     path = os.path.join(out, rel)
@@ -776,12 +781,16 @@ def gen_ui(out):
     button("touch_up", [(0, -26), (-26, 14), (26, 14)])
     button("touch_jump", [(0, -30), (-30, 4), (-12, 4), (-12, 28), (12, 28), (12, 4), (30, 4)])
     # Interagisci (fumetto) e chiama Lumo (zampa)
-    for rel, kind in (("touch_interact", "bubble"), ("touch_paw", "paw")):
+    for rel, kind in (("touch_interact", "bubble"), ("touch_paw", "paw"), ("touch_song", "note")):
         img = Image.new("RGBA", (s * 2, s * 2), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
         d.ellipse([8, 8, s * 2 - 8, s * 2 - 8], fill=(255, 244, 228, 70), outline=(255, 244, 228, 170), width=5)
         ink = (255, 248, 238, 220)
-        if kind == "bubble":
+        if kind == "note":
+            d.ellipse([s - 50, s + 10, s - 6, s + 46], fill=ink)
+            d.rectangle([s - 16, s - 50, s - 4, s + 30], fill=ink)
+            d.polygon([(s - 16, s - 50), (s + 40, s - 30), (s + 40, s - 14), (s - 4, s - 30)], fill=ink)
+        elif kind == "bubble":
             d.rounded_rectangle([s - 60, s - 46, s + 60, s + 30], radius=26, fill=ink)
             d.polygon([(s - 30, s + 24), (s - 44, s + 56), (s - 4, s + 26)], fill=ink)
         else:
@@ -800,6 +809,173 @@ def gen_ui(out):
 
 # ---------------------------------------------------------------- main -----
 
+def gen_layers(out, rng):
+    ridge_layer(out, rng, "environments/primalba/mountains.png", 420, 150,
+                [(2, 50), (3, 36), (7, 14), (13, 6)], mix(P["mount"], P["haze"], 0.15), P["mount"] * 0.9, 0.45)
+    ridge_layer(out, rng, "environments/primalba/hills.png", 380, 120,
+                [(1, 30), (3, 22), (5, 10)], P["hill"], P["hill"] * 0.85, 0.35, rim_amt=0.35)
+    ridge_layer(out, rng, "environments/primalba/forest_far.png", 400, 210,
+                [(2, 18), (5, 8)], P["far_forest"], P["far_forest"] * 0.8, 0.28, rim_amt=0.3,
+                trees=tree_drawer(rng, 70, 70, False))
+    ridge_layer(out, rng, "environments/primalba/forest_near.png", 560, 400,
+                [(1, 14), (4, 9)], P["near_forest"] * 1.12, P["near_forest"] * 0.75, 0.14, rim_amt=0.5, edge=0.06,
+                trees=tree_drawer(rng, 30, 135, True, jitter=0.3))
+
+
+def gen_area(out, name, palette, seed, extra):
+    """Un set completo di livelli e oggetti per un'altra area, con la sua palette."""
+    global AREA
+    saved = dict(P)
+    P.update({k: hexc(v) for k, v in palette.items()})
+    AREA = name
+    rng = np.random.default_rng(seed)
+    gen_islands(out, rng)
+    gen_layers(out, rng)
+    gen_foreground(out, rng)
+    gen_ground_tiles(out, rng)
+    gen_props(out, rng)
+    gen_lantern(out, rng)
+    extra(out, rng)
+    AREA = "primalba"
+    P.clear()
+    P.update(saved)
+
+
+def gen_fungaia_extra(out, rng):
+    for i, (cap, cap_b) in enumerate([("#e07a5f", "#a8483a"), ("#5f9f9a", "#3a6a6a"), ("#e0b25f", "#a8783a")]):
+        w, h = 300, 360
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        stem = capsule_sprite(170, 230, hexc("#f4e6cf"), hexc("#cdb59a"), rng, radius=50)
+        img.alpha_composite(stem, (65, 128))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([125, 250, 175, 358], radius=24, fill=(92, 60, 44, 255))
+        d.ellipse([160, 300, 168, 308], fill=(230, 190, 110, 255))
+        d.ellipse([90, 190, 130, 230], fill=(255, 214, 140, 255), outline=(120, 84, 60, 255), width=5)
+        d.ellipse([175, 170, 210, 205], fill=(255, 214, 140, 255), outline=(120, 84, 60, 255), width=5)
+        m = Image.new("L", (w * 2, 300), 0)
+        ImageDraw.Draw(m).pieslice([0, 20, w * 2, 520], 180, 360, fill=255)
+        m = m.filter(ImageFilter.GaussianBlur(2)).resize((w, 150), Image.LANCZOS)
+        a = np.asarray(m, dtype=np.float32) / 255.0
+        capimg = to_rgba(painterly_fill(150, w, hexc(cap), hexc(cap_b), rng, brush_amt=0.14), a)
+        cd = ImageDraw.Draw(capimg)
+        for sx, sy, r in [(70, 70, 16), (150, 40, 20), (230, 75, 14), (110, 110, 10), (200, 115, 11)]:
+            cd.ellipse([sx - r, sy - r * 0.8, sx + r, sy + r * 0.8], fill=(250, 236, 214, 235))
+        img.alpha_composite(capimg, (0, 0))
+        save(img.filter(ImageFilter.GaussianBlur(0.5)), out, "environments/primalba/house_%d.png" % i)
+
+
+def gen_lago_extra(out, rng):
+    w, h = 160, 46
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.pieslice([4, 4, w - 4, h - 2], 20, 340, fill=(96, 150, 92, 255))
+    d.ellipse([20, 10, w - 30, h - 12], outline=(130, 180, 110, 255), width=2)
+    d.ellipse([60, 2, 84, 18], fill=(244, 170, 190, 255))
+    save(img.filter(ImageFilter.GaussianBlur(0.6)), out, "environments/primalba/lily_pad.png")
+    cw, ch = 150, 220
+
+    def crystal(dd, s, ox):
+        for cx, top, wd in [(75, 10, 34), (40, 70, 26), (110, 60, 28), (95, 110, 20), (55, 120, 22)]:
+            dd.polygon([(ox + (cx - wd / 2) * s, ch * s), (ox + (cx - wd / 2) * s, (top + 30) * s), (ox + cx * s, top * s),
+                        (ox + (cx + wd / 2) * s, (top + 30) * s), (ox + (cx + wd / 2) * s, ch * s)], fill=255)
+    mask = soft_mask_from_draw(cw, ch, crystal, blur=0.6, wrap=False)
+    xs = np.linspace(0, 1, cw)[None, :, None]
+    rgb = painterly_fill(ch, cw, hexc("#e6fbff"), hexc("#7fb8d8"), rng, brush_amt=0.05)
+    rgb = rgb * (0.85 + 0.3 * np.abs(np.sin(xs * 18.0)))
+    save(to_rgba(np.clip(rgb, 0, 1), mask * 0.88), out, "environments/primalba/crystal.png")
+
+
+def gen_cast2(out, rng):
+    """Madama Pagina, Ondina, la Carpa Luna, Tartufo e i loro ritratti."""
+    def figure(rel, w, h, draw, post, top, bottom):
+        SS = 3
+        m = Image.new("L", (w * SS, h * SS), 0)
+        draw(ImageDraw.Draw(m), SS)
+        m = m.filter(ImageFilter.GaussianBlur(SS * 0.6)).resize((w, h), Image.LANCZOS)
+        a = np.asarray(m, dtype=np.float32) / 255.0
+        img = to_rgba(painterly_fill(h, w, hexc(top), hexc(bottom), rng, brush_amt=0.12), a)
+        post(ImageDraw.Draw(img))
+        img = img.filter(ImageFilter.GaussianBlur(0.5))
+        save(img, out, rel)
+
+    def E(d, s, *b):
+        d.ellipse([v * s for v in b], fill=255)
+
+    def Pg(d, s, pts):
+        d.polygon([(x * s, y * s) for x, y in pts], fill=255)
+
+    def madama(d, s):
+        E(d, s, 20, 90, 120, 200)
+        E(d, s, 38, 40, 102, 104)
+        E(d, s, 22, 20, 58, 58)
+        E(d, s, 82, 20, 118, 58)
+    def madama_post(d):
+        d.ellipse([28, 26, 52, 52], fill=(236, 170, 176, 255))
+        d.ellipse([88, 26, 112, 52], fill=(236, 170, 176, 255))
+        d.polygon([(20, 120), (120, 120), (110, 170), (30, 170)], fill=(120, 70, 110, 255))
+        d.ellipse([52, 66, 66, 78], outline=(60, 40, 40, 255), width=3)
+        d.ellipse([74, 66, 88, 78], outline=(60, 40, 40, 255), width=3)
+        d.line([(66, 72), (74, 72)], fill=(60, 40, 40, 255), width=2)
+        d.ellipse([66, 86, 74, 94], fill=(90, 50, 60, 255))
+        d.rectangle([84, 140, 120, 176], fill=(150, 60, 60, 255))
+    figure("characters/madama/body.png", 140, 204, madama, madama_post, "#c4bcc8", "#8f8494")
+
+    def ondina(d, s):
+        E(d, s, 30, 120, 130, 220)
+        Pg(d, s, [(90, 130), (100, 60), (112, 60), (110, 140)])
+        E(d, s, 92, 30, 132, 70)
+        Pg(d, s, [(126, 46), (190, 54), (126, 58)])
+        Pg(d, s, [(60, 220), (66, 300), (72, 300), (74, 220)])
+        Pg(d, s, [(90, 220), (96, 300), (102, 300), (104, 220)])
+    def ondina_post(d):
+        d.polygon([(30, 150), (10, 210), (60, 200)], fill=(120, 140, 170, 255))
+        d.line([(100, 36), (80, 20), (70, 24)], fill=(60, 70, 90, 255), width=4)
+        d.ellipse([112, 42, 118, 48], fill=(40, 30, 30, 255))
+        d.polygon([(126, 50), (190, 54), (126, 56)], fill=(214, 170, 80, 255))
+    figure("characters/ondina/body.png", 200, 304, ondina, ondina_post, "#d6dde8", "#8e9cb6")
+
+    def carp(d, s):
+        E(d, s, 60, 40, 520, 230)
+        Pg(d, s, [(480, 135), (600, 40), (590, 135), (600, 230)])
+        Pg(d, s, [(260, 60), (330, 0), (360, 70)])
+        Pg(d, s, [(220, 200), (260, 260), (300, 205)])
+    def carp_post(d):
+        for cx, cy, r in [(230, 110, 40), (340, 150, 32), (400, 90, 26)]:
+            d.ellipse([cx - r, cy - r * 0.7, cx + r, cy + r * 0.7], fill=(240, 170, 90, 255))
+        d.ellipse([150, 70, 200, 120], fill=(246, 242, 220, 255))
+        d.ellipse([110, 110, 130, 130], fill=(30, 30, 40, 255))
+        d.arc([60, 120, 110, 170], 300, 60, fill=(120, 110, 120, 255), width=3)
+        d.line([(80, 160), (40, 200)], fill=(230, 220, 200, 255), width=4)
+        d.line([(84, 150), (30, 170)], fill=(230, 220, 200, 255), width=4)
+    figure("characters/carpa/body.png", 620, 270, carp, carp_post, "#fbf6ee", "#d8d0c6")
+
+    def tartufo(d, s):
+        E(d, s, 14, 60, 146, 200)
+        E(d, s, 40, 20, 120, 96)
+    def tartufo_post(d):
+        d.polygon([(64, 24), (80, 96), (96, 24)], fill=(246, 240, 230, 255))
+        d.ellipse([74, 84, 86, 96], fill=(40, 30, 30, 255))
+        d.rectangle([40, 110, 120, 200], fill=(240, 236, 226, 255))
+        d.ellipse([30, 0, 130, 40], fill=(250, 248, 244, 255))
+    figure("characters/tartufo/body.png", 160, 204, tartufo, tartufo_post, "#5e5a62", "#3a3640")
+
+    def portrait(rel, path, pos, scale, bg):
+        size = 256
+        c = Image.new("RGBA", (size, size), bg)
+        im = Image.open(os.path.join(out, path)).convert("RGBA")
+        im = im.resize((int(im.size[0] * scale), int(im.size[1] * scale)), Image.LANCZOS)
+        c.alpha_composite(im, pos)
+        mask = Image.new("L", (size, size), 0)
+        ImageDraw.Draw(mask).ellipse([4, 4, size - 4, size - 4], fill=255)
+        r = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        r.paste(c, (0, 0), mask.filter(ImageFilter.GaussianBlur(1.5)))
+        save(r.resize((128, 128), Image.LANCZOS), out, rel)
+    portrait("ui/portraits/madama.png", "characters/madama/body.png", (-10, 10), 2.0, (150, 120, 150, 255))
+    portrait("ui/portraits/ondina.png", "characters/ondina/body.png", (-150, 20), 2.4, (110, 140, 170, 255))
+    portrait("ui/portraits/carpa.png", "characters/carpa/body.png", (-60, 40), 0.9, (60, 80, 120, 255))
+    portrait("ui/portraits/tartufo.png", "characters/tartufo/body.png", (-10, 10), 1.6, (160, 130, 100, 255))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "assets", "art"))
@@ -812,16 +988,7 @@ def main():
 
     gen_sky(out, rng)
     meta = gen_islands(out, rng)
-    ridge_layer(out, rng, "environments/primalba/mountains.png", 420, 150,
-                [(2, 50), (3, 36), (7, 14), (13, 6)], mix(P["mount"], P["haze"], 0.15), P["mount"] * 0.9, 0.45)
-    ridge_layer(out, rng, "environments/primalba/hills.png", 380, 120,
-                [(1, 30), (3, 22), (5, 10)], P["hill"], P["hill"] * 0.85, 0.35, rim_amt=0.35)
-    ridge_layer(out, rng, "environments/primalba/forest_far.png", 400, 210,
-                [(2, 18), (5, 8)], P["far_forest"], P["far_forest"] * 0.8, 0.28, rim_amt=0.3,
-                trees=tree_drawer(rng, 70, 70, False))
-    ridge_layer(out, rng, "environments/primalba/forest_near.png", 560, 400,
-                [(1, 14), (4, 9)], P["near_forest"] * 1.12, P["near_forest"] * 0.75, 0.14, rim_amt=0.5, edge=0.06,
-                trees=tree_drawer(rng, 30, 135, True, jitter=0.3))
+    gen_layers(out, rng)
     gen_foreground(out, rng)
     gen_ground_tiles(out, rng)
     gen_props(out, rng)
@@ -830,6 +997,13 @@ def main():
     gen_hero(out, rng)
     gen_cast(out, rng)
     gen_ui(out)
+    gen_cast2(out, np.random.default_rng(31))
+    gen_area(out, "fungaia", {"island": "#c79aa8", "mount": "#b495a0", "hill": "#c2a07a", "far_forest": "#9a8656",
+             "near_forest": "#6a6a3e", "moss": "#7a8f48", "moss_light": "#a8b86a", "dirt": "#6a4a36", "dirt_dark": "#43302a",
+             "haze": "#f8d2b0", "fg": "#2a2418"}, 101, gen_fungaia_extra)
+    gen_area(out, "lago", {"island": "#a6b0d4", "island_rock": "#7c86b0", "mount": "#8e9cc4", "hill": "#8fa6a8",
+             "far_forest": "#5f8a86", "near_forest": "#3d6466", "moss": "#5f8f78", "moss_light": "#8fbfa0",
+             "dirt": "#4e4a58", "dirt_dark": "#2e2c38", "stone": "#9aa6c0", "haze": "#cfe0f0", "fg": "#18242a"}, 202, gen_lago_extra)
     print("Finestra della sorpresa (coordinate nel livello islands):", meta["window"])
 
 

@@ -28,6 +28,14 @@ func setup(p_world: World, def: Dictionary) -> void:
 		global_fade = float(f.get("global", 0.3))
 		zone = Vector2(f.zone[0], f.zone[1])
 		zone_strength = float(f.get("strength", 0.85))
+	# Aree che si ricolorano un poco a ogni pagina riportata al Libro (il Borgo).
+	if def.has("fading_pages"):
+		var n := 0
+		for i in range(1, 7):
+			if GameState.flag("pagina_%d_nel_libro" % i):
+				n += 1
+		var steps: Array = def.fading_pages
+		global_fade = float(steps[mini(n, steps.size() - 1)])
 	visible = global_fade > 0.0 or zone_strength > 0.0
 
 

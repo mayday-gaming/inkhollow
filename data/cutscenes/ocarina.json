@@ -1,0 +1,134 @@
+{
+	"id": "ocarina",
+	"emotion": "meraviglia",
+	"story": true,
+	"steps": [
+		{
+			"do": "lock"
+		},
+		{
+			"do": "letterbox",
+			"on": true
+		},
+		{
+			"do": "camera",
+			"focus": [
+				2700,
+				520
+			],
+			"focus_weight": 0.7,
+			"zoom": 1.1,
+			"speed": 0.5
+		},
+		{
+			"do": "narrate",
+			"text": "In fondo al canneto c'era una conchiglia grande come una culla. Dentro, qualcosa luccicava."
+		},
+		{
+			"do": "move",
+			"who": "lumo",
+			"to": 2690,
+			"speed": 220,
+			"wait": true
+		},
+		{
+			"do": "anim",
+			"who": "lumo",
+			"name": "sniff"
+		},
+		{
+			"do": "wait",
+			"t": 1.2
+		},
+		{
+			"do": "sfx",
+			"name": "yip"
+		},
+		{
+			"do": "fx",
+			"type": "sparkle",
+			"at": "lumo",
+			"amount": 14
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "Trovata! È un pesce. Di terracotta. Con dei buchi. Credo sia rotto."
+		},
+		{
+			"do": "say",
+			"who": "tilde",
+			"text": "Non è rotto. È un'ocarina."
+		},
+		{
+			"do": "anim",
+			"who": "lumo",
+			"name": "none"
+		},
+		{
+			"do": "flag",
+			"name": "ocarina"
+		},
+		{
+			"do": "event",
+			"name": "ocarina"
+		},
+		{
+			"do": "anim",
+			"who": "hero",
+			"name": "wave"
+		},
+		{
+			"do": "note",
+			"name": "do5"
+		},
+		{
+			"do": "wait",
+			"t": 0.25
+		},
+		{
+			"do": "note",
+			"name": "mi5"
+		},
+		{
+			"do": "wait",
+			"t": 0.25
+		},
+		{
+			"do": "note",
+			"name": "sol5"
+		},
+		{
+			"do": "wait",
+			"t": 0.25
+		},
+		{
+			"do": "note",
+			"name": "do6"
+		},
+		{
+			"do": "anim",
+			"who": "hero",
+			"name": "none"
+		},
+		{
+			"do": "narrate",
+			"text": "Le quattro note scivolarono sull'acqua. E qualcosa, sotto il lago, si girò nel sonno."
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "Le ninfee! Le ho viste muoversi. Suonala vicino all'acqua: {cmd_song}."
+		},
+		{
+			"do": "camera_release"
+		},
+		{
+			"do": "letterbox",
+			"on": false
+		},
+		{
+			"do": "unlock"
+		}
+	]
+}

@@ -1,0 +1,98 @@
+{
+	"id": "pagina_2",
+	"emotion": "gioia",
+	"story": true,
+	"steps": [
+		{
+			"do": "lock"
+		},
+		{
+			"do": "letterbox",
+			"on": true
+		},
+		{
+			"do": "camera",
+			"focus": "hero",
+			"offset": [
+				60,
+				-120
+			],
+			"zoom": 0.9,
+			"speed": 0.4,
+			"handheld": 0.6
+		},
+		{
+			"do": "narrate",
+			"text": "Sull'isola c'era un vecchio campanile affondato a metà. In cima, impigliata a una campana muta, tremava la seconda pagina."
+		},
+		{
+			"do": "call",
+			"method": "page_from_sky",
+			"wait": true
+		},
+		{
+			"do": "anim",
+			"who": "hero",
+			"name": "happy"
+		},
+		{
+			"do": "music",
+			"panorama": true
+		},
+		{
+			"do": "call",
+			"method": "recolor_here",
+			"wait": true
+		},
+		{
+			"do": "flag",
+			"name": "pagina_2"
+		},
+		{
+			"do": "event",
+			"name": "pagina_2"
+		},
+		{
+			"do": "narrate",
+			"text": "E dall'altra riva, portata dal vento, arrivò una voce. Ondina cantava. Il lago si era ricordato della sua canzone, e lei della propria."
+		},
+		{
+			"do": "chapter_title",
+			"text": "Fine del secondo capitolo",
+			"sub": "Il lago che ricordava"
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "Il lago non ti ha riflessa, Tilde. Ma io ti vedo benissimo. Anche al buio."
+		},
+		{
+			"do": "say",
+			"who": "tilde",
+			"text": "Lo so. Hai la lanterna."
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "No. Ti vedrei lo stesso."
+		},
+		{
+			"do": "narrate",
+			"text": "Ondina vi aspetta con la barca, a est dell'isola. Il Libro aspetta la sua seconda pagina."
+		},
+		{
+			"do": "music",
+			"panorama": false
+		},
+		{
+			"do": "camera_release"
+		},
+		{
+			"do": "letterbox",
+			"on": false
+		},
+		{
+			"do": "unlock"
+		}
+	]
+}

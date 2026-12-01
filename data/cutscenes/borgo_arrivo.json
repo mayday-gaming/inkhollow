@@ -1,0 +1,133 @@
+{
+	"id": "borgo_arrivo",
+	"emotion": "gioia",
+	"story": true,
+	"steps": [
+		{
+			"do": "lock"
+		},
+		{
+			"do": "letterbox",
+			"on": true
+		},
+		{
+			"do": "camera",
+			"focus": [
+				1450,
+				420
+			],
+			"focus_weight": 0.85,
+			"zoom": 0.8,
+			"speed": 0.35,
+			"handheld": 0.6
+		},
+		{
+			"do": "narrate",
+			"text": "Il Borgo di Fungaia aveva i cappelli delle case sbiaditi come vecchi ombrelli. Ma nella piazza, sul leggio, il Grande Libro aspettava."
+		},
+		{
+			"do": "move",
+			"who": "madama",
+			"to": "hero+110",
+			"speed": 200,
+			"wait": true
+		},
+		{
+			"do": "emote",
+			"who": "madama",
+			"icon": "!"
+		},
+		{
+			"do": "say",
+			"who": "madama",
+			"text": "Una pagina! Hai trovato una pagina! Oh, scusate. Madama Pagina, bibliotecaria. Il nome è una coincidenza."
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "Io sono Lumo. Il mio nome non è una coincidenza: è una lanterna."
+		},
+		{
+			"do": "say",
+			"who": "madama",
+			"text": "Presto, al Libro! Le pagine non amano stare fuori casa troppo a lungo."
+		},
+		{
+			"do": "move",
+			"who": "hero",
+			"to": 1400,
+			"wait": true
+		},
+		{
+			"do": "camera",
+			"focus": "libro",
+			"offset": [
+				0,
+				-80
+			],
+			"focus_weight": 0.8,
+			"zoom": 1.1,
+			"speed": 0.5,
+			"handheld": 0.5
+		},
+		{
+			"do": "music",
+			"panorama": true
+		},
+		{
+			"do": "call",
+			"method": "book_insert",
+			"wait": true
+		},
+		{
+			"do": "flag",
+			"name": "pagina_1_nel_libro"
+		},
+		{
+			"do": "event",
+			"name": "pagina_1_nel_libro"
+		},
+		{
+			"do": "narrate",
+			"text": "Il Libro si richiuse un poco, come chi trattiene un sospiro di sollievo. E il borgo ritrovò un po' di colore."
+		},
+		{
+			"do": "say",
+			"who": "madama",
+			"text": "Una su sei. La seconda è caduta nel Lago di Cristallo, a est. Ora che il Libro ricorda il ponte, il ponte regge."
+		},
+		{
+			"do": "say",
+			"who": "madama",
+			"text": "Laggiù vive Ondina, la traghettatrice. Era la voce più bella del lago. Da quando il lago dimentica, non canta più."
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "Un lago. Pieno d'acqua. Naturalmente."
+		},
+		{
+			"do": "quest",
+			"start": "capitolo2"
+		},
+		{
+			"do": "music",
+			"panorama": false
+		},
+		{
+			"do": "camera_release"
+		},
+		{
+			"do": "letterbox",
+			"on": false
+		},
+		{
+			"do": "unlock"
+		},
+		{
+			"do": "narrate",
+			"text": "Il Narratore, per un attimo, sentì la pagina tornare al suo posto. Come un dente che smette di far male. Strano, per un narratore.",
+			"wait": false
+		}
+	]
+}

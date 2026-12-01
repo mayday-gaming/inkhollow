@@ -196,7 +196,8 @@ func _choice_button(text: String, idx: int) -> Button:
 func format(text: String) -> String:
 	var cmd_lumo := "tocca la zampa" if InputHub.last_device == "touch" else ("premi LB" if InputHub.last_device == "pad" else "premi Q")
 	var cmd_interact := "tocca la mano" if InputHub.last_device == "touch" else ("premi Y" if InputHub.last_device == "pad" else "premi E")
-	return text.replace("{nome}", "Tilde").replace("{lumo}", "Lumo").replace("{cmd_lumo}", cmd_lumo).replace("{cmd_interact}", cmd_interact)
+	var cmd_song := "tocca la nota" if InputHub.last_device == "touch" else ("premi B" if InputHub.last_device == "pad" else "premi R")
+	return text.replace("{cmd_song}", cmd_song).replace("{nome}", "Tilde").replace("{lumo}", "Lumo").replace("{cmd_lumo}", cmd_lumo).replace("{cmd_interact}", cmd_interact)
 
 
 func _unhandled_input(event: InputEvent) -> void:

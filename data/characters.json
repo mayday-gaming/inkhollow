@@ -1,8 +1,72 @@
 {
-	"tilde": { "name": "Tilde", "voice": "tilde", "pitch": 1.0, "portrait": "res://assets/art/ui/portraits/tilde.png", "color": "#9fd6c8" },
-	"lumo": { "name": "Lumo", "voice": "lumo", "pitch": 1.0, "portrait": "res://assets/art/ui/portraits/lumo.png", "color": "#ffb27a" },
-	"nonna": { "name": "Nonna Ghianda", "voice": "nonna", "pitch": 1.0, "portrait": "res://assets/art/ui/portraits/nonna.png", "color": "#e2b6c2" },
-	"bruno": { "name": "Bruno", "voice": "bruno", "pitch": 1.0, "portrait": "res://assets/art/ui/portraits/bruno.png", "color": "#a9c0ec" },
-	"gufo": { "name": "Il guardiano", "voice": "gufo", "pitch": 1.0, "portrait": "res://assets/art/ui/portraits/gufo.png", "color": "#d8c2a0" },
-	"grisaglia": { "name": "Grisaglia", "voice": "gufo", "pitch": 1.05, "portrait": "res://assets/art/ui/portraits/gufo.png", "color": "#f2c86a" }
+	"tilde": {
+		"name": "Tilde",
+		"voice": "tilde",
+		"pitch": 1.0,
+		"portrait": "res://assets/art/ui/portraits/tilde.png",
+		"color": "#9fd6c8"
+	},
+	"lumo": {
+		"name": "Lumo",
+		"voice": "lumo",
+		"pitch": 1.0,
+		"portrait": "res://assets/art/ui/portraits/lumo.png",
+		"color": "#ffb27a"
+	},
+	"nonna": {
+		"name": "Nonna Ghianda",
+		"voice": "nonna",
+		"pitch": 1.0,
+		"portrait": "res://assets/art/ui/portraits/nonna.png",
+		"color": "#e2b6c2"
+	},
+	"bruno": {
+		"name": "Bruno",
+		"voice": "bruno",
+		"pitch": 1.0,
+		"portrait": "res://assets/art/ui/portraits/bruno.png",
+		"color": "#a9c0ec"
+	},
+	"gufo": {
+		"name": "Il guardiano",
+		"voice": "gufo",
+		"pitch": 1.0,
+		"portrait": "res://assets/art/ui/portraits/gufo.png",
+		"color": "#d8c2a0"
+	},
+	"grisaglia": {
+		"name": "Grisaglia",
+		"voice": "gufo",
+		"pitch": 1.05,
+		"portrait": "res://assets/art/ui/portraits/gufo.png",
+		"color": "#f2c86a"
+	},
+	"madama": {
+		"name": "Madama Pagina",
+		"voice": "nonna",
+		"pitch": 1.35,
+		"portrait": "res://assets/art/ui/portraits/madama.png",
+		"color": "#e6b8d2"
+	},
+	"tartufo": {
+		"name": "Tartufo",
+		"voice": "bruno",
+		"pitch": 0.8,
+		"portrait": "res://assets/art/ui/portraits/tartufo.png",
+		"color": "#d6c4a8"
+	},
+	"ondina": {
+		"name": "Ondina",
+		"voice": "tilde",
+		"pitch": 0.85,
+		"portrait": "res://assets/art/ui/portraits/ondina.png",
+		"color": "#a9c8ea"
+	},
+	"carpa": {
+		"name": "La Carpa Luna",
+		"voice": "gufo",
+		"pitch": 0.7,
+		"portrait": "res://assets/art/ui/portraits/carpa.png",
+		"color": "#f6e2b8"
+	}
 }

@@ -174,6 +174,10 @@ func _build_walls(level: Node2D) -> void:
 		level.add_child(body)
 
 
+func add_ledge(level: Node2D, cx: float, top: float, width: float) -> void:
+	_ledge(level, cx, top, width)
+
+
 func _ledge(level: Node2D, cx: float, top: float, width: float, note := "") -> void:
 	var body := StaticBody2D.new()
 	body.position = Vector2(cx, top)

@@ -255,6 +255,8 @@ class FoxSpot:
 	func active() -> bool:
 		if requires != "" and not GameState.flag(requires):
 			return false
+		if action.begins_with("ring:"):
+			return not GameState.flag("bell_" + action.substr(5))
 		if action.begins_with("light:"):
 			for b in world.braziers:
 				if b.id == action.substr(6):
@@ -262,6 +264,13 @@ class FoxSpot:
 		return true
 
 	func perform(lumo: Lumo) -> void:
+		if action.begins_with("ring:"):
+			await world.get_tree().create_timer(0.5).timeout
+			for t in world.song_targets:
+				if t.id == action.substr(5):
+					t._activate(true)
+			await world.get_tree().create_timer(0.8).timeout
+			return
 		if action.begins_with("light:"):
 			var bid := action.substr(6)
 			var burrow := false
@@ -379,6 +388,18 @@ class Npc:
 		add_child(_spr)
 		emote_height = _spr.texture.get_height() * _spr.scale.y + 20.0
 
+	var _move_tween: Tween
+
+	func scripted_move(x: float, speed := 160.0, instant := false) -> void:
+		if instant:
+			position.x = x
+			return
+		_move_tween = create_tween()
+		_move_tween.tween_property(self, "position:x", x, absf(x - position.x) / maxf(speed, 1.0)).set_trans(Tween.TRANS_SINE)
+
+	func is_moving() -> bool:
+		return _move_tween != null and _move_tween.is_running()
+
 	func dialogue_id() -> String:
 		for d in dialogues:
 			if Conditions.check(d.get("when", {})):
@@ -452,10 +473,12 @@ class StoryTrigger:
 	extends Area2D
 	## Zona che fa partire una scena della storia la prima volta che la si attraversa.
 	var scene_id := ""
+	var event_name := ""
 	var when: Dictionary = {}
 
 	func setup(def: Dictionary) -> void:
-		scene_id = str(def.scene)
+		scene_id = str(def.get("scene", ""))
+		event_name = str(def.get("event", ""))
 		when = def.get("when", {})
 		collision_layer = 0
 		collision_mask = 2
@@ -475,6 +498,11 @@ class StoryTrigger:
 		_try()
 
 	func _try() -> void:
+		if event_name != "":
+			if not GameState.flag("evt_" + event_name) and Conditions.check(when):
+				GameState.data["flags"]["evt_" + event_name] = true
+				Events.emit_event(event_name)
+			return
 		if Cinema.playing or Dialogue.active:
 			return
 		if (GameState.data.get("scenes_seen", []) as Array).has(scene_id):
