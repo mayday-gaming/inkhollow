@@ -70,7 +70,10 @@ func _target_zoom(o: Dictionary) -> float:
 func _desired(o: Dictionary) -> Vector2:
 	var off: Vector2 = o.get("offset", Vector2.ZERO)
 	var d := Vector2(target.global_position.x + _look, _anchor_y + float(cfg.vertical_offset)) + off
-	if o.has("focus"):
+	if o.has("focus_node") and is_instance_valid(o.focus_node):
+		var fp: Vector2 = (o.focus_node as Node2D).global_position + o.get("focus_offset", Vector2.ZERO)
+		d = d.lerp(fp, float(o.get("focus_weight", 1.0)))
+	elif o.has("focus"):
 		d = d.lerp(o.focus, float(o.get("focus_weight", 1.0)))
 	return d
 

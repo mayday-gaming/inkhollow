@@ -9,6 +9,7 @@ const DEFAULTS := {
 	"fullscreen": false,
 	"music_volume": 0.8,
 	"sfx_volume": 0.9,
+	"text_speed": 1.0,
 }
 
 var values: Dictionary = DEFAULTS.duplicate()

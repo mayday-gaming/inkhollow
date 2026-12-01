@@ -1,0 +1,11 @@
+{
+	"id": "lettere_al_vento",
+	"kind": "side",
+	"title": "Lettere al vento",
+	"giver": "bruno",
+	"steps": [
+		{ "id": "raccogli", "text": "Ritrova le tre lettere di Bruno", "until": { "counter": "lettere", "value": 3 } },
+		{ "id": "consegna", "text": "Riporta le lettere a Bruno", "until": { "event": "bruno_lettere_consegnate" } }
+	],
+	"on_complete": [ { "do": "flag", "name": "bruno_amico" } ]
+}

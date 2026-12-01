@@ -50,7 +50,7 @@ func _start_panorama() -> void:
 	_panorama = true
 	world.set_ui_hidden("panorama", true)
 	AudioDirector.panorama = true
-	if surprise and not surprise.seen():
+	if surprise and not surprise.seen() and GameState.flag("pagina_1"):
 		surprise.play()
 	else:
 		world.camera.push_override("panorama", {"zoom": 0.84, "offset": Vector2(0, -90), "speed": 0.35, "handheld": 0.6})

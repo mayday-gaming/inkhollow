@@ -1,0 +1,13 @@
+{
+	"id": "capitolo1",
+	"kind": "main",
+	"title": "La volpe e la lanterna",
+	"steps": [
+		{ "id": "luce", "text": "Segui la luce oltre il ruscello", "until": { "event": "lumo_amico" } },
+		{ "id": "sbiadito", "text": "Raggiungi il bosco sbiadito sul pianoro", "until": { "event": "bosco_sbiadito_visto" } },
+		{ "id": "attraversa", "text": "Attraversa il burrone accanto alla lanterna di Lumo", "until": { "event": "guardiano_visto" } },
+		{ "id": "lanterne", "text": "Accendi le tre lanterne del guardiano", "until": { "event": "bracieri_accesi" } },
+		{ "id": "pagina", "text": "Ritrova la pagina perduta", "until": { "event": "pagina_1" } }
+	],
+	"on_complete": [ { "do": "flag", "name": "capitolo1_completo" } ]
+}

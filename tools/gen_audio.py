@@ -353,6 +353,37 @@ def sfx_set():
     for i, n in enumerate([72, 76, 79, 84, 79, 84, 88]):
         place(fan, music_box(midi(n), 1.6) * 0.45, i * 0.13)
     s["fanfare"] = fan
+    # Voci "bla-bla": sillabe brevi con formanti, intonate per personaggio (il gioco varia il pitch).
+    voices = {"tilde": (520, (800, 1250)), "lumo": (780, (900, 1800)), "nonna": (300, (650, 1000)),
+              "bruno": (380, (500, 1500)), "gufo": (190, (420, 800))}
+    for name, (f0, (f1, f2)) in voices.items():
+        d = 0.075
+        t = t_axis(d)
+        x = np.zeros_like(t)
+        for k in range(1, 24):
+            fk = f0 * k
+            if fk > 5000:
+                break
+            a = np.exp(-((fk - f1) / 160) ** 2) + 0.6 * np.exp(-((fk - f2) / 220) ** 2) + 0.12 / k
+            x += a * np.sin(2 * np.pi * fk * t * (1 - 0.15 * t / d))
+        s["voice_" + name] = x * np.sin(np.pi * t / d) ** 0.7
+    t = t_axis(0.5)
+    s["page_turn"] = noise_burst(0.5, 800, 7000, 0.08, 6) * (0.4 + 0.6 * np.sin(np.pi * t / 0.5))
+    t = t_axis(0.9)
+    s["hoot"] = (np.sin(2 * np.pi * 330 * t) + 0.3 * np.sin(2 * np.pi * 660 * t)) * np.sin(np.pi * np.clip(t / 0.35, 0, 1)) ** 2 * (t < 0.35) \
+        + (np.sin(2 * np.pi * 300 * t)) * np.sin(np.pi * np.clip((t - 0.45) / 0.45, 0, 1)) ** 2 * (t > 0.45)
+    t = t_axis(0.25)
+    s["yip"] = np.sin(2 * np.pi * np.cumsum(900 + 700 * np.sin(np.pi * t / 0.25)) / SR) * np.sin(np.pi * t / 0.25) ** 2
+    swell = np.zeros(int(4.0 * SR))
+    for i, n in enumerate([65, 69, 72, 77, 81, 84, 89]):
+        place(swell, music_box(midi(n), 2.5) * 0.35, i * 0.22)
+    place(swell, noise_burst(3.5, 2000, 9000, 1.2, 0.8) * 0.15, 0.0)
+    s["wave"] = swell
+    q = np.zeros(int(1.4 * SR))
+    for i, n in enumerate([77, 81, 84]):
+        place(q, music_box(midi(n), 1.0) * 0.45, i * 0.1)
+    s["quest"] = q
+    s["light"] = noise_burst(0.8, 300, 3000, 0.15, 4) * 0.5 + music_box(midi(88), 0.8) * 0.2
     return s
 
 

@@ -19,6 +19,8 @@ func _ready() -> void:
 	_button("touch_up", Vector2(940, 560), "move_up", 0.75)
 	_button("touch_jump", Vector2(1080, 520), "jump")
 	_button("touch_pause", Vector2(1180, 24), "pause")
+	_button("touch_interact", Vector2(950, 410), "interact", 0.62)
+	_button("touch_paw", Vector2(1110, 380), "companion", 0.62)
 	visible = DisplayServer.is_touchscreen_available()
 	InputHub.device_changed.connect(_on_device)
 

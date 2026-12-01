@@ -76,10 +76,41 @@ func _show_main() -> void:
 	_page(Data.text("pause.heading"))
 	var first := MenuFactory.button(_box, Data.text("pause.resume"), close)
 	_save_button = MenuFactory.button(_box, Data.text("pause.save"), _save)
+	MenuFactory.button(_box, Data.text("pause.journal"), _show_journal)
 	MenuFactory.button(_box, Data.text("pause.options"), _show_options)
 	MenuFactory.button(_box, Data.text("pause.lab"), _show_lab)
 	MenuFactory.button(_box, Data.text("pause.to_title"), _to_title)
 	first.grab_focus()
+
+
+func _show_journal() -> void:
+	_page(Data.text("pause.journal"))
+	var entries: Array = Quests.journal()
+	if entries.is_empty():
+		_caption(Data.text("pause.journal_empty"))
+	for e in entries:
+		var head := Label.new()
+		head.text = "%s  ·  %s" % [e.title, Data.text("pause.done") if e.done else Data.text("pause.main" if e.kind == "main" else "pause.side")]
+		head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		head.add_theme_font_override("font", UiTheme.serif(700))
+		head.add_theme_font_size_override("font_size", 30)
+		head.modulate.a = 0.55 if e.done else 1.0
+		_box.add_child(head)
+		if not e.done:
+			_caption(str(e.step))
+	var back := MenuFactory.button(_box, Data.text("pause.back"), _show_main)
+	back.grab_focus()
+
+
+func _caption(text: String) -> void:
+	var l := Label.new()
+	l.text = text
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_override("font", UiTheme.serif_italic(500))
+	l.add_theme_font_size_override("font_size", 24)
+	l.modulate.a = 0.85
+	_box.add_child(l)
 
 
 func _show_options() -> void:
@@ -105,9 +136,11 @@ func _show_lab() -> void:
 	for k in Weather.KINDS:
 		weather_items.append([k, weathers[k]])
 	MenuFactory.chips(_box, Data.text("lab.weather"), weather_items, _pick_weather)
-	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 10)
-	_box.add_child(spacer)
+	var stage_names: Dictionary = Data.load_json("res://data/text/it/ui.json").lab.stage_names
+	var stage_items := []
+	for k in stage_names:
+		stage_items.append([k, stage_names[k]])
+	MenuFactory.chips(_box, Data.text("lab.stages"), stage_items, _pick_stage)
 	var fast := CheckButton.new()
 	fast.text = Data.text("lab.speed")
 	fast.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -120,6 +153,11 @@ func _show_lab() -> void:
 
 func _pick_time(t: float) -> void:
 	TimeOfDay.set_time(t)
+
+
+func _pick_stage(stage: String) -> void:
+	close()
+	world.debug_stage(stage)
 
 
 func _pick_weather(k: String) -> void:

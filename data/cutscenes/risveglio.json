@@ -1,0 +1,31 @@
+{
+	"id": "risveglio",
+	"emotion": "tenerezza",
+	"story": true,
+	"steps": [
+		{ "do": "lock" },
+		{ "do": "anim", "who": "hero", "name": "sleep" },
+		{ "do": "letterbox", "on": true, "t": 0.01 },
+		{ "do": "camera", "focus": "hero", "offset": [60, -170], "zoom": 0.82, "speed": 10.0 },
+		{ "do": "wait", "t": 0.3 },
+		{ "do": "camera", "focus": "hero", "offset": [40, -40], "zoom": 1.15, "speed": 0.28, "handheld": 0.6 },
+		{ "do": "music", "panorama": true },
+		{ "do": "narrate", "text": "Sotto un albero di Primalba dormiva una bambina di nome Tilde." },
+		{ "do": "narrate", "text": "Si svegliò al tramonto, che per una fiaba è un orario rispettabilissimo.", "when": { "time": "tramonto" } },
+		{ "do": "narrate", "text": "Si svegliò quando il bosco decise che era ora. In una fiaba, gli orari li decide il bosco.", "when": { "not_time": "tramonto" } },
+		{ "do": "anim", "who": "hero", "name": "none" },
+		{ "do": "wait", "t": 0.9 },
+		{ "do": "anim", "who": "hero", "name": "stand" },
+		{ "do": "wait", "t": 0.6 },
+		{ "do": "anim", "who": "hero", "name": "look_up" },
+		{ "do": "music", "panorama": false },
+		{ "do": "narrate", "text": "Il bosco era più pallido del solito. Come un disegno dimenticato al sole." },
+		{ "do": "anim", "who": "hero", "name": "none" },
+		{ "do": "camera_release" },
+		{ "do": "letterbox", "on": false },
+		{ "do": "title" },
+		{ "do": "quest", "start": "capitolo1" },
+		{ "do": "unlock" },
+		{ "do": "narrate", "text": "Laggiù, oltre il ruscello, qualcosa brillava. E si muoveva.", "wait": false }
+	]
+}

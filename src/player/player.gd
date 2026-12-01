@@ -22,6 +22,9 @@ var sliding := false
 var skidding := false
 var gliding := false
 var surface := "grass"
+var pose := "none"            # posa da regia (cutscene): sleep, look_up, pet, wave...
+var emote_height := 118.0
+var _auto_x := INF
 var rig: PlayerRig
 
 var _coyote := 0.0
@@ -57,6 +60,12 @@ func _physics_process(delta: float) -> void:
 	var jump_pressed := false
 	var jump_held := false
 	var run := false
+	if not controls_enabled and _auto_x != INF:
+		var dx := _auto_x - global_position.x
+		if absf(dx) < 8.0:
+			_auto_x = INF
+		else:
+			dir = signf(dx)
 	if controls_enabled:
 		dir = InputHub.move_axis()
 		vdir = InputHub.vertical_axis()
@@ -96,6 +105,7 @@ func _move(delta: float, dir: float, vdir: float, run: bool, jump_held: bool) ->
 	# Scivolata: giù mentre si corre. Conserva lo slancio e accelera in discesa.
 	if on_floor and not sliding and vdir > 0.5 and absf(velocity.x) > float(cfg.walk_speed) * 0.9:
 		sliding = true
+		Events.emit_event("slide")
 		FxPool.burst("dust", global_position, {"amount": 10, "direction": -signf(velocity.x)})
 		AudioDirector.sfx("slide", global_position)
 	if sliding:
@@ -135,7 +145,10 @@ func _move(delta: float, dir: float, vdir: float, run: bool, jump_held: bool) ->
 		AudioDirector.sfx("skid", global_position)
 
 	# Planata: in aria, tenendo premuto salto mentre soffia il vento.
+	var was_gliding := gliding
 	gliding = not on_floor and velocity.y > 0.0 and jump_held and Weather.wind_strength() > float(cfg.glide_min_wind)
+	if gliding and not was_gliding:
+		Events.emit_event("glide")
 
 	if not on_floor:
 		var g: float = cfg.gravity_up if velocity.y < 0.0 else cfg.gravity_down
@@ -244,6 +257,7 @@ func _try_bounce(jump_held: bool) -> bool:
 			_jump(float(cfg.bounce_velocity_held if jump_held else cfg.bounce_velocity))
 			_jumping = false
 			AudioDirector.sfx("bounce", global_position)
+			Events.emit_event("bounce")
 			var owner_node: Object = col.get_meta("bounce")
 			if owner_node and owner_node.has_method("bounced"):
 				owner_node.bounced()
@@ -290,6 +304,35 @@ func _on_footstep(front: bool) -> void:
 	AudioDirector.footstep(_effective_surface(), global_position, run)
 	if run or _effective_surface() in ["water", "snow"]:
 		FxPool.burst(_step_fx(), global_position + Vector2(4.0 if front else -4.0, 0), {"amount": 3 if run else 2, "direction": -signf(velocity.x)})
+
+
+## Pose e gesti richiesti dalle cutscene.
+func set_pose(p: String) -> void:
+	match p:
+		"sit":
+			sitting = true
+		"stand":
+			sitting = false
+			pose = "none"
+		"sleep":
+			sitting = true
+			pose = "sleep"
+		"happy":
+			if is_on_floor():
+				velocity.y = -330.0
+				rig.on_jump()
+			pose = "none"
+		_:
+			pose = p
+
+
+func auto_walk(x: float) -> void:
+	_auto_x = x
+	sitting = false
+
+
+func auto_walking() -> bool:
+	return _auto_x != INF
 
 
 func sit() -> void:

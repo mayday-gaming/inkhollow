@@ -23,6 +23,13 @@ static func blank() -> Dictionary:
 		"surprises_seen": [],
 		"notes": [],
 		"world": {},
+		"quests": {},
+		"counters": {},
+		"companion": {"affinity": 0.0, "memories": []},
+		"narrator": {"used": {}, "mistakes": []},
+		"director": {},
+		"scenes_seen": [],
+		"chapter": 1,
 		"play_time": 0.0,
 		"created_at": Time.get_unix_time_from_system(),
 		"saved_at": 0.0,
@@ -45,6 +52,7 @@ func flag(flag_name: String, default: Variant = false) -> Variant:
 
 func set_flag(flag_name: String, value: Variant = true) -> void:
 	data["flags"][flag_name] = value
+	Events.emit_event("flag", {"name": flag_name})
 
 
 func has_seen(surprise_id: String) -> bool:
@@ -63,3 +71,22 @@ func set_checkpoint(area_id: String, checkpoint_id: String, pos: Vector2) -> voi
 func set_player(area_id: String, pos: Vector2, facing: int) -> void:
 	data["area"] = area_id
 	data["player"] = {"x": pos.x, "y": pos.y, "facing": facing}
+
+
+func counter(counter_name: String) -> int:
+	return int(data["counters"].get(counter_name, 0))
+
+
+func add_counter(counter_name: String, amount := 1) -> void:
+	data["counters"][counter_name] = counter(counter_name) + amount
+	Events.emit_event("counter", {"name": counter_name, "value": counter(counter_name)})
+
+
+func remember(memory: String) -> void:
+	var mem: Array = data["companion"]["memories"]
+	if not mem.has(memory):
+		mem.append(memory)
+
+
+func add_affinity(amount: float) -> void:
+	data["companion"]["affinity"] = float(data["companion"].get("affinity", 0.0)) + amount

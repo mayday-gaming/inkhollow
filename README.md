@@ -9,7 +9,8 @@ Avventura 2D fiabesca a scorrimento laterale, in Godot 4.7 (GDScript, renderer C
 - **Placeholder dipinti:** `python3 tools/gen_placeholders.py` rigenera `assets/art/` (seed fisso).
 - **Audio segnaposto:** `python3 tools/gen_audio.py` sintetizza musica a strati, ambienti ed effetti
   (richiede numpy, scipy e ffmpeg con libvorbis). Ogni file si sostituisce con una registrazione vera.
-- **Playtest automatico:** `godot res://tools/playtest.tscn` (salva screenshot in /tmp/shots).
+- **Playtest automatico:** `godot res://tools/playtest.tscn` gioca l'intero capitolo 1 (screenshot in
+  /tmp/shots); `godot res://tools/playtest_prologue.tscn` fotografa il prologo.
 
 ## Struttura
 - `assets/` solo file sostituibili (arte, font, shader, audio). Un PNG con lo stesso nome li rimpiazza.
@@ -20,11 +21,17 @@ Avventura 2D fiabesca a scorrimento laterale, in Godot 4.7 (GDScript, renderer C
 - `src/camera/` LivingCamera, zone di camera, letterbox.
 - `src/world/` costruttore d'area, parallasse, oggetti del livello.
 - `src/creatures/` creature (Nebbioline, timide, solo con la nebbia).
-- `src/surprises/` sorprese (Fase 1: "La finestra accesa").
+- `src/surprises/` sorprese scritte a mano e i 10 eventi del Direttore delle sorprese.
+- `src/narrative/`, `src/cinema/`, `src/companion/`: condizioni, motore delle cutscene (prologo
+  compreso), Lumo.
+- `data/cutscenes/`, `data/dialogues/`, `data/narrator/`, `data/quests/`, `data/companion/`,
+  `data/surprises.json`, `data/characters.json`: storia, dialoghi, narratore, quest, battute,
+  sorprese. Si estendono senza toccare il codice.
 - `src/ui/` copertina, pausa, comandi touch, titoli dei luoghi.
 
 ## Comandi
 Frecce/A-D cammina · Shift corri · Spazio salta (tieni premuto per saltare più in alto) ·
 Su arrampicati · Giù mentre corri: scivolata · Salto tenuto premuto in aria col vento: planata ·
-Esc pausa (con Opzioni e Laboratorio per scegliere ora e meteo). Gamepad: stick spinto a fondo per correre. Touch: tieni
+E interagisci (parla, accendi, accarezza Lumo) · Q chiama Lumo · Esc pausa (con Imprese, Opzioni e
+Laboratorio per scegliere ora, meteo e tappa del capitolo). Tenere premuto Esc salta una cutscene. Gamepad: stick spinto a fondo per correre. Touch: tieni
 premuta una freccia per correre.

@@ -177,7 +177,7 @@ func _show_options() -> void:
 func _start_new(i: int) -> void:
 	GameState.new_game(i)
 	SaveSystem.save_slot(i)
-	SceneRouter.goto(WORLD_SCENE, 0.8)
+	SceneRouter.goto("res://scenes/prologue/prologue.tscn", 0.8)
 
 
 func _continue(i: int) -> void:

@@ -60,6 +60,7 @@ func _on_enter(body: Node2D) -> void:
 	var total := int(Data.config("melody").total)
 	World.current.toast.say(Data.text("toast.note") % [notes.size(), total])
 	World.current.save_now(false)
+	Events.emit_event("nota")
 	var t := create_tween()
 	t.tween_property(self, "scale", Vector2.ONE * 1.8, 0.4).set_trans(Tween.TRANS_BACK)
 	t.parallel().tween_property(self, "modulate:a", 0.0, 0.4)

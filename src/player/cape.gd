@@ -2,7 +2,7 @@ class_name Cape
 extends Node2D
 ## Mantellina in tessuto: una catena Verlet resa come striscia di poligoni che si
 ## allarga e si assottiglia. Sente inerzia, vento e la "portanza" della planata.
-## Disegnata con draw_polygon (non Polygon2D): ricostruire un Polygon2D a ogni frame
+## Disegnata con draw_primitive (non Polygon2D): ricostruire un Polygon2D a ogni frame
 ## genera errori di buffer su WebGL.
 
 const SEGMENTS := 7
@@ -17,8 +17,10 @@ var facing := 1.0
 var _pos := PackedVector2Array()
 var _prev := PackedVector2Array()
 var _time := 0.0
-var _poly := PackedVector2Array()
-var _colors := PackedColorArray()
+var _left := PackedVector2Array()
+var _right := PackedVector2Array()
+var _cl := PackedColorArray()
+var _cr := PackedColorArray()
 
 
 func _ready() -> void:
@@ -85,13 +87,16 @@ func _rebuild() -> void:
 		right.append(_pos[i] - n * w)
 		cols_l.append(light.lerp(dark, t * 0.6))
 		cols_r.append(dark.lerp(dark.darkened(0.2), t))
-	right.reverse()
-	cols_r.reverse()
-	_poly = left + right
-	_colors = cols_l + cols_r
+	_left = left
+	_right = right
+	_cl = cols_l
+	_cr = cols_r
 	queue_redraw()
 
 
 func _draw() -> void:
-	if _poly.size() >= 3:
-		draw_polygon(_poly, _colors)
+	# Due triangoli per segmento: niente triangolazione, quindi nessun errore anche
+	# quando la stoffa si ripiega su se stessa (da seduti).
+	for i in range(_left.size() - 1):
+		draw_primitive(PackedVector2Array([_left[i], _right[i], _left[i + 1]]), PackedColorArray([_cl[i], _cr[i], _cl[i + 1]]), PackedVector2Array())
+		draw_primitive(PackedVector2Array([_right[i], _right[i + 1], _left[i + 1]]), PackedColorArray([_cr[i], _cr[i + 1], _cl[i + 1]]), PackedVector2Array())

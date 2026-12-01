@@ -1,0 +1,11 @@
+{
+	"id": "ruscello_canterino",
+	"kind": "side",
+	"title": "La canzone del ruscello",
+	"giver": "nonna",
+	"steps": [
+		{ "id": "canta", "text": "Fai cantare le piattaforme sopra il ruscello (do, mi, sol)", "until": { "flag": "ruscello_canterino" } },
+		{ "id": "racconta", "text": "Torna da Nonna Ghianda", "until": { "event": "nonna_canzone_raccontata" } }
+	],
+	"on_complete": [ { "do": "give_note", "id": "nota_nonna" } ]
+}

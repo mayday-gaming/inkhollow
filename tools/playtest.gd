@@ -1,116 +1,265 @@
 extends Node
-## Playtest automatico (non esportato): guida il protagonista attraverso le meccaniche,
-## stampa lo stato e salva screenshot in /tmp/shots. Fase 2: personaggio, ora, meteo.
+## Playtest automatico del capitolo 1 (non esportato). Gioca la storia dall'inizio alla
+## fine con input simulati, fa avanzare dialoghi e scelte, scatta screenshot in /tmp/shots
+## e alla fine stampa lo stato di quest, flag, note, amicizia e direttore delle sorprese.
 
 var world: World
-var t := 0.0
-var steps: Array = []
 var shot_dir := "/tmp/shots"
-var _apex := 99999.0
+var _n := 0
+var _auto := true
+var _choice_pref := 0
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	DirAccess.make_dir_recursive_absolute(shot_dir)
 	UiTheme.install()
+	Settings.values["text_speed"] = 3.0
 	for i in SaveSystem.SLOTS:
 		if FileAccess.file_exists(SaveSystem.slot_path(i)):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveSystem.slot_path(i)))
 	SceneRouter.fade_in(0.01)
-	var title: Node = load("res://scenes/title/title.tscn").instantiate()
-	add_child(title)
-	await get_tree().create_timer(2.4).timeout
-	await _shot("00_copertina")
-	title.queue_free()
 	GameState.new_game(2)
 	world = load("res://scenes/world/world.tscn").instantiate()
 	add_child(world)
-	steps = [
-		[0.5, "time", 0.70], [0.6, "weather", "clear"],
-		[1.0, "shot", "01_tramonto"],
-		[1.1, "press", "move_right"], [2.0, "shot", "02_cammina"],
-		[2.1, "press", "run"], [3.0, "shot", "03_corsa"],
-		[3.1, "press", "move_down"], [3.35, "shot", "04_scivolata"], [3.6, "release", "move_down"],
-		[3.7, "release", "move_right"], [3.7, "press", "move_left"], [3.8, "shot", "05_sbandata"],
-		[4.1, "release", "move_left"], [4.1, "release", "run"],
-		[4.2, "jump"], [4.32, "shot", "06_salto"],
-		[5.0, "time", 0.45], [5.0, "place", Vector2(760, 600)], [5.8, "shot", "07_giorno"],
-		[6.0, "time", 0.95], [6.0, "place", Vector2(560, 600)], [7.0, "shot", "08_notte_lanterna"],
-		[7.2, "place", Vector2(1450, 662)], [11.4, "shot", "09_volpe_forma"], [13.6, "shot", "10_volpe"],
-		[19.0, "log", "dopo volpe"],
-		[19.2, "time", 0.45], [19.2, "weather", "rain"], [19.3, "place", Vector2(3380, 345)],
-		[22.5, "shot", "11_pioggia_fungo"],
-		[22.6, "place", Vector2(3480, -40)], [22.6, "hold", "jump"], [22.7, "apex_reset"],
-		[22.8, "press", "move_right"], [23.35, "release", "move_right"],
-		[24.2, "release", "jump"], [24.3, "log", "dopo fungo"], [24.3, "apex_log"],
-		[24.4, "place", Vector2(3640, -160)], [25.0, "log", "nota presa?"], [25.1, "shot", "12_nota"],
-		[25.4, "weather", "snow"], [25.5, "place", Vector2(4470, 316)], [28.5, "shot", "13_neve_lago"],
-		[28.6, "press", "move_right"], [30.6, "release", "move_right"], [30.7, "log", "attraversato ghiaccio"],
-		[30.8, "shot", "14_riva"],
-		[31.0, "weather", "clear"], [31.0, "cold", 0.0], [31.0, "weather", "wind"], [31.0, "wind_dir", 1.0],
-		[33.0, "place", Vector2(4535, 330)], [33.1, "press", "move_right"], [33.1, "press", "run"],
-		[33.35, "hold", "jump"], [34.4, "shot", "15_planata"], [36.2, "release", "jump"],
-		[36.2, "release", "move_right"], [36.2, "release", "run"], [36.8, "log", "dopo planata"],
-		[37.0, "weather", "fog"], [37.0, "time", 0.30], [37.1, "place", Vector2(2900, 380)],
-		[39.5, "press", "move_right"], [39.8, "release", "move_right"], [44.0, "shot", "16_nebbia_amica"],
-		[44.2, "weather", "clear"], [44.2, "time", 0.70],
-		[44.3, "place", Vector2(1480, 500)], [45.0, "place", Vector2(1380, 430)], [45.7, "place", Vector2(1590, 390)],
-		[46.9, "log", "canzone"], [46.9, "shot", "17_canzone"],
-		[47.0, "place", Vector2(760, 600)], [69.0, "shot", "18_lettura"],
-		[69.2, "pause"], [69.6, "lab"], [70.0, "shot", "19_laboratorio"],
-		[70.1, "quit"],
-	]
+	_run()
+
+
+func _process(_delta: float) -> void:
+	if not _auto:
+		return
+	# Fa avanzare dialoghi e sceglie le opzioni come farebbe un giocatore paziente.
+	if Dialogue.visible and Dialogue.get("_waiting"):
+		Dialogue.advanced.emit()
+	if Dialogue._choices.get_child_count() > 0 and Engine.get_process_frames() % 30 == 0:
+		var i := mini(_choice_pref, Dialogue._choices.get_child_count() - 1)
+		Dialogue.chosen.emit(i)
+	if Narrator._choices.get_child_count() > 0 and Engine.get_process_frames() % 30 == 0:
+		Narrator.choice_made.emit(0)
 
 
 func _shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [shot_dir, name])
+	_n += 1
+	get_viewport().get_texture().get_image().save_png("%s/%02d_%s.png" % [shot_dir, _n, name])
+	_log(name)
 
 
-func _process(delta: float) -> void:
-	if world == null:
-		return
-	t += delta
-	if world.player:
-		_apex = minf(_apex, world.player.global_position.y)
-	while not steps.is_empty() and t >= steps[0][0]:
-		var s: Array = steps.pop_front()
-		match s[1]:
-			"press":
-				Input.action_press(s[2])
-			"hold":
-				Input.action_press(s[2])
-				var ev := InputEventAction.new()
-				ev.action = s[2]
-				ev.pressed = true
-				Input.parse_input_event(ev)
-			"release": Input.action_release(s[2])
-			"jump":
-				Input.action_press("jump")
-				await get_tree().create_timer(0.18).timeout
-				Input.action_release("jump")
-			"place":
-				world.player.place(s[2])
-				world.camera.snap()
-			"time": TimeOfDay.set_time(s[2])
-			"weather": Weather.force(s[2], true)
-			"cold": Weather.cold = s[2]
-			"wind_dir": Weather.wind_dir = s[2]
-			"apex_reset": _apex = 99999.0
-			"apex_log": print("   apice raggiunto y=%.0f" % _apex)
-			"shot":
-				await _shot(s[2])
-				_log(s[2])
-			"log": _log(s[2])
-			"pause": world.pause_menu.open()
-			"lab": world.pause_menu._show_lab()
-			"quit":
-				print("note: ", GameState.data.notes, " visti: ", GameState.data.surprises_seen, " flag: ", GameState.data.flags)
-				get_tree().quit()
+func _wait(t: float) -> void:
+	await get_tree().create_timer(t).timeout
+
+
+func _until(cond: Callable, timeout := 60.0, shots_prefix := "", every := 3.0) -> bool:
+	var t := 0.0
+	var next_shot := 1.0
+	while not cond.call():
+		await get_tree().process_frame
+		t += get_process_delta_time()
+		if shots_prefix != "" and t > next_shot:
+			next_shot += every
+			await _shot(shots_prefix)
+		if t > timeout:
+			print("   !! timeout in attesa (", shots_prefix, ")")
+			return false
+	return true
+
+
+func _scene_done(id: String) -> bool:
+	return (GameState.data.scenes_seen as Array).has(id) and not Cinema.playing
+
+
+func _press(a: String) -> void:
+	Input.action_press(a)
+	var ev := InputEventAction.new()
+	ev.action = a
+	ev.pressed = true
+	Input.parse_input_event(ev)
+
+
+func _release(a: String) -> void:
+	Input.action_release(a)
+	var ev := InputEventAction.new()
+	ev.action = a
+	ev.pressed = false
+	Input.parse_input_event(ev)
+
+
+func _tap(a: String) -> void:
+	_press(a)
+	await _wait(0.12)
+	_release(a)
+
+
+func _talk() -> void:
+	await _tap("interact")
+	if not await _until(func() -> bool: return Dialogue.active, 4):
+		print("   interazione ignorata: cinema=%s dialogo=%s narratore=%s controlli=%s" % [Cinema.playing, Dialogue.active, Narrator.blocking, world.player.controls_enabled])
+	await _until(func() -> bool: return not Dialogue.active, 40)
+	await _wait(0.5)
+
+
+func _place(x: float) -> void:
+	world.player.place(Vector2(x, world.builder.ground_y(x) - 4.0))
+	world.camera.snap()
+	await _wait(0.3)
+
+
+func _run() -> void:
+	TimeOfDay.set_time(0.70)
+	Weather.force("clear", true)
+	await _wait(1.6)
+	await _shot("risveglio_inizio")
+	await _until(func() -> bool: return _scene_done("risveglio"), 60, "risveglio", 4.0)
+	await _shot("dopo_risveglio")
+
+	# Nonna Ghianda, prima volta
+	await _place(800)
+	_press("move_right")
+	await _wait(0.5)
+	_release("move_right")
+	await _talk()
+	_log("nonna_prima")
+
+	# Verso il ruscello: incontro con Lumo
+	await _place(1050)
+	_press("move_right")
+	await _until(func() -> bool: return Cinema.playing, 10)
+	_release("move_right")
+	_choice_pref = 1
+	await _until(func() -> bool: return _scene_done("incontro_volpe"), 90, "incontro", 3.0)
+	_choice_pref = 0
+	await _wait(1.0)
+	await _shot("lumo_amico")
+
+	# Carezza
+	await _wait(1.5)
+	world.lumo.global_position = world.player.global_position + Vector2(40, 0)
+	await _tap("interact")
+	await _wait(0.6)
+	await _shot("carezza")
+	await _wait(1.0)
+
+	# Rimbalzo sul fungo: il narratore sbaglia colore
+	world.player.place(Vector2(1985, 300))
+	await _until(func() -> bool: return Narrator._choices.get_child_count() > 0 or Narrator.speaking, 6)
+	await _wait(0.6)
+	await _shot("narratore_sbaglia")
+	await _until(func() -> bool: return world.player.controls_enabled and not Narrator.speaking, 20)
+
+	# Pianoro: Bruno e il bosco sbiadito
+	await _place(2380)
+	await _wait(1.0)
+	await _talk()
+	_log("bruno")
+	_press("move_right")
+	await _until(func() -> bool: return Cinema.playing, 10)
+	_release("move_right")
+	await _until(func() -> bool: return _scene_done("bosco_sbiadito"), 90, "bosco_sbiadito", 3.0)
+
+	# Attraversare il burrone accanto a Lumo
+	await _wait(1.0)
+	await _shot("burrone_prima")
+	var start_respawns := 0
+	var t := 0.0
+	_press("move_right")
+	while world.player.global_position.x < 3060.0 and t < 25.0:
+		await _tap("jump")
+		await _wait(0.42)
+		t += 0.54
+		if world.player.global_position.y > 700:
+			start_respawns += 1
+	_release("move_right")
+	await _shot("burrone_dopo")
+	print("   burrone attraversato: x=%.0f in %.1fs, cadute=%d" % [world.player.global_position.x, t, start_respawns])
+
+	# Il guardiano
+	await _place(3800)
+	_press("move_right")
+	await _until(func() -> bool: return Cinema.playing, 10)
+	_release("move_right")
+	await _until(func() -> bool: return _scene_done("guardiano"), 90, "guardiano", 2.5)
+
+	# Tre lanterne: una di Tilde, due di Lumo
+	await _place(4100)
+	await _tap("interact")
+	await _wait(1.0)
+	await _shot("lanterna_tilde")
+	await _place(3760)
+	await _wait(1.0)
+	await _tap("companion")
+	await _until(func() -> bool: return GameState.flag("braciere_tana"), 12, "lumo_tana", 1.2)
+	await _wait(2.5)
+	await _place(4180)
+	await _wait(1.2)
+	await _tap("companion")
+	await _until(func() -> bool: return GameState.flag("braciere_ramo"), 12, "lumo_ramo", 1.0)
+	await _until(func() -> bool: return Cinema.playing, 8)
+	await _until(func() -> bool: return _scene_done("pagina_ritrovata"), 120, "pagina", 2.0)
+	await _wait(1.5)
+	await _shot("mondo_ricolorato")
+
+	# Quest secondarie
+	await _place(840)
+	await _wait(0.8)
+	await _talk()
+	for x in [[1480.0, 500.0], [1380.0, 430.0], [1590.0, 390.0]]:
+		world.player.place(Vector2(x[0], x[1]))
+		await _wait(0.7)
+	await _wait(1.0)
+	await _place(840)
+	await _wait(0.8)
+	await _talk()
+	_log("ruscello")
+	for p in [Vector2(1880, 300), Vector2(2110, 220), Vector2(5250, 280)]:
+		world.player.place(p)
+		await _wait(0.6)
+	await _place(2400)
+	await _wait(0.8)
+	await _talk()
+	_log("lettere")
+
+	# Le dieci sorprese, una dopo l'altra (forzando le condizioni adatte)
+	var setups := {
+		"pioggia_petali": [0.45, "clear"], "farfalle_lumo": [0.95, "clear"], "cervo_di_nebbia": [0.3, "fog"],
+		"lettera_al_vento": [0.5, "wind"], "balena_di_nuvole": [0.5, "clear"], "stella_desiderio": [0.95, "clear"],
+		"lumo_sbadiglia": [0.6, "clear"], "volo_di_gru": [0.45, "clear"], "coniglio_cilindro": [0.5, "clear"],
+		"arcobaleno_lumo": [0.5, "clear"]}
+	await _place(3400)
+	for id in setups:
+		TimeOfDay.set_time(setups[id][0])
+		Weather.force(setups[id][1], true)
+		if id == "arcobaleno_lumo":
+			Weather.rainbow = 1.0
+		world.lumo.global_position = world.player.global_position + Vector2(-70, 0)
+		var ev := {}
+		for e in SurpriseDirector.cfg.events:
+			if e.id == id:
+				ev = e
+		var done := [false]
+		_play_surprise(ev, done)
+		await _wait(2.5 if id != "cervo_di_nebbia" and id != "balena_di_nuvole" else 6.0)
+		await _shot("sorpresa_" + id)
+		await _until(func() -> bool: return done[0], 30)
+	print("   direttore: scelta spontanea con condizioni attuali -> ", SurpriseDirector.choose(true).get("id", "(nessuna, pausa minima)"))
+
+	print("\n== STATO FINALE ==")
+	print("quest: ", GameState.data.quests)
+	print("note: ", GameState.data.notes)
+	print("scene viste: ", GameState.data.scenes_seen)
+	print("amicizia: ", GameState.data.companion)
+	print("contatori: ", GameState.data.counters)
+	print("flag: ", GameState.data.flags.keys())
+	print("narratore errori: ", GameState.data.narrator.mistakes)
+	get_tree().quit()
+
+
+func _play_surprise(ev: Dictionary, done: Array) -> void:
+	await SurpriseDirector.play(ev)
+	done[0] = true
 
 
 func _log(label: String) -> void:
 	var p := world.player
-	print("[%5.2f] %-22s pos=(%.0f,%.0f) vel=(%.0f,%.0f) %s slide=%s skid=%s glide=%s surf=%s tempo=%.2f meteo=%s fps=%d" % [t, label,
-		p.global_position.x, p.global_position.y, p.velocity.x, p.velocity.y, Player.State.keys()[p.state],
-		p.sliding, p.skidding, p.gliding, p.surface, TimeOfDay.time, Weather.kind, Engine.get_frames_per_second()])
+	print("[%6.1f] %-24s pos=(%.0f,%.0f) lumo=(%.0f,%.0f %s) cinema=%s fps=%d" % [float(GameState.data.play_time), label,
+		p.global_position.x, p.global_position.y, world.lumo.global_position.x, world.lumo.global_position.y,
+		Lumo.State.keys()[world.lumo.state], Cinema.current, Engine.get_frames_per_second()])

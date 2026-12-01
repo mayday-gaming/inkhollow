@@ -67,6 +67,8 @@ func _register_actions() -> void:
 		"jump": [KEY_SPACE, KEY_Z, KEY_K, [JOY_BUTTON_A]],
 		"run": [KEY_SHIFT, KEY_X, KEY_J, [JOY_BUTTON_X], [JOY_BUTTON_RIGHT_SHOULDER]],
 		"pause": [KEY_ESCAPE, KEY_P, [JOY_BUTTON_START]],
+		"interact": [KEY_E, KEY_F, [JOY_BUTTON_Y]],
+		"companion": [KEY_Q, [JOY_BUTTON_LEFT_SHOULDER]],
 	}
 	for action in map:
 		if InputMap.has_action(action):

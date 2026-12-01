@@ -29,6 +29,7 @@ func seen() -> bool:
 
 func play() -> void:
 	running = true
+	SurpriseDirector.note(id, "peak")
 	world.player.controls_enabled = false
 	world.letterbox.show_bars(1.2)
 	world.camera.push_override(id, {"zoom": 0.78, "offset": Vector2(-60, -190), "speed": 0.32, "handheld": 0.5})

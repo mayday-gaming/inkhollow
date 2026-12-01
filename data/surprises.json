@@ -1,0 +1,19 @@
+{
+	"tick_seconds": 4,
+	"chance_per_tick": 0.35,
+	"min_gap": 35,
+	"peak_gap": 100,
+	"cycle_reset_ratio": 0.8,
+	"events": [
+		{ "id": "pioggia_petali", "intensity": "calm", "weight": 1.0, "when": { "weather": "clear", "night": false } },
+		{ "id": "farfalle_lumo", "intensity": "calm", "weight": 1.0, "when": { "night": true, "flag": "lumo_amico" } },
+		{ "id": "cervo_di_nebbia", "intensity": "peak", "weight": 1.2, "when": { "fog_min": 0.4 }, "cinematic": true },
+		{ "id": "lettera_al_vento", "intensity": "peak", "weight": 1.0, "when": { "wind_min": 0.4 } },
+		{ "id": "balena_di_nuvole", "intensity": "peak", "weight": 1.0, "rare": 0.01, "when": { "night": false, "weather": "clear" }, "cinematic": true },
+		{ "id": "stella_desiderio", "intensity": "calm", "weight": 1.0, "when": { "night": true, "weather": "clear" } },
+		{ "id": "lumo_sbadiglia", "intensity": "calm", "weight": 0.8, "when": { "flag": "lumo_amico", "idle_min": 4 } },
+		{ "id": "volo_di_gru", "intensity": "calm", "weight": 1.0, "when": { "night": false } },
+		{ "id": "coniglio_cilindro", "intensity": "peak", "weight": 1.0, "when": { "night": false, "weather": "clear" } },
+		{ "id": "arcobaleno_lumo", "intensity": "calm", "weight": 1.5, "when": { "rainbow_min": 0.4, "flag": "lumo_amico" } }
+	]
+}

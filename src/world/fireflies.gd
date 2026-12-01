@@ -102,6 +102,7 @@ func _check_surprise() -> void:
 
 func _play() -> void:
 	_playing = true
+	SurpriseDirector.note(SURPRISE_ID, "peak")
 	_fox_center = Vector2(zone.get_center().x + 60.0, zone.end.y - 30.0)
 	var p := world.player
 	p.controls_enabled = false

@@ -1,0 +1,8 @@
+{
+	"tilde": { "name": "Tilde", "voice": "tilde", "pitch": 1.0, "portrait": "res://assets/art/ui/portraits/tilde.png", "color": "#9fd6c8" },
+	"lumo": { "name": "Lumo", "voice": "lumo", "pitch": 1.0, "portrait": "res://assets/art/ui/portraits/lumo.png", "color": "#ffb27a" },
+	"nonna": { "name": "Nonna Ghianda", "voice": "nonna", "pitch": 1.0, "portrait": "res://assets/art/ui/portraits/nonna.png", "color": "#e2b6c2" },
+	"bruno": { "name": "Bruno", "voice": "bruno", "pitch": 1.0, "portrait": "res://assets/art/ui/portraits/bruno.png", "color": "#a9c0ec" },
+	"gufo": { "name": "Il guardiano", "voice": "gufo", "pitch": 1.0, "portrait": "res://assets/art/ui/portraits/gufo.png", "color": "#d8c2a0" },
+	"grisaglia": { "name": "Grisaglia", "voice": "gufo", "pitch": 1.05, "portrait": "res://assets/art/ui/portraits/gufo.png", "color": "#f2c86a" }
+}

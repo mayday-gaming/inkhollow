@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 				mood = Mood.SCARED
 				_scared_timer = 9.0
 				_trust = 0.0
-			elif dist < 220.0:
+			elif dist < 220.0 and _vis > 0.5:
 				mood = Mood.CURIOUS
 				_trust += delta * (1.4 if absf(player.velocity.x) < 20.0 else 0.6)
 				if _trust > 3.0:
@@ -65,6 +65,7 @@ func _process(delta: float) -> void:
 		Mood.FRIEND:
 			if not _greeted:
 				_greeted = true
+				Events.emit_event("nebbiolina_amica")
 				AudioDirector.note(["mi6", "sol6", "do6"][randi() % 3], -10.0)
 				FxPool.burst("sparkle", global_position, {"amount": 6, "color": Color(0.8, 0.95, 1.0)})
 			if fog < 0.3:

@@ -1,0 +1,98 @@
+{
+	"cooldown": 22,
+	"events": {
+		"ritorno": [
+			"Dov'eravamo? Ah, sì. Proprio qui.",
+			"Bentornata, {nome}. Il segnalibro ti aspettava, ha tenuto il posto.",
+			"Riapro il libro. Scricchiola appena: anche le fiabe si stiracchiano."
+		],
+		"primo_salto": [
+			"{nome} saltò. Per un attimo il mondo restò sotto di lei, educatamente."
+		],
+		"caduta": [
+			"No, non andò così. Riproviamo da un punto più gentile.",
+			"La fiaba fece un passo indietro, si schiarì la voce e ricominciò.",
+			"Questa parte la riscriviamo. Nessuno l'ha vista. Quasi nessuno.",
+			"Le fiabe non cadono: al massimo, girano pagina un po' troppo in fretta."
+		],
+		"checkpoint": [
+			"Una pietra-segnalibro. Da qui la storia saprà ritrovarti.",
+			"Il segnalibro si illuminò, come chi dice: ci vediamo qui.",
+			"Anche le pietre, in questo bosco, sanno tenere un posto."
+		],
+		"notte": [
+			"Venne la notte, e il bosco abbassò la voce.",
+			{ "text": "Le stelle uscirono una alla volta, controllando che non piovesse.", "when": { "weather": "clear" } },
+			{ "text": "Era buio, ma la lanterna di {lumo} non aveva paura per tutti e due.", "when": { "flag": "lumo_amico" } }
+		],
+		"alba": [
+			"L'alba arrivò in punta di piedi, con le scarpe in mano.",
+			"Il cielo si ricordò dei suoi colori, uno dopo l'altro."
+		],
+		"pioggia": [
+			"Cominciò a piovere. I funghi, di nascosto, esultarono.",
+			"La pioggia bussava sulle foglie come chi ha una notizia importante.",
+			"Pioveva. Una pioggia di quelle che fanno crescere le cose, e le idee."
+		],
+		"neve": [
+			"Nevicò. Il bosco si mise un cappotto bianco senza chiedere il permesso.",
+			"La neve cadeva piano, per non svegliare il laghetto. Che però gelò lo stesso."
+		],
+		"vento": [
+			"Si alzò il vento, e tutto quello che non era legato fece una gita.",
+			"Il vento passava di lì con un'aria da chi vuole portarti da qualche parte."
+		],
+		"nebbia": [
+			"Scese la nebbia. In questo bosco, la nebbia è dove abitano le cose timide.",
+			"La nebbia cancellò i bordi del mondo. Fu un sollievo, per qualcuno."
+		],
+		"arcobaleno": [
+			"Dopo la pioggia, un arcobaleno. Il cielo, quando chiede scusa, lo fa bene."
+		],
+		"nota": [
+			"Una nota. Sola, sembrava poca cosa. Ma le melodie cominciano sempre così.",
+			"La nota suonò da sola, poi si zittì in attesa delle altre."
+		],
+		"inattivo": [
+			"{nome} si fermò. Ogni tanto anche le fiabe devono riprendere fiato.",
+			"Il narratore approfittò della pausa per bere un sorso d'inchiostro.",
+			"Silenzio. Si sentiva perfino il bosco pensare."
+		],
+		"planata": [
+			"Il vento prese {nome} sotto le braccia, come si fa con i bambini e con le promesse."
+		],
+		"scivolata": [
+			"{nome} scivolò sull'erba con l'eleganza di una cosa che non l'aveva previsto."
+		],
+		"carezza": [
+			"{lumo} chiuse gli occhi. Esistono pochi suoni più belli di una coda che ringrazia.",
+			"Una carezza. Nelle fiabe vale più di un incantesimo, ed è molto più facile."
+		],
+		"petali": [ "Da qualche parte, un albero aveva deciso di festeggiare. Nessuno seppe cosa." ],
+		"cervo": [ "Nella nebbia passò un cervo grande come una collina. Non fece rumore: i sogni non ne fanno." ],
+		"lettera": [ "Una lettera, portata dal vento. L'indirizzo era di un'altra fiaba. Si sa, il vento non legge." ],
+		"balena": [ "Sopra il bosco nuotava una balena di nuvole. Era la prima volta? Per lei sì. Per il cielo, forse no." ],
+		"stella": [ "Una stella cadde, lenta, come se volesse farsi notare. Esprimi un desiderio, {nome}. Non a voce: le stelle sono timide." ],
+		"coniglio": [ "Un coniglio col cilindro. Qui. In questa fiaba. Il narratore preferisce non commentare." ],
+		"gru": [ "In alto passò uno stormo di gru di carta. Andavano verso sud, o verso un'altra pagina." ],
+		"farfalle": [ "Le falene luminose giravano intorno alla lanterna di {lumo} come intorno a una piccola luna." ],
+		"arcobaleno_lumo": [ "Nessuno ha mai trovato la fine dell'arcobaleno. {lumo} ci prova lo stesso, ogni volta." ],
+		"sbadiglio": [ "{lumo} sbadigliò. Era uno sbadiglio piccolo, ma contagioso. Il narratore resistette. Quasi." ]
+	},
+	"mistakes": {
+		"fungo_blu": {
+			"line": "E {nome} saltò sul grande fungo blu, che la lanciò fin quasi alle nuvole...",
+			"fix": "Era rosso.",
+			"accept": "Sì, blu.",
+			"fix_reply": "Rosso. Certo. Rosso, come si conviene a un fungo serio.",
+			"accept_reply": "Blu, dicevo. Il bosco ringrazia per l'indulgenza."
+		},
+		"nome_volpe": {
+			"line": "E Lampo, la volpe, la seguiva fedele...",
+			"fix": "Si chiama Lumo.",
+			"accept": "Lampo va benissimo.",
+			"fix_reply": "Lumo. L'avevo scritto giusto, è che l'ho letto storto.",
+			"accept_reply": "Lampo, sì... Perché la volpe mi fissa così?"
+		}
+	}
+}

@@ -606,6 +606,156 @@ def gen_hero(out, rng):
     save(img, out, "characters/hero/satchel.png")
 
 
+def gen_cast(out, rng):
+    """Lumo, il Gufo Grisaglia, Nonna Ghianda, Bruno il riccio e i loro ritratti."""
+    SS = 3
+
+    def part(rel, w, h, draw_fn, top, bottom, brush_amt=0.12, post=None):
+        m = Image.new("L", (w * SS, h * SS), 0)
+        draw_fn(ImageDraw.Draw(m), SS)
+        m = m.filter(ImageFilter.GaussianBlur(SS * 0.6)).resize((w, h), Image.LANCZOS)
+        a = np.asarray(m, dtype=np.float32) / 255.0
+        rgb = painterly_fill(h, w, top, bottom, rng, brush_amt=brush_amt)
+        img = to_rgba(rgb, a)
+        if post:
+            img = post(img)
+        save(img, out, rel)
+        return img
+
+    def P(d, s, pts):
+        d.polygon([(x * s, y * s) for x, y in pts], fill=255)
+
+    def E(d, s, x0, y0, x1, y1):
+        d.ellipse([x0 * s, y0 * s, x1 * s, y1 * s], fill=255)
+
+    fox_t, fox_b = hexc("#ee8a4a"), hexc("#c45a2c")
+    cream = (250, 238, 222, 255)
+
+    # --- Lumo (parti a doppia risoluzione) ---
+    def body_post(img):
+        d = ImageDraw.Draw(img)
+        d.ellipse([30, 34, 92, 62], fill=cream)  # pancia chiara
+        return img.filter(ImageFilter.GaussianBlur(0.5))
+    part("characters/lumo/body.png", 120, 70, lambda d, s: E(d, s, 4, 6, 116, 66), fox_t, fox_b, 0.12, body_post)
+
+    def head_draw(d, s):
+        E(d, s, 10, 22, 74, 78)
+        P(d, s, [(60, 40), (104, 58), (98, 66), (60, 72)])      # muso
+        P(d, s, [(18, 34), (22, 0), (42, 26)])                    # orecchio dietro
+        P(d, s, [(36, 28), (48, 0), (62, 28)])                    # orecchio davanti
+    def head_post(img):
+        d = ImageDraw.Draw(img)
+        d.polygon([(52, 56), (100, 60), (96, 66), (58, 74), (40, 70)], fill=cream)
+        d.ellipse([96, 55, 106, 63], fill=(52, 36, 34, 255))     # naso
+        d.polygon([(41, 24), (48, 8), (55, 24)], fill=(70, 40, 40, 255))
+        return img.filter(ImageFilter.GaussianBlur(0.5))
+    part("characters/lumo/head.png", 110, 84, head_draw, fox_t, fox_b, 0.1, head_post)
+    part("characters/lumo/leg.png", 16, 40, lambda d, s: d.rounded_rectangle([2 * s, 0, 14 * s, 39 * s], radius=6 * s, fill=255),
+         hexc("#c46a3a"), hexc("#4a2a24"), 0.08)
+
+    def tail_draw(d, s):
+        P(d, s, [(0, 26), (30, 8), (80, 4), (124, 14), (140, 30), (120, 44), (70, 46), (24, 40)])
+        E(d, s, 96, 6, 146, 46)
+    def tail_post(img):
+        d = ImageDraw.Draw(img)
+        d.ellipse([118, 12, 146, 42], fill=cream)
+        return img.filter(ImageFilter.GaussianBlur(0.8))
+    part("characters/lumo/tail.png", 150, 52, tail_draw, fox_t * 1.05, fox_b, 0.16, tail_post)
+
+    # --- Gufo Grisaglia (dipinto a colori: il gioco lo sbiadisce e poi lo ricolora) ---
+    def owl_draw(d, s):
+        E(d, s, 20, 40, 180, 230)
+        P(d, s, [(40, 60), (34, 10), (76, 46)])
+        P(d, s, [(160, 60), (166, 10), (124, 46)])
+    def owl_post(img):
+        d = ImageDraw.Draw(img)
+        d.ellipse([46, 120, 154, 228], fill=(236, 214, 178, 255))
+        for i in range(5):
+            for j in range(3):
+                x = 70 + j * 24 + (i % 2) * 12
+                y = 140 + i * 16
+                d.arc([x, y, x + 16, y + 12], 20, 160, fill=(170, 130, 96, 255), width=3)
+        for cx in (72, 128):
+            d.ellipse([cx - 30, 58, cx + 30, 118], fill=(246, 232, 206, 255))
+            d.ellipse([cx - 13, 75, cx + 13, 101], fill=(242, 176, 60, 255))
+            d.ellipse([cx - 6, 82, cx + 6, 94], fill=(40, 28, 30, 255))
+        d.polygon([(92, 106), (108, 106), (100, 128)], fill=(214, 150, 70, 255))
+        return img.filter(ImageFilter.GaussianBlur(0.6))
+    part("characters/owl/body.png", 200, 240, owl_draw, hexc("#9c7350"), hexc("#5e4232"), 0.16, owl_post)
+    part("characters/owl/wing.png", 150, 200, lambda d, s: P(d, s, [(20, 4), (140, 60), (130, 190), (70, 170), (10, 120)]),
+         hexc("#8e6a4c"), hexc("#4a3428"), 0.2)
+
+    # --- Nonna Ghianda: tonda, scialle, cappello a cupola di ghianda ---
+    def nonna_draw(d, s):
+        E(d, s, 14, 70, 126, 200)
+        E(d, s, 40, 36, 100, 96)
+        E(d, s, 30, 20, 110, 62)
+        P(d, s, [(66, 22), (70, 6), (76, 22)])
+    def nonna_post(img):
+        d = ImageDraw.Draw(img)
+        d.ellipse([30, 20, 110, 62], fill=(150, 104, 62, 255))
+        for i in range(8):
+            d.arc([32 + i * 9, 26, 46 + i * 9, 40], 0, 180, fill=(120, 80, 46, 255), width=2)
+        d.ellipse([44, 52, 96, 98], fill=(246, 226, 206, 255))
+        d.polygon([(16, 110), (124, 110), (112, 150), (28, 150)], fill=(176, 96, 112, 255))
+        for i in range(6):
+            d.line([(24 + i * 18, 150), (28 + i * 18, 160)], fill=(176, 96, 112, 255), width=3)
+        return img.filter(ImageFilter.GaussianBlur(0.6))
+    part("characters/nonna/body.png", 140, 204, nonna_draw, hexc("#7b8a6a"), hexc("#4c5a46"), 0.12, nonna_post)
+
+    # --- Bruno il riccio postino: aculei, borsa e berretto ---
+    def bruno_draw(d, s):
+        E(d, s, 10, 40, 130, 150)
+        for i in range(14):
+            a = math.pi * (0.95 + i / 13 * 1.1)
+            cx, cy = 66 + math.cos(a) * 52, 92 + math.sin(a) * 52
+            d.polygon([((cx - 8) * s, (cy) * s), ((cx + 8) * s, cy * s), ((66 + math.cos(a) * 78) * s, (92 + math.sin(a) * 72) * s)], fill=255)
+        P(d, s, [(100, 76), (150, 96), (102, 116)])
+    def bruno_post(img):
+        d = ImageDraw.Draw(img)
+        d.ellipse([84, 66, 136, 126], fill=(220, 190, 160, 255))
+        d.polygon([(110, 82), (152, 96), (114, 112)], fill=(224, 196, 166, 255))
+        d.ellipse([146, 91, 156, 101], fill=(50, 34, 34, 255))
+        d.rectangle([40, 112, 84, 146], fill=(150, 96, 60, 255))
+        d.line([(84, 70), (48, 114)], fill=(110, 70, 44, 255), width=5)
+        d.polygon([(80, 60), (128, 58), (126, 70), (82, 72)], fill=(70, 90, 140, 255))
+        d.rectangle([60, 120, 76, 132], fill=(250, 240, 220, 255))
+        return img.filter(ImageFilter.GaussianBlur(0.6))
+    part("characters/bruno/body.png", 160, 160, bruno_draw, hexc("#7a5a48"), hexc("#46342c"), 0.2, bruno_post)
+
+    # --- Ritratti (cerchio 128): composizione dalle parti ---
+    def portrait(rel, layers, bg):
+        size = 256
+        c = Image.new("RGBA", (size, size), bg)
+        for path, pos, scale in layers:
+            im = Image.open(os.path.join(out, path)).convert("RGBA")
+            im = im.resize((int(im.size[0] * scale), int(im.size[1] * scale)), Image.LANCZOS)
+            c.alpha_composite(im, pos)
+        mask = Image.new("L", (size, size), 0)
+        ImageDraw.Draw(mask).ellipse([4, 4, size - 4, size - 4], fill=255)
+        mask = mask.filter(ImageFilter.GaussianBlur(1.5))
+        r = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        r.paste(c, (0, 0), mask)
+        r = r.resize((128, 128), Image.LANCZOS)
+        save(r, out, rel)
+    portrait("ui/portraits/tilde.png", [("characters/hero/hair_back.png", (56, 40), 1.6), ("characters/hero/head.png", (60, 70), 1.6),
+             ("characters/hero/fringe.png", (88, 52), 1.6)], (120, 160, 150, 255))
+    portrait("ui/portraits/lumo.png", [("characters/lumo/head.png", (30, 60), 1.9)], (90, 70, 110, 255))
+    portrait("ui/portraits/nonna.png", [("characters/nonna/body.png", (40, 20), 1.25)], (150, 120, 90, 255))
+    portrait("ui/portraits/bruno.png", [("characters/bruno/body.png", (-60, 0), 1.6)], (110, 130, 160, 255))
+    portrait("ui/portraits/gufo.png", [("characters/owl/body.png", (28, 10), 1.0)], (80, 70, 100, 255))
+
+    # Lettera e braciere del guardiano
+    img = Image.new("RGBA", (64, 44), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([4, 6, 60, 40], fill=(250, 240, 220, 255))
+    d.line([(4, 6), (32, 26), (60, 6)], fill=(200, 170, 140, 255), width=3)
+    d.ellipse([27, 20, 37, 30], fill=(190, 60, 60, 255))
+    save(img.filter(ImageFilter.GaussianBlur(0.4)), out, "environments/primalba/letter.png")
+    part("environments/primalba/brazier.png", 70, 110, lambda d, s: (P(d, s, [(6, 10), (64, 10), (52, 36), (18, 36)]),
+         d.rectangle([28 * s, 34 * s, 42 * s, 104 * s], fill=255), E(d, s, 14, 96, 56, 110)), hexc("#9a95a8"), hexc("#55506a"), 0.14)
+
+
 # ------------------------------------------------------------------ UI -----
 
 def gen_ui(out):
@@ -625,6 +775,21 @@ def gen_ui(out):
     button("touch_right", [(26, 0), (-14, -26), (-14, 26)])
     button("touch_up", [(0, -26), (-26, 14), (26, 14)])
     button("touch_jump", [(0, -30), (-30, 4), (-12, 4), (-12, 28), (12, 28), (12, 4), (30, 4)])
+    # Interagisci (fumetto) e chiama Lumo (zampa)
+    for rel, kind in (("touch_interact", "bubble"), ("touch_paw", "paw")):
+        img = Image.new("RGBA", (s * 2, s * 2), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.ellipse([8, 8, s * 2 - 8, s * 2 - 8], fill=(255, 244, 228, 70), outline=(255, 244, 228, 170), width=5)
+        ink = (255, 248, 238, 220)
+        if kind == "bubble":
+            d.rounded_rectangle([s - 60, s - 46, s + 60, s + 30], radius=26, fill=ink)
+            d.polygon([(s - 30, s + 24), (s - 44, s + 56), (s - 4, s + 26)], fill=ink)
+        else:
+            d.ellipse([s - 34, s - 4, s + 34, s + 50], fill=ink)
+            for dx, dy in ((-46, -22), (-18, -50), (18, -50), (46, -22)):
+                d.ellipse([s + dx - 15, s + dy - 18, s + dx + 15, s + dy + 18], fill=ink)
+        img = img.filter(ImageFilter.GaussianBlur(0.8)).resize((s, s), Image.LANCZOS)
+        save(img, out, f"ui/{rel}.png")
     img = Image.new("RGBA", (s * 2, s * 2), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.ellipse([8, 8, s * 2 - 8, s * 2 - 8], fill=(255, 244, 228, 60), outline=(255, 244, 228, 160), width=5)
@@ -663,6 +828,7 @@ def main():
     gen_fx(out, rng)
     gen_lantern(out, rng)
     gen_hero(out, rng)
+    gen_cast(out, rng)
     gen_ui(out)
     print("Finestra della sorpresa (coordinate nel livello islands):", meta["window"])
 

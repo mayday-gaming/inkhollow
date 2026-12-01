@@ -217,8 +217,20 @@
 			380
 		],
 		[
-			3000,
-			388
+			2720,
+			382
+		],
+		[
+			2726,
+			1300
+		],
+		[
+			3034,
+			1300
+		],
+		[
+			3040,
+			390
 		],
 		[
 			3300,
@@ -328,11 +340,6 @@
 			190
 		],
 		[
-			2930,
-			230,
-			200
-		],
-		[
 			3170,
 			165,
 			170
@@ -351,10 +358,6 @@
 	"mushrooms": [
 		{
 			"x": 1985
-		},
-		{
-			"x": 2840,
-			"scale": 0.9
 		}
 	],
 	"vines": [
@@ -405,6 +408,12 @@
 			"x": 4210,
 			"z": -2,
 			"offset_y": 6
+		},
+		{
+			"texture": "lone_tree.png",
+			"x": 120,
+			"z": -3,
+			"offset_y": 6
 		}
 	],
 	"camera_zones": [
@@ -451,7 +460,8 @@
 			"window": [
 				521,
 				102
-			]
+			],
+			"requires_flag": "pagina_1"
 		}
 	},
 	"sprouts": [
@@ -503,6 +513,225 @@
 			"x": 1480,
 			"y": 640,
 			"volume": -3
+		}
+	],
+	"ink_ledges": [
+		[
+			2785,
+			362,
+			84
+		],
+		[
+			2900,
+			334,
+			84
+		],
+		[
+			2998,
+			356,
+			74
+		]
+	],
+	"lumo_home": [
+		1720,
+		566
+	],
+	"fading": {
+		"global": 0.3,
+		"zone": [
+			2650,
+			3100
+		],
+		"strength": 0.85,
+		"until_flag": "pagina_1"
+	},
+	"owl": [
+		4196,
+		-128
+	],
+	"braziers": [
+		{
+			"id": "albero",
+			"x": 4100,
+			"by": "player"
+		},
+		{
+			"id": "tana",
+			"x": 3700,
+			"by": "lumo",
+			"burrow": true
+		},
+		{
+			"id": "ramo",
+			"x": 4268,
+			"y": 12,
+			"by": "lumo",
+			"scale": 0.5
+		}
+	],
+	"fox_spots": [
+		{
+			"id": "tana",
+			"x": 3700,
+			"y": 282,
+			"action": "light:tana",
+			"requires": "guardiano_visto",
+			"path": [
+				[
+					3680,
+					284
+				],
+				[
+					3700,
+					286
+				]
+			]
+		},
+		{
+			"id": "ramo",
+			"x": 4250,
+			"y": 20,
+			"action": "light:ramo",
+			"requires": "guardiano_visto",
+			"path": [
+				[
+					4188,
+					246
+				],
+				[
+					4205,
+					140
+				],
+				[
+					4226,
+					50
+				],
+				[
+					4252,
+					14
+				]
+			]
+		}
+	],
+	"npcs": [
+		{
+			"id": "nonna",
+			"x": 880,
+			"art": "res://assets/art/characters/nonna/body.png",
+			"scale": 0.55,
+			"dialogues": [
+				{
+					"when": {
+						"quest_done": "ruscello_canterino"
+					},
+					"id": "nonna_generico"
+				},
+				{
+					"when": {
+						"flag": "ruscello_canterino",
+						"quest_active": "ruscello_canterino"
+					},
+					"id": "nonna_canzone"
+				},
+				{
+					"when": {
+						"flag": "nonna_chiesto"
+					},
+					"id": "nonna_generico"
+				},
+				{
+					"when": {
+						"flag": "lumo_amico"
+					},
+					"id": "nonna_dopo_lumo"
+				},
+				{
+					"when": {
+						"flag": "nonna_conosciuta"
+					},
+					"id": "nonna_generico"
+				},
+				{
+					"id": "nonna_prima"
+				}
+			]
+		},
+		{
+			"id": "bruno",
+			"x": 2440,
+			"art": "res://assets/art/characters/bruno/body.png",
+			"scale": 0.5,
+			"dialogues": [
+				{
+					"when": {
+						"quest_done": "lettere_al_vento"
+					},
+					"id": "bruno_dopo"
+				},
+				{
+					"when": {
+						"counter_min": {
+							"name": "lettere",
+							"value": 3
+						},
+						"quest_active": "lettere_al_vento"
+					},
+					"id": "bruno_consegna"
+				},
+				{
+					"when": {
+						"quest_active": "lettere_al_vento"
+					},
+					"id": "bruno_attesa"
+				},
+				{
+					"id": "bruno_prima"
+				}
+			]
+		}
+	],
+	"letters": [
+		{
+			"id": "ruscello",
+			"x": 1880,
+			"y": 316
+		},
+		{
+			"id": "pianoro",
+			"x": 2110,
+			"y": 232
+		},
+		{
+			"id": "riva",
+			"x": 5250,
+			"y": 290
+		}
+	],
+	"story_triggers": [
+		{
+			"scene": "incontro_volpe",
+			"from": 1180,
+			"to": 1290,
+			"when": {
+				"not_flag": "lumo_amico"
+			}
+		},
+		{
+			"scene": "bosco_sbiadito",
+			"from": 2560,
+			"to": 2660,
+			"when": {
+				"flag": "lumo_amico"
+			}
+		},
+		{
+			"scene": "guardiano",
+			"from": 3880,
+			"to": 3990,
+			"when": {
+				"flag": "lumo_amico",
+				"not_flag": "pagina_1"
+			}
 		}
 	]
 }

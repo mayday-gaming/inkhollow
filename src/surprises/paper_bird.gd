@@ -8,6 +8,7 @@ var _t := 0.0
 var _duration := 6.0
 var _flap := 0.0
 var _flying := false
+var _gliding := false
 var _spark: Sprite2D
 
 
@@ -28,7 +29,21 @@ func fly(from: Vector2, duration: float) -> void:
 	add_child(_spark)
 
 
+## Volo semplice da A a B (per gli stormi in lontananza).
+func glide(from: Vector2, to: Vector2, duration: float, size := 0.3) -> void:
+	position = from
+	scale = Vector2(-size, size)
+	_gliding = true
+	var t := create_tween()
+	t.tween_property(self, "position", to, duration)
+
+
 func _process(delta: float) -> void:
+	if _gliding:
+		_flap += delta * 4.0
+		position.y += sin(_flap * 0.5) * 0.15
+		queue_redraw()
+		return
 	if not _flying:
 		return
 	_t += delta / _duration

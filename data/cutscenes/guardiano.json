@@ -1,0 +1,42 @@
+{
+	"id": "guardiano",
+	"emotion": "tensione",
+	"story": true,
+	"steps": [
+		{ "do": "lock" },
+		{ "do": "letterbox", "on": true },
+		{ "do": "move", "who": "lumo", "to": "hero+40", "speed": 260 },
+		{ "do": "camera", "focus": "owl", "focus_weight": 0.8, "zoom": 0.82, "speed": 0.4, "handheld": 1.5 },
+		{ "do": "wait", "t": 1.6 },
+		{ "do": "anim", "who": "owl", "name": "spread" },
+		{ "do": "sfx", "name": "hoot", "volume": 0 },
+		{ "do": "shake", "amount": 6 },
+		{ "do": "fx", "type": "petals", "at": "owl", "amount": 18, "color": "#c9c2b8" },
+		{ "do": "narrate", "text": "Sul ramo più alto vegliava un guardiano. Era stato bruno e dorato, un tempo. Ora aveva il colore della polvere." },
+		{ "do": "say", "who": "gufo", "text": "Chi... chi viene a disturbare il vento?" },
+		{ "do": "move", "who": "lumo", "to": "hero+70", "speed": 200, "when": { "affinity_min": 3 } },
+		{ "do": "say", "who": "lumo", "text": "Stammi dietro, Tilde. Sono piccolo, ma ho una lanterna.", "when": { "affinity_min": 3 } },
+		{ "do": "anim", "who": "lumo", "name": "hide", "when": { "affinity_max": 2 } },
+		{ "do": "say", "who": "tilde", "text": "Cerchiamo una pagina del Grande Libro." },
+		{ "do": "anim", "who": "owl", "name": "fold" },
+		{ "do": "say", "who": "gufo", "text": "Una pagina... Io abitavo in una pagina. C'era una fiaba, e io ne ero il guardiano." },
+		{ "do": "say", "who": "gufo", "text": "Ma ho dimenticato tutto. Perfino il mio nome." },
+		{ "do": "choice", "who": "tilde", "options": [
+			{ "text": "Ti aiuteremo a ricordare.", "goto": "aiuto" },
+			{ "text": "Dicci solo dov'è la pagina.", "goto": "fretta" }
+		] },
+		{ "label": "fretta" },
+		{ "do": "say", "who": "gufo", "text": "La pagina dorme tra le mie piume. Ma io non ricordo come si sveglia." },
+		{ "label": "aiuto" },
+		{ "do": "say", "who": "gufo", "text": "Tre lanterne vegliavano su di me. Si sono spente una alla volta, come stelle stanche." },
+		{ "do": "say", "who": "gufo", "text": "Una ai piedi di quest'albero. Una nella tana sotto la collina. Una quassù, dove arrivano solo le ali." },
+		{ "do": "anim", "who": "lumo", "name": "wag" },
+		{ "do": "say", "who": "lumo", "text": "Le ali no. Ma le zampe sì!" },
+		{ "do": "anim", "who": "lumo", "name": "none" },
+		{ "do": "event", "name": "guardiano_visto" },
+		{ "do": "camera_release" },
+		{ "do": "letterbox", "on": false },
+		{ "do": "unlock" },
+		{ "do": "narrate", "text": "Le lanterne aspettavano. {cmd_interact} per accendere quella vicina, {cmd_lumo} per chiedere a Lumo le altre.", "wait": false }
+	]
+}

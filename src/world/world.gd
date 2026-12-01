@@ -21,6 +21,17 @@ var location_title: LocationTitle
 
 var weather_fx: WeatherFx
 var ambient: CanvasModulate
+var sky: PaintedSky
+var level: Node2D
+var lumo: Lumo
+var fade_post: FadePost
+var chapter: ChapterTitle
+var surprise_events: SurpriseEvents
+var actors: Dictionary = {}
+var ink_ledges: Array = []
+var braziers: Array = []
+var fox_spots: Array = []
+var npcs: Array = []
 
 var _ui_hidden: Dictionary = {}
 var _respawning := false
@@ -45,7 +56,7 @@ func _ready() -> void:
 	ambient = CanvasModulate.new()
 	add_child(ambient)
 
-	var sky := PaintedSky.new()
+	sky = PaintedSky.new()
 	add_child(sky)
 	sky.build(area_def.sky, str(area_def.art))
 
@@ -54,7 +65,7 @@ func _ready() -> void:
 	add_child(parallax)
 	parallax.build(area_def.parallax, str(area_def.art), float(area_def.camera.rest_y))
 
-	var level := Node2D.new()
+	level = Node2D.new()
 	level.name = "Level"
 	add_child(level)
 	builder = AreaBuilder.new(self, area_def)
@@ -86,9 +97,147 @@ func _ready() -> void:
 	for cp in builder.checkpoints:
 		cp.activated.connect(_on_checkpoint)
 
+	actors["hero"] = player
+	actors["tilde"] = player
+	StoryObjects.build(self, level, area_def, builder)
+	_build_lumo()
+	fade_post = FadePost.new()
+	add_child(fade_post)
+	fade_post.setup(self, area_def)
+	surprise_events = SurpriseEvents.new()
+	surprise_events.world = self
+	add_child(surprise_events)
+	Events.fired.connect(_on_event)
+	player.jumped.connect(_on_jumped)
+
 	_place_player_from_save()
 	camera.snap()
-	location_title.show_title(Data.text(str(area_def.name_key)), str(area_def.get("subtitle", "")), 1.0)
+	SurpriseDirector.running = true
+	_start_story()
+
+
+## Inizio: la prima volta parte il risveglio; tornando a una partita, il narratore saluta.
+func _start_story() -> void:
+	await get_tree().create_timer(0.4).timeout
+	if not (GameState.data.get("scenes_seen", []) as Array).has("risveglio"):
+		player.place(Vector2(area_def.spawn[0], area_def.spawn[1]))
+		camera.snap()
+		Cinema.play("risveglio")
+	else:
+		location_title.show_title(Data.text(str(area_def.name_key)), str(area_def.get("subtitle", "")), 0.6)
+		await get_tree().create_timer(2.5).timeout
+		Narrator.event("ritorno", true)
+
+
+func _build_lumo() -> void:
+	lumo = Lumo.new()
+	level.add_child(lumo)
+	var home: Array = area_def.get("lumo_home", [1700, 566])
+	lumo.setup(self, Vector2(home[0], builder.ground_y(float(home[0]))))
+	actors["lumo"] = lumo
+	if GameState.flag("lumo_amico"):
+		lumo.join()
+
+
+func actor(id: String) -> Node2D:
+	return actors.get(id)
+
+
+func in_faded_zone(x: float) -> bool:
+	return fade_post != null and fade_post.zone_strength > 0.0 and x > fade_post.zone.x and x < fade_post.zone.y
+
+
+# ------------------------------------------------- azioni per le cutscene ---
+
+func lumo_join() -> void:
+	lumo.join()
+	GameState.remember("incontro")
+
+
+func ink_pulse() -> void:
+	for l in ink_ledges:
+		l.pulse()
+
+
+func owl_recolor() -> void:
+	await actors["owl"].recolor()
+
+
+func page_descend() -> void:
+	var page := Node2D.new()
+	page.set_script(preload("res://src/world/floating_page.gd"))
+	level.add_child(page)
+	await page.descend(actors["owl"].global_position + Vector2(0, -110), player.global_position + Vector2(0, -95))
+
+
+func recolor_wave() -> void:
+	await fade_post.wave(actors["owl"].global_position.x if actors.has("owl") else player.global_position.x)
+	for l in ink_ledges:
+		l.make_real()
+
+
+func chapter_title(text: String, sub: String) -> void:
+	await chapter.show_chapter(text, sub)
+
+
+func give_note(id: String) -> void:
+	var notes: Array = GameState.data.get("notes", [])
+	if notes.has(id):
+		return
+	notes.append(id)
+	GameState.data["notes"] = notes
+	AudioDirector.sfx("note_pickup", Vector2.ZERO, {"volume": -2.0})
+	FxPool.burst("sparkle", player.global_position + Vector2(0, -80), {"amount": 16})
+	toast.say(Data.text("toast.note") % [notes.size(), int(Data.config("melody").total)])
+	Events.emit_event("nota")
+
+
+# ---------------------------------------------------- eventi e narratore ---
+
+func _on_jumped() -> void:
+	if not GameState.flag("primo_salto"):
+		GameState.data["flags"]["primo_salto"] = true
+		Narrator.event("primo_salto", true)
+
+
+func _on_event(event_name: String, data: Dictionary) -> void:
+	match event_name:
+		"bounce":
+			if not Cinema.playing:
+				Narrator.mistake("fungo_blu")
+		"checkpoint":
+			if GameState.flag("lumo_amico") and randf() < 0.6:
+				Narrator.mistake("nome_volpe")
+			else:
+				Narrator.event("checkpoint")
+		"respawn": Narrator.event("caduta", true)
+		"nota": Narrator.event("nota", true)
+		"guardiano_visto": GameState.set_flag("guardiano_visto")
+		"bracieri_accesi":
+			await get_tree().create_timer(1.2).timeout
+			Cinema.play("pagina_ritrovata")
+		"glide":
+			if not GameState.flag("prima_planata"):
+				GameState.data["flags"]["prima_planata"] = true
+				Narrator.event("planata", true)
+		"slide":
+			if not GameState.flag("prima_scivolata"):
+				GameState.data["flags"]["prima_scivolata"] = true
+				Narrator.event("scivolata", true)
+		"quest_done":
+			if data.get("id", "") == "ruscello_canterino":
+				pass
+
+
+func _on_weather_changed(kind: String) -> void:
+	var key: String = {"rain": "pioggia", "snow": "neve", "wind": "vento", "fog": "nebbia"}.get(kind, "")
+	if key != "":
+		get_tree().create_timer(2.5).timeout.connect(Narrator.event.bind(key))
+
+
+func _on_phase(phase: String) -> void:
+	if phase == "notte" or phase == "alba":
+		Narrator.event(phase)
 
 
 func _build_screen_layers() -> void:
@@ -118,6 +267,8 @@ func _build_screen_layers() -> void:
 	overlay.add_child(location_title)
 	toast = Toast.new()
 	overlay.add_child(toast)
+	chapter = ChapterTitle.new()
+	overlay.add_child(chapter)
 
 	touch = TouchControls.new()
 	add_child(touch)
@@ -142,7 +293,18 @@ func _place_player_from_save() -> void:
 		player.place(Vector2(area_def.spawn[0], area_def.spawn[1]), 1)
 
 
+func _enter_tree() -> void:
+	Weather.changed.connect(_on_weather_changed)
+	Weather.rainbow_started.connect(func() -> void: Narrator.event("arcobaleno"))
+	TimeOfDay.phase_changed.connect(_on_phase)
+
+
 func _exit_tree() -> void:
+	SurpriseDirector.running = false
+	Weather.changed.disconnect(_on_weather_changed)
+	TimeOfDay.phase_changed.disconnect(_on_phase)
+	for c in Weather.rainbow_started.get_connections():
+		Weather.rainbow_started.disconnect(c.callable)
 	TimeOfDay.running = false
 	Weather.running = false
 	AudioDirector.panorama = false
@@ -191,9 +353,60 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") and not get_tree().paused:
+	var busy := Cinema.playing or Dialogue.active or Narrator.blocking
+	if event.is_action_pressed("pause") and not get_tree().paused and not busy:
 		get_viewport().set_input_as_handled()
 		pause_menu.open()
+	elif event.is_action_pressed("interact") and not busy and player.controls_enabled:
+		get_viewport().set_input_as_handled()
+		_interact()
+	elif event.is_action_pressed("companion") and not busy and player.controls_enabled and lumo.is_friend():
+		get_viewport().set_input_as_handled()
+		_command_lumo()
+
+
+## E / Y: parla con chi è vicino, accende una lanterna, accarezza Lumo.
+func _interact() -> void:
+	var p := player.global_position
+	for n in npcs:
+		if n.near_player():
+			var id: String = n.dialogue_id()
+			if id != "":
+				player.controls_enabled = false
+				set_ui_hidden("dialogue", true)
+				await Dialogue.run(id)
+				Dialogue.close()
+				set_ui_hidden("dialogue", false)
+				player.controls_enabled = true
+			return
+	for b in braziers:
+		if b.can_player_light() and b.global_position.distance_to(p) < 110.0:
+			b.light()
+			return
+	if lumo.is_friend() and lumo.global_position.distance_to(p) < 90.0 and player.is_on_floor():
+		player.set_pose("pet")
+		lumo.pet()
+		await get_tree().create_timer(1.3).timeout
+		player.set_pose("none")
+
+
+## Q / LB: Lumo va dove Tilde non arriva.
+func _command_lumo() -> void:
+	var best: Node2D = null
+	var best_d := 560.0
+	for s in fox_spots:
+		var d: float = s.global_position.distance_to(player.global_position)
+		if s.active() and d < best_d:
+			best = s
+			best_d = d
+	if best:
+		lumo.go_to(best)
+	else:
+		lumo.play_anim("sniff")
+		lumo.bark("comando_vuoto", true)
+		await get_tree().create_timer(1.2).timeout
+		if lumo.anim == "sniff":
+			lumo.play_anim("none")
 
 
 func _notification(what: int) -> void:
@@ -227,6 +440,7 @@ func _on_checkpoint(cp: Checkpoint) -> void:
 	GameState.set_checkpoint(area_id, cp.checkpoint_id, cp.global_position)
 	save_now(false)
 	toast.say(Data.text("toast.checkpoint"))
+	Events.emit_event("checkpoint")
 
 
 ## Mai game over: si torna all'ultima pietra-segnalibro con una dissolvenza.
@@ -241,6 +455,7 @@ func _respawn() -> void:
 	player.place(pos, player.facing)
 	camera.snap()
 	player.controls_enabled = true
+	Events.emit_event("respawn")
 	await SceneRouter.fade_in(0.6)
 	_respawning = false
 
@@ -287,6 +502,36 @@ func on_note_ledge(body: Node) -> void:
 			await get_tree().create_timer(0.45).timeout
 			AudioDirector.sfx("fanfare", Vector2.ZERO, {"volume": -2.0, "pitch": 1.0})
 			FxPool.burst("petals", player.global_position + Vector2(0, -60), {"amount": 18})
+			Events.emit_event("canzone")
 			if not GameState.flag(str(def.flag)):
 				GameState.set_flag(str(def.flag))
 				toast.say(Data.text("toast.song"))
+
+
+## Laboratorio: salta a una tappa del capitolo (imposta i flag e la posizione).
+func debug_stage(stage: String) -> void:
+	var seen: Array = GameState.data["scenes_seen"]
+	var steps := {
+		"inizio": [[], [], 400.0],
+		"lumo": [["risveglio"], [], 1100.0],
+		"burrone": [["risveglio", "incontro_volpe"], ["lumo_amico"], 2480.0],
+		"guardiano": [["risveglio", "incontro_volpe", "bosco_sbiadito"], ["lumo_amico"], 3780.0],
+	}
+	var st: Array = steps.get(stage, steps.inizio)
+	for sid in st[0]:
+		if not seen.has(sid):
+			seen.append(sid)
+	for f in st[1]:
+		GameState.set_flag(f)
+	Quests.start("capitolo1")
+	for ev in ["lumo_amico", "bosco_sbiadito_visto"]:
+		if (stage == "burrone" and ev == "lumo_amico") or stage == "guardiano":
+			Events.emit_event(ev)
+	if GameState.flag("lumo_amico"):
+		lumo.join()
+	var x: float = st[2]
+	await SceneRouter.fade_out(0.3)
+	player.place(Vector2(x, builder.ground_y(x) - 4.0))
+	lumo.global_position = Vector2(x - 70.0, builder.ground_y(x - 70.0))
+	camera.snap()
+	await SceneRouter.fade_in(0.4)

@@ -1,0 +1,21 @@
+{
+	"id": "prologo",
+	"emotion": "meraviglia",
+	"story": true,
+	"steps": [
+		{ "do": "wait", "t": 0.8 },
+		{ "do": "call", "method": "book_appear" },
+		{ "do": "narrate", "text": "C'era una volta un libro." },
+		{ "do": "narrate", "text": "Non un libro qualunque: il Grande Libro, dove abitavano tutte le fiabe del regno." },
+		{ "do": "call", "method": "book_open", "wait": true },
+		{ "do": "narrate", "text": "Ogni pagina era un luogo. Ogni luogo, una promessa." },
+		{ "do": "call", "method": "book_fade", "wait": true },
+		{ "do": "narrate", "text": "Ma una sera le fiabe cominciarono a sbiadire. Prima i colori. Poi i nomi." },
+		{ "do": "call", "method": "pages_fly", "wait": true },
+		{ "do": "narrate", "text": "Sei pagine volarono via. E nessuno sa dove." },
+		{ "do": "wait", "t": 0.6 },
+		{ "do": "narrate", "text": "Quasi nessuno." },
+		{ "do": "narrate", "text": "Questa è la storia di chi andò a cercarle. E comincia, come tutte le cose belle, con qualcuno che dorme." },
+		{ "do": "call", "method": "dive_in", "wait": true }
+	]
+}

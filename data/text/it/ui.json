@@ -13,7 +13,7 @@
 		"overwrite": "Questa fiaba ha già qualche riga. Ricominciare da capo?",
 		"overwrite_yes": "Sì, una pagina bianca",
 		"overwrite_no": "No, lasciala com'è",
-		"hint_keys": "Frecce o A D  cammina  ·  Shift  corri  ·  Spazio  salta  ·  Su  arrampicati  ·  Esc  pausa",
+		"hint_keys": "Frecce/A D cammina · Shift corri · Spazio salta · E interagisci · Q chiama Lumo · Esc pausa",
 		"hint_touch": "Tieni premuta una freccia per correre"
 	},
 	"pause": {
@@ -24,7 +24,12 @@
 		"to_title": "Torna alla copertina",
 		"options": "Opzioni",
 		"lab": "Laboratorio",
-		"back": "Indietro"
+		"back": "Indietro",
+		"journal": "Imprese",
+		"journal_empty": "Nessuna impresa, per ora. Ma la fiaba è appena cominciata.",
+		"main": "Principale",
+		"side": "Secondaria",
+		"done": "compiuta"
 	},
 	"options": {
 		"reduce_motion": "Movimenti di camera ridotti",
@@ -70,6 +75,13 @@
 			"tramonto": "Tramonto",
 			"notte": "Notte"
 		},
-		"speed": "Tempo veloce"
+		"speed": "Tempo veloce",
+		"stages": "Tappe del capitolo",
+		"stage_names": {
+			"inizio": "Inizio",
+			"lumo": "Lumo",
+			"burrone": "Burrone",
+			"guardiano": "Guardiano"
+		}
 	}
 }

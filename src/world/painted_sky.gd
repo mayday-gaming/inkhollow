@@ -122,3 +122,26 @@ func _star_step(p: float, line: Line2D, start: Vector2, dir: Vector2) -> void:
 	var head := start + dir * 520.0 * p
 	line.points = PackedVector2Array([head - dir * 140.0 * minf(p * 4.0, 1.0), head])
 	line.modulate.a = sin(p * PI)
+
+
+## Una stella cadente grande e lenta (per la sorpresa del desiderio).
+func big_shooting_star() -> void:
+	var line := Line2D.new()
+	line.width = 4.0
+	var grad := Gradient.new()
+	grad.set_color(0, Color(1, 1, 1, 0))
+	grad.set_color(1, Color(1, 0.95, 0.8, 1))
+	line.gradient = grad
+	add_child(line)
+	var t := create_tween()
+	t.tween_method(_big_step.bind(line), 0.0, 1.0, 3.2)
+	t.tween_callback(line.queue_free)
+	AudioDirector.sfx("shooting_star", Vector2.ZERO, {"volume": -6.0, "pitch": 0.8})
+
+
+func _big_step(p: float, line: Line2D) -> void:
+	var start := Vector2(1150, 60)
+	var dir := Vector2(-0.85, 0.35).normalized()
+	var head := start + dir * 900.0 * p
+	line.points = PackedVector2Array([head - dir * 260.0 * minf(p * 3.0, 1.0), head])
+	line.modulate.a = sin(p * PI)

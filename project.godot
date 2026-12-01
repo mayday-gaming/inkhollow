@@ -22,6 +22,12 @@ TimeOfDay="*res://src/autoload/time_of_day.gd"
 Weather="*res://src/autoload/weather.gd"
 FxPool="*res://src/autoload/fx_pool.gd"
 AudioDirector="*res://src/autoload/audio_director.gd"
+Events="*res://src/autoload/events.gd"
+Narrator="*res://src/autoload/narrator.gd"
+Dialogue="*res://src/autoload/dialogue.gd"
+Cinema="*res://src/autoload/cinema.gd"
+Quests="*res://src/autoload/quests.gd"
+SurpriseDirector="*res://src/autoload/surprise_director.gd"
 SceneRouter="*res://src/autoload/scene_router.gd"
 
 [display]

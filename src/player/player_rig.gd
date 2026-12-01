@@ -289,6 +289,29 @@ func _process(delta: float) -> void:
 		p.torso = lerpf(p.torso, -0.06, e)
 		p.head = lerpf(p.head, -0.18 + sin(_time * 0.5) * 0.03, e)
 		look = look.lerp(Vector2(1.5, -2.0), e)
+	match player.pose:
+		"sleep":
+			p.head = 0.45
+			p.torso = 0.06
+			look = Vector2(0, 2)
+			squint = 0.0
+		"look_up":
+			p.head = -0.42
+			look = Vector2(1.5, -3.0)
+		"pet":
+			hip_y += 14.0
+			p.tf = -1.0
+			p.sf = 1.6
+			p.tb = 0.2
+			p.sb = 1.5
+			p.uf = -1.1
+			p.ff = -0.2
+			p.torso = 0.3
+			p.head = 0.25
+			look = Vector2(2, 2)
+		"wave":
+			p.uf = -2.7 + sin(_time * 10.0) * 0.3
+			p.ff = -0.4
 	if _crouch > 0.0:
 		hip_y += 9.0 * _crouch
 		p.tf -= 0.45 * _crouch
