@@ -40,7 +40,7 @@
 		},
 		{
 			"id": "libro",
-			"text": "Riporta la pagina al Grande Libro, nel Borgo di Fungaia (a est, oltre il laghetto)",
+			"text": "Riporta la pagina al Grande Libro, nel Borgo",
 			"until": {
 				"event": "pagina_1_nel_libro"
 			}

@@ -1,7 +1,7 @@
 {
 	"title": {
-		"name": "Le Pagine Perdute",
-		"tagline": "una fiaba che non vuole essere dimenticata",
+		"name": "Inkhollow",
+		"tagline": "le pagine perdute",
 		"continue": "Continua la storia",
 		"new": "Una nuova fiaba",
 		"options": "Opzioni",
@@ -10,10 +10,10 @@
 		"choose_slot": "Su quale pagina vuoi scrivere?",
 		"slot_empty": "Pagina bianca",
 		"slot_used": "%s · %s",
-		"overwrite": "Questa fiaba ha già qualche riga. Ricominciare da capo?",
+		"overwrite": "Questa fiaba è già cominciata. Ricominciare?",
 		"overwrite_yes": "Sì, una pagina bianca",
 		"overwrite_no": "No, lasciala com'è",
-		"hint_keys": "Frecce/A D cammina · Shift corri · Spazio salta · E interagisci · Q chiama Lumo · Esc pausa",
+		"hint_keys": "Frecce/A D cammina · Shift corri · Spazio salta · E interagisci · Q chiama Lumo · R ocarina · Esc pausa",
 		"hint_touch": "Tieni premuta una freccia per correre"
 	},
 	"pause": {
@@ -26,7 +26,7 @@
 		"lab": "Laboratorio",
 		"back": "Indietro",
 		"journal": "Imprese",
-		"journal_empty": "Nessuna impresa, per ora. Ma la fiaba è appena cominciata.",
+		"journal_empty": "Nessuna impresa, per ora. La fiaba è appena cominciata.",
 		"main": "Principale",
 		"side": "Secondaria",
 		"done": "compiuta",
@@ -41,11 +41,11 @@
 	},
 	"toast": {
 		"autosave": "La storia è stata annotata.",
-		"checkpoint": "Una pietra-segnalibro: da qui la fiaba potrà ripartire.",
+		"checkpoint": "Pietra-segnalibro: la fiaba ripartirà da qui.",
 		"note": "Una nota della melodia nascosta (%d/%d)",
 		"song": "Il ruscello ha imparato una canzone.",
-		"pond": "L'acqua del laghetto è troppo fonda… la fiaba riprova dalla riva.",
-		"lake_pond": "Il lago è troppo profondo… la fiaba riprova dalla riva."
+		"pond": "Troppo fondo… la fiaba riprova dalla riva.",
+		"lake_pond": "Troppo fondo… la fiaba riprova dalla riva."
 	},
 	"misc": {
 		"rotate": "Gira il telefono:\nle fiabe si leggono in orizzontale."

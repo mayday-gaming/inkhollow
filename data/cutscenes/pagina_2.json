@@ -23,7 +23,7 @@
 		},
 		{
 			"do": "narrate",
-			"text": "Sull'isola c'era un vecchio campanile affondato a metà. In cima, impigliata a una campana muta, tremava la seconda pagina."
+			"text": "Sull'isola, un vecchio campanile mezzo affondato. Impigliata a una campana muta, tremava la seconda pagina."
 		},
 		{
 			"do": "call",
@@ -54,7 +54,7 @@
 		},
 		{
 			"do": "narrate",
-			"text": "E dall'altra riva, portata dal vento, arrivò una voce. Ondina cantava. Il lago si era ricordato della sua canzone, e lei della propria."
+			"text": "Dall'altra riva, il vento portò una voce. Ondina cantava."
 		},
 		{
 			"do": "chapter_title",
@@ -69,7 +69,7 @@
 		{
 			"do": "say",
 			"who": "tilde",
-			"text": "Lo so. Hai la lanterna."
+			"text": "Per forza: hai la lanterna."
 		},
 		{
 			"do": "say",
@@ -78,7 +78,7 @@
 		},
 		{
 			"do": "narrate",
-			"text": "Ondina vi aspetta con la barca, a est dell'isola. Il Libro aspetta la sua seconda pagina."
+			"text": "Ondina vi aspetta con la barca. Il Libro aspetta la sua pagina."
 		},
 		{
 			"do": "music",

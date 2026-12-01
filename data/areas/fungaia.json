@@ -1,7 +1,7 @@
 {
 	"id": "fungaia",
 	"name_key": "areas.fungaia",
-	"subtitle": "dove ogni casa ha un cappello",
+	"subtitle": "dove le case portano il cappello",
 	"art": "res://assets/art/environments/fungaia/",
 	"palette": {
 		"grade": "#ffe8d6",
@@ -364,7 +364,7 @@
 			"when": {
 				"flag": "pagina_1_nel_libro"
 			},
-			"blocked": "Il ponte per il lago è ancora disegnato a matita. Forse il Libro deve ricordarselo."
+			"blocked": "Il ponte è ancora a matita. Il Libro deve ricordarselo."
 		}
 	],
 	"gates": [

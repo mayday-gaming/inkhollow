@@ -31,7 +31,7 @@
 		},
 		{
 			"do": "narrate",
-			"text": "Il Lago di Cristallo era così limpido che il cielo ci si specchiava per pettinarsi. Ricordava ogni barca, ogni pesce, ogni passo sulla riva."
+			"text": "Il Lago di Cristallo era così limpido che il cielo ci si pettinava. Ricordava ogni barca, ogni pesce, ogni passo."
 		},
 		{
 			"do": "anim",
@@ -41,7 +41,7 @@
 		{
 			"do": "say",
 			"who": "lumo",
-			"text": "Tanta. Acqua. Troppa acqua, per una volpe sola."
+			"text": "Tanta. Acqua. Troppa, per una volpe."
 		},
 		{
 			"do": "anim",
@@ -68,7 +68,7 @@
 		},
 		{
 			"do": "narrate",
-			"text": "Sul pontile, un airone grigio guardava l'acqua come si guarda una lettera che non arriva.",
+			"text": "Sul pontile, un airone grigio fissava l'acqua come una lettera che non arriva.",
 			"wait": false
 		}
 	]

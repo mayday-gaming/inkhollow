@@ -48,31 +48,31 @@
 		{
 			"do": "say",
 			"who": "madama",
-			"text": "Due pagine! Guardate le case: i cappelli sono tornati rossi, verdi, gialli. Avevo dimenticato il giallo."
+			"text": "Due pagine! I cappelli delle case sono rossi, verdi, gialli. Avevo dimenticato il giallo."
 		},
 		{
 			"do": "say",
 			"who": "madama",
-			"text": "Il Libro dice che la terza pagina è salita in alto, sulle isole sospese. Dove c'è il castello con la finestra accesa."
+			"text": "La terza pagina è salita sulle isole sospese, dove il castello ha la finestra accesa."
 		},
 		{
 			"do": "say",
 			"who": "lumo",
-			"text": "La finestra! L'abbiamo vista dal belvedere. Qualcuno la accende ogni sera."
+			"text": "La finestra! Qualcuno la accende ogni sera."
 		},
 		{
 			"do": "say",
 			"who": "madama",
-			"text": "Qualcuno che aspetta. Ma la strada per le isole è ancora un abbozzo: il Libro deve riposare prima di disegnarla."
+			"text": "Qualcuno che aspetta. Ma la strada è ancora un abbozzo: il Libro deve riposare."
 		},
 		{
 			"do": "narrate",
-			"text": "Il Narratore guardò verso il castello. Conosceva quella finestra. La conosceva benissimo. E non sapeva perché."
+			"text": "Il Narratore guardò il castello. Conosceva quella finestra. E non sapeva perché."
 		},
 		{
 			"do": "chapter_title",
 			"text": "Continua nel terzo capitolo",
-			"sub": "Le isole sospese (ancora da scrivere)"
+			"sub": "Le isole sospese (presto)"
 		},
 		{
 			"do": "music",

@@ -2,93 +2,93 @@
 	"cooldown": 26,
 	"barks": {
 		"notte": [
-			"Ora la mia lanterna serve davvero. Mi piace quando servo.",
+			"Ora la mia lanterna serve davvero.",
 			{
-				"text": "Ti ricordi le lucciole? Mi hanno disegnato. Io non ho mai disegnato nessuno.",
+				"text": "Le lucciole mi hanno disegnato. Io non ho mai disegnato nessuno.",
 				"when": {
 					"seen": "volpe_di_lucciole"
 				}
 			}
 		],
 		"pioggia": [
-			"Pioggia! Mi si bagna la coda, ma la lanterna no. Mistero.",
-			"Senti l'odore? È l'odore dei funghi che crescono."
+			"Mi si bagna la coda. La lanterna no. Mistero.",
+			"Senti? Profumo di funghi che crescono."
 		],
 		"neve": [
-			"Neve! Ogni fiocco è diverso. Questo l'ho già visto, però."
+			"Ogni fiocco è diverso. Questo l'ho già visto, però."
 		],
 		"vento": [
-			"Tieni premuto il salto quando sei in aria! Il vento ti porta. A me no, peso troppo di coda."
+			"Tieni premuto il salto in aria: il vento ti porta!"
 		],
 		"nebbia": [
-			"Shh. Con la nebbia escono le Nebbioline. Se corri, scappano.",
-			"Nella nebbia mi sento più coraggioso. Nessuno vede quando tremo."
+			"Shh. Escono le Nebbioline. Se corri, scappano.",
+			"Nella nebbia nessuno vede quando tremo."
 		],
 		"arcobaleno": [
-			"Un giorno troverò dove finisce. Un giorno."
+			"Un giorno troverò dove finisce."
 		],
 		"acqua": [
-			"Brr! L'acqua è bella da guardare. Da lontano.",
-			"Io aspetto qui. Le volpi asciutte sono volpi felici."
+			"L'acqua è bella. Da lontano.",
+			"Aspetto qui. Volpe asciutta, volpe felice."
 		],
 		"nota": [
-			"Una nota! Canticchiala, così non scappa."
+			"Una nota! Canticchiala, che non scappi."
 		],
 		"checkpoint": [
-			"Mi piacciono le pietre-segnalibro. Sanno sempre dove sei."
+			"Le pietre-segnalibro sanno sempre dove sei."
 		],
 		"caduta": [
-			"Ti ho quasi presa. Quasi. Ho le zampe corte.",
-			"Va tutto bene? Il narratore ha riavvolto un pezzetto."
+			"Ti ho quasi presa. Ho le zampe corte.",
+			"Tutto bene? Il narratore ha riavvolto un pezzetto."
 		],
 		"inattivo": [
-			"Se aspettiamo ancora un po', il bosco ci racconta qualcosa.",
+			"Aspettiamo. Il bosco ha qualcosa da dirci.",
 			"Ho fame. Le volpi hanno sempre un po' fame."
 		],
 		"carezza": [
-			"Mmh. Ancora un po' dietro l'orecchio.",
-			"Questa la ricorderò.",
-			"Grazie. Nessuno mi accarezzava da... da sempre, credo."
+			"Mmh. Ancora, dietro l'orecchio.",
+			"Questa me la ricordo.",
+			"Nessuno mi accarezzava da... da sempre."
 		],
 		"comando_vuoto": [
-			"Qui non c'è niente da fare. Ma grazie per avermelo chiesto!",
-			"Annuso... annuso... niente."
+			"Qui non c'è niente. Grazie lo stesso!",
+			"Annuso... niente."
 		],
 		"bosco_sbiadito": [
-			"Resta vicino alla mia luce. Senza, quelle piattaforme non esistono."
+			"Resta nella mia luce. Fuori, le piattaforme non esistono."
 		],
 		"belvedere": [
-			"Da qui si vede tutto. Anche le cose che non ci sono più."
+			"Da qui si vede tutto. Anche ciò che non c'è più."
 		],
 		"bracieri": [
-			"Uno acceso! La luce si ricorda di sé."
+			"Acceso! La luce si ricorda di sé."
 		],
 		"nebbiolina": [
-			"Hai fatto amicizia con una Nebbiolina! Io ci ho messo tre inverni."
+			"Amica di una Nebbiolina! Io ci ho messo tre inverni."
 		],
 		"canzone": [
-			"Il ruscello canta! Io non so cantare. Però so ascoltare forte."
+			"Il ruscello canta! Io non so cantare. Ascolto forte."
 		],
 		"nome_sbagliato": [
-			"LUMO. Con la U. Come in... lUce."
+			"LUMO. Con la U. Come lUce."
 		],
 		"coniglio": [
 			"Hai visto?! Aveva un CAPPELLO."
 		],
 		"pagina": [
 			{
-				"text": "Ti ricordi quando ho starnutito sulla tua sciarpa? Guarda dove siamo arrivati.",
+				"text": "Ti ricordi lo starnuto sulla tua sciarpa? Guarda dove siamo.",
 				"when": {
 					"flag": "pagina_1"
 				}
 			}
 		],
 		"lago": [
-			"Tanta. Acqua. Troppa acqua, per una volpe sola.",
-			"Se cado, mi riprendi? Bene. Volevo solo saperlo."
+			"Tanta. Acqua. Troppa, per una volpe.",
+			"Se cado, mi riprendi? Bene. Volevo saperlo."
 		],
 		"ocarina": [
-			"Suona ancora! Le orecchie mi fanno il solletico."
+			"Suona ancora! Mi fa il solletico alle orecchie."
 		]
 	}
 }

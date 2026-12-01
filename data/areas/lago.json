@@ -1,7 +1,7 @@
 {
 	"id": "lago",
 	"name_key": "areas.lago",
-	"subtitle": "che ricorda tutti quelli che lo attraversano",
+	"subtitle": "che ricorda chi lo attraversa",
 	"art": "res://assets/art/environments/lago/",
 	"palette": {
 		"grade": "#e0f0ff",
@@ -602,7 +602,7 @@
 			"when": {
 				"flag": "pagina_2"
 			},
-			"blocked": "Ondina non è ancora pronta a traghettarvi."
+			"blocked": "Ondina non è ancora pronta."
 		}
 	],
 	"entries": {

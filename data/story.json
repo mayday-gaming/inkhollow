@@ -1,5 +1,5 @@
 {
-	"title": "Le Pagine Perdute",
+	"title": "Inkhollow",
 	"chapters": [
 		{ "n": 1, "id": "capitolo1", "title": "La volpe e la lanterna", "area": "primalba", "page_flag": "pagina_1", "returned_flag": "pagina_1_nel_libro", "guardian": "Grisaglia, il gufo che conta le stelle", "power": "La luce di Lumo", "available": true },
 		{ "n": 2, "id": "capitolo2", "title": "Il lago che ricordava", "area": "lago", "page_flag": "pagina_2", "returned_flag": "pagina_2_nel_libro", "guardian": "La Carpa Luna", "power": "L'ocarina", "available": true },

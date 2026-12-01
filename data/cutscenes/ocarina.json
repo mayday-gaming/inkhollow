@@ -53,7 +53,7 @@
 		{
 			"do": "say",
 			"who": "lumo",
-			"text": "Trovata! È un pesce. Di terracotta. Con dei buchi. Credo sia rotto."
+			"text": "Trovato! Un pesce di terracotta. Coi buchi. È rotto."
 		},
 		{
 			"do": "say",
@@ -113,12 +113,12 @@
 		},
 		{
 			"do": "narrate",
-			"text": "Le quattro note scivolarono sull'acqua. E qualcosa, sotto il lago, si girò nel sonno."
+			"text": "Quattro note scivolarono sull'acqua. E sotto il lago, qualcosa si girò nel sonno."
 		},
 		{
 			"do": "say",
 			"who": "lumo",
-			"text": "Le ninfee! Le ho viste muoversi. Suonala vicino all'acqua: {cmd_song}."
+			"text": "Le ninfee si muovono! Suona vicino all'acqua: {cmd_song}."
 		},
 		{
 			"do": "camera_release"

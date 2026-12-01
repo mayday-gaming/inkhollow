@@ -5,7 +5,7 @@
 	"steps": [
 		{
 			"id": "ondina",
-			"text": "Raggiungi il Lago di Cristallo (a est del Borgo)",
+			"text": "Raggiungi il Lago di Cristallo",
 			"until": {
 				"event": "lago_arrivo"
 			}
@@ -19,7 +19,7 @@
 		},
 		{
 			"id": "ninfee",
-			"text": "Suona l'ocarina e attraversa il lago sulle ninfee",
+			"text": "Suona e attraversa il lago sulle ninfee",
 			"until": {
 				"event": "ninfee_attraversate"
 			}
@@ -33,7 +33,7 @@
 		},
 		{
 			"id": "isola",
-			"text": "Lasciati portare all'isola dalla Carpa Luna",
+			"text": "Cavalca la Carpa Luna fino all'isola",
 			"until": {
 				"event": "pagina_2"
 			}

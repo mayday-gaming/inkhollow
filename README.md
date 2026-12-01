@@ -1,4 +1,4 @@
-# Le Pagine Perdute
+# Inkhollow — le pagine perdute
 
 Avventura 2D fiabesca a scorrimento laterale, in Godot 4.7 (GDScript, renderer Compatibility).
 

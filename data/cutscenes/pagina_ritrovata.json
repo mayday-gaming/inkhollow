@@ -24,7 +24,7 @@
 		},
 		{
 			"do": "narrate",
-			"text": "Le tre luci si guardarono. Poi guardarono il gufo. E il gufo, finalmente, si ricordò di sé."
+			"text": "Le tre luci guardarono il gufo. E il gufo si ricordò di sé."
 		},
 		{
 			"do": "call",
@@ -45,12 +45,12 @@
 		{
 			"do": "say",
 			"who": "grisaglia",
-			"text": "Grisaglia! Mi chiamo Grisaglia. Sono il gufo che conta le stelle perché non si perdano."
+			"text": "Grisaglia! Mi chiamo Grisaglia. Conto le stelle, perché non si perdano."
 		},
 		{
 			"do": "say",
 			"who": "grisaglia",
-			"text": "E questa... questa è vostra. L'ho tenuta al caldo."
+			"text": "E questa è vostra. L'ho tenuta al caldo."
 		},
 		{
 			"do": "music",
@@ -68,7 +68,7 @@
 		},
 		{
 			"do": "narrate",
-			"text": "La pagina tremava, come chi torna a casa dopo tanto tempo."
+			"text": "La pagina tremava, come chi torna a casa."
 		},
 		{
 			"do": "camera",
@@ -111,25 +111,25 @@
 		{
 			"do": "say",
 			"who": "lumo",
-			"text": "Una pagina! Ne mancano... quante?"
+			"text": "Una pagina! Quante ne mancano?"
 		},
 		{
 			"do": "narrate",
-			"text": "Cinque. Ne mancano cinque."
+			"text": "Cinque."
 		},
 		{
 			"do": "narrate",
-			"text": "Lo so perché... be', perché lo so. I narratori sanno le cose. Di solito."
+			"text": "Lo so e basta. I narratori sanno le cose. Di solito."
 		},
 		{
 			"do": "say",
 			"who": "grisaglia",
-			"text": "Portatela al Grande Libro, nel Borgo di Fungaia. È a est, oltre il laghetto."
+			"text": "Portatela al Grande Libro, nel Borgo di Fungaia. A est, oltre il laghetto."
 		},
 		{
 			"do": "say",
 			"who": "grisaglia",
-			"text": "I miei amici del bosco vi hanno intrecciato un ponte di rami. È un po' storto, ma tiene."
+			"text": "Gli amici del bosco vi hanno intrecciato un ponte di rami. Storto, ma tiene."
 		},
 		{
 			"do": "call",

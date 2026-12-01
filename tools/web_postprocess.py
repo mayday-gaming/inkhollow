@@ -17,6 +17,21 @@ import sys
 
 LOADER_JS = """
 <script>
+/* iPhone/iPad: senza questo l'interruttore silenzioso ammutolisce il Web Audio. */
+try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; } } catch (e) {}
+/* Al primo tocco o tasto riprende ogni AudioContext sospeso (Safari e iframe). */
+(function () {
+  const ctxs = [];
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (AC) {
+    const Wrapped = function (...a) { const c = new AC(...a); ctxs.push(c); return c; };
+    Wrapped.prototype = AC.prototype;
+    window.AudioContext = Wrapped;
+    if (window.webkitAudioContext) { window.webkitAudioContext = Wrapped; }
+  }
+  const wake = function () { ctxs.forEach(function (c) { if (c.state !== 'running') { c.resume(); } }); };
+  ['pointerdown', 'touchend', 'keydown'].forEach(function (ev) { window.addEventListener(ev, wake, true); });
+})();
 /* Decodifica e decompressione al volo di wasm e pck prima che li legga Godot. */
 (function () {
   const packed = { 'index.wasm': 'application/wasm', 'index.pck': 'application/octet-stream' };
@@ -49,7 +64,7 @@ STYLE = """
 html, body, #canvas { background: #120c17; }
 #status { background: radial-gradient(ellipse at 60% 45%, #4a2f4f 0%, #1c1222 55%, #120c17 100%); }
 #status::before {
-  content: "Le Pagine Perdute";
+  content: "Inkhollow";
   font: 600 clamp(36px, 7vw, 72px)/1.05 "Cormorant Garamond", Georgia, serif;
   color: #fff3e6; text-align: center; margin-bottom: 10px;
 }
@@ -91,7 +106,7 @@ def main(out_dir: str) -> None:
         html = html.replace('<script src="index.js"></script>', LOADER_JS + '<script src="index.js"></script>', 1)
     if "Cormorant" not in html:
         html = html.replace("</head>", STYLE + "</head>", 1)
-    html = re.sub(r"<title>.*?</title>", "<title>Le Pagine Perdute</title>", html, flags=re.S)
+    html = re.sub(r"<title>.*?</title>", "<title>Inkhollow</title>", html, flags=re.S)
     open(html_path, "w", encoding="utf-8").write(html)
     print("index.html aggiornato")
 

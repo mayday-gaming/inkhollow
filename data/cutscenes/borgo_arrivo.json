@@ -23,7 +23,7 @@
 		},
 		{
 			"do": "narrate",
-			"text": "Il Borgo di Fungaia aveva i cappelli delle case sbiaditi come vecchi ombrelli. Ma nella piazza, sul leggio, il Grande Libro aspettava."
+			"text": "Nel Borgo di Fungaia i cappelli delle case erano sbiaditi come vecchi ombrelli. In piazza, sul leggio, il Grande Libro aspettava."
 		},
 		{
 			"do": "move",
@@ -40,17 +40,17 @@
 		{
 			"do": "say",
 			"who": "madama",
-			"text": "Una pagina! Hai trovato una pagina! Oh, scusate. Madama Pagina, bibliotecaria. Il nome è una coincidenza."
+			"text": "Una pagina! Oh, scusate. Madama Pagina, bibliotecaria. Il nome è un caso."
 		},
 		{
 			"do": "say",
 			"who": "lumo",
-			"text": "Io sono Lumo. Il mio nome non è una coincidenza: è una lanterna."
+			"text": "Io sono Lumo. Il mio nome non è un caso: è una lanterna."
 		},
 		{
 			"do": "say",
 			"who": "madama",
-			"text": "Presto, al Libro! Le pagine non amano stare fuori casa troppo a lungo."
+			"text": "Presto, al Libro! Le pagine non amano stare fuori casa."
 		},
 		{
 			"do": "move",
@@ -89,22 +89,22 @@
 		},
 		{
 			"do": "narrate",
-			"text": "Il Libro si richiuse un poco, come chi trattiene un sospiro di sollievo. E il borgo ritrovò un po' di colore."
+			"text": "Il Libro sospirò di sollievo. E il Borgo ritrovò un po' di colore."
 		},
 		{
 			"do": "say",
 			"who": "madama",
-			"text": "Una su sei. La seconda è caduta nel Lago di Cristallo, a est. Ora che il Libro ricorda il ponte, il ponte regge."
+			"text": "Una su sei. La seconda è caduta nel Lago di Cristallo, a est. Ora il ponte regge."
 		},
 		{
 			"do": "say",
 			"who": "madama",
-			"text": "Laggiù vive Ondina, la traghettatrice. Era la voce più bella del lago. Da quando il lago dimentica, non canta più."
+			"text": "Laggiù vive Ondina, la traghettatrice. Aveva la voce più bella del lago. Ora tace."
 		},
 		{
 			"do": "say",
 			"who": "lumo",
-			"text": "Un lago. Pieno d'acqua. Naturalmente."
+			"text": "Un lago. Pieno d'acqua. Ovvio."
 		},
 		{
 			"do": "quest",
@@ -126,7 +126,7 @@
 		},
 		{
 			"do": "narrate",
-			"text": "Il Narratore, per un attimo, sentì la pagina tornare al suo posto. Come un dente che smette di far male. Strano, per un narratore.",
+			"text": "Il Narratore sentì la pagina tornare al suo posto, come un dente che smette di far male. Strano, per un narratore.",
 			"wait": false
 		}
 	]

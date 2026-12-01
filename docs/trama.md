@@ -1,4 +1,4 @@
-# Le Pagine Perdute — la trama
+# Inkhollow — la trama
 
 ## Premessa
 Il Grande Libro custodisce tutte le fiabe del regno. Da qualche tempo le fiabe sbiadiscono: prima i colori, poi i nomi. Sei pagine si sono staccate e sono volate via. Ogni pagina è la fiaba di un **guardiano** che, senza la sua pagina, ha dimenticato chi è. Ritrovarla gli restituisce memoria e colore, e il mondo intorno si ricolora.

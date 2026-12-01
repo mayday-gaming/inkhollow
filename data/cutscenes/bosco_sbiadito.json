@@ -3,25 +3,98 @@
 	"emotion": "malinconia",
 	"story": true,
 	"steps": [
-		{ "do": "lock" },
-		{ "do": "letterbox", "on": true },
-		{ "do": "move", "who": "lumo", "to": "hero+50", "speed": 260 },
-		{ "do": "camera", "focus": [2880, 330], "focus_weight": 0.75, "zoom": 0.88, "speed": 0.45 },
-		{ "do": "narrate", "text": "Lì il bosco sbiadiva. Gli alberi erano schizzi a matita, il burrone una riga cancellata male." },
-		{ "do": "narrate", "text": "La strada era sicura, comunque. Bastava camminare dritto." },
-		{ "do": "say", "who": "lumo", "text": "...Non dargli retta. Ogni tanto il narratore si distrae." },
-		{ "do": "narrate", "text": "Io non mi distraggo. Io... ricapitolo." },
-		{ "do": "move", "who": "lumo", "to": 2700, "speed": 220, "wait": true },
-		{ "do": "anim", "who": "lumo", "name": "glow" },
-		{ "do": "sfx", "name": "light" },
-		{ "do": "call", "method": "ink_pulse" },
-		{ "do": "wait", "t": 1.2 },
-		{ "do": "say", "who": "lumo", "text": "Vedi? La mia lanterna ricorda le cose che il bosco ha dimenticato. Però solo da vicino." },
-		{ "do": "say", "who": "lumo", "text": "Resta accanto a me. E se ti serve una zampa, chiamami: {cmd_lumo}." },
-		{ "do": "anim", "who": "lumo", "name": "none" },
-		{ "do": "event", "name": "bosco_sbiadito_visto" },
-		{ "do": "camera_release" },
-		{ "do": "letterbox", "on": false },
-		{ "do": "unlock" }
+		{
+			"do": "lock"
+		},
+		{
+			"do": "letterbox",
+			"on": true
+		},
+		{
+			"do": "move",
+			"who": "lumo",
+			"to": "hero+50",
+			"speed": 260
+		},
+		{
+			"do": "camera",
+			"focus": [
+				2880,
+				330
+			],
+			"focus_weight": 0.75,
+			"zoom": 0.88,
+			"speed": 0.45
+		},
+		{
+			"do": "narrate",
+			"text": "Lì il bosco sbiadiva. Alberi a matita, e il burrone una riga cancellata male."
+		},
+		{
+			"do": "narrate",
+			"text": "Ma bastava camminare dritto."
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "Non dargli retta. Il narratore si distrae."
+		},
+		{
+			"do": "narrate",
+			"text": "Non mi distraggo. Ricapitolo."
+		},
+		{
+			"do": "move",
+			"who": "lumo",
+			"to": 2700,
+			"speed": 220,
+			"wait": true
+		},
+		{
+			"do": "anim",
+			"who": "lumo",
+			"name": "glow"
+		},
+		{
+			"do": "sfx",
+			"name": "light"
+		},
+		{
+			"do": "call",
+			"method": "ink_pulse"
+		},
+		{
+			"do": "wait",
+			"t": 1.2
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "La mia lanterna ricorda ciò che il bosco ha dimenticato. Ma solo da vicino."
+		},
+		{
+			"do": "say",
+			"who": "lumo",
+			"text": "Resta accanto a me. Per una zampa: {cmd_lumo}."
+		},
+		{
+			"do": "anim",
+			"who": "lumo",
+			"name": "none"
+		},
+		{
+			"do": "event",
+			"name": "bosco_sbiadito_visto"
+		},
+		{
+			"do": "camera_release"
+		},
+		{
+			"do": "letterbox",
+			"on": false
+		},
+		{
+			"do": "unlock"
+		}
 	]
 }
