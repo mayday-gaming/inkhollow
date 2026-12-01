@@ -375,11 +375,21 @@ class Npc:
 	var _time := randf() * 5.0
 	var _hint := 0.0
 
+	var puppet: Puppet
+
 	func setup(p_world: World, def: Dictionary, ground_y: float) -> void:
 		world = p_world
 		id = str(def.id)
 		dialogues = def.dialogues
 		position = Vector2(float(def.x), ground_y + 4.0)
+		puppet = Puppet.new()
+		if puppet.load_rig(id):
+			puppet.z_index = -1
+			puppet.look_target = world.player
+			add_child(puppet)
+			emote_height = puppet.height + 10.0
+			return
+		puppet = null
 		_spr = Sprite2D.new()
 		_spr.texture = load(str(def.art))
 		_spr.scale = Vector2.ONE * float(def.get("scale", 0.5))
@@ -387,6 +397,10 @@ class Npc:
 		_spr.z_index = -1
 		add_child(_spr)
 		emote_height = _spr.texture.get_height() * _spr.scale.y + 20.0
+
+	func play_anim(a: String) -> void:
+		if puppet:
+			puppet.play(a)
 
 	var _move_tween: Tween
 
@@ -411,10 +425,11 @@ class Npc:
 
 	func _process(delta: float) -> void:
 		_time += delta
-		_spr.scale.y = absf(_spr.scale.x) * (1.0 + sin(_time * 2.0) * 0.015)
-		var dx := world.player.global_position.x - global_position.x
-		if absf(dx) > 20.0:
-			_spr.scale.x = absf(_spr.scale.x) * (-1.0 if dx < 0.0 else 1.0)
+		if _spr:
+			_spr.scale.y = absf(_spr.scale.x) * (1.0 + sin(_time * 2.0) * 0.015)
+			var dx := world.player.global_position.x - global_position.x
+			if absf(dx) > 20.0:
+				_spr.scale.x = absf(_spr.scale.x) * (-1.0 if dx < 0.0 else 1.0)
 		_hint = move_toward(_hint, 1.0 if near_player() and world.player.controls_enabled else 0.0, delta * 4.0)
 		queue_redraw()
 

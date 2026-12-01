@@ -125,9 +125,20 @@ func run(id: String) -> void:
 		await Cinema.run_steps(then)
 
 
+## Chi sta parlando adesso e quando è uscita l'ultima sillaba: le marionette
+## muovono la bocca a tempo.
+var speaker := ""
+var blip_msec := 0
+
+
+func is_speaking(who: String) -> bool:
+	return active and _typing and speaker == who
+
+
 ## Una sola battuta. Ritorna quando il giocatore la fa avanzare.
 func line(who: String, text: String) -> void:
 	var ch: Dictionary = characters.get(who, {})
+	speaker = who
 	active = true
 	visible = true
 	_skip_all = false
@@ -152,6 +163,7 @@ func line(who: String, text: String) -> void:
 			var c := _text.get_parsed_text().substr(clampi(n - 1, 0, total), 1)
 			if n - last_blip >= 2 and c.strip_edges() != "" and not c in [".", ",", "!", "?", "…"]:
 				last_blip = n
+				blip_msec = Time.get_ticks_msec()
 				AudioDirector.sfx(voice, Vector2.ZERO, {"volume": -11.0, "pitch": base_pitch * randf_range(0.9, 1.12)})
 		if n >= total:
 			_typing = false

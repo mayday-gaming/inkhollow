@@ -1,0 +1,167 @@
+{
+	"id": "nonna",
+	"scale": 0.5,
+	"parts": [
+		{
+			"name": "tail",
+			"texture": "res://assets/art/characters/nonna/tail.png",
+			"parent": "body",
+			"at": [
+				-16,
+				-14
+			],
+			"offset": [
+				-92,
+				-196
+			],
+			"z": -2
+		},
+		{
+			"name": "body",
+			"texture": "res://assets/art/characters/nonna/body.png",
+			"parent": null,
+			"at": [
+				0,
+				0
+			],
+			"offset": [
+				-60,
+				-144
+			],
+			"z": 0
+		},
+		{
+			"name": "arm_b",
+			"texture": "res://assets/art/characters/nonna/arm_b.png",
+			"parent": "body",
+			"at": [
+				-15,
+				-50
+			],
+			"offset": [
+				-12,
+				-8
+			],
+			"z": -1
+		},
+		{
+			"name": "head",
+			"texture": "res://assets/art/characters/nonna/head.png",
+			"parent": "body",
+			"at": [
+				0,
+				-60
+			],
+			"offset": [
+				-44,
+				-80
+			],
+			"z": 2
+		},
+		{
+			"name": "ear_b",
+			"texture": "res://assets/art/characters/nonna/ear_b.png",
+			"parent": "head",
+			"at": [
+				-10,
+				-30
+			],
+			"offset": [
+				-14,
+				-36
+			],
+			"z": -1
+		},
+		{
+			"name": "ear_f",
+			"texture": "res://assets/art/characters/nonna/ear_f.png",
+			"parent": "head",
+			"at": [
+				6,
+				-30
+			],
+			"offset": [
+				-14,
+				-36
+			],
+			"z": 1
+		},
+		{
+			"name": "hat",
+			"texture": "res://assets/art/characters/nonna/hat.png",
+			"parent": "head",
+			"at": [
+				1,
+				-31
+			],
+			"offset": [
+				-46,
+				-32
+			],
+			"z": 3
+		},
+		{
+			"name": "arm_f",
+			"texture": "res://assets/art/characters/nonna/arm_f.png",
+			"parent": "body",
+			"at": [
+				15,
+				-50
+			],
+			"offset": [
+				-20,
+				-8
+			],
+			"z": 4
+		}
+	],
+	"eyes": {
+		"part": "head",
+		"list": [
+			[
+				9,
+				-16,
+				2.6
+			],
+			[
+				19,
+				-16,
+				2.2
+			]
+		],
+		"lid": [
+			160,
+			140,
+			128
+		]
+	},
+	"mouth": {
+		"part": "head",
+		"at": [
+			20,
+			-5
+		],
+		"w": 5.0,
+		"color": [
+			92,
+			46,
+			54
+		]
+	},
+	"anim": {
+		"breath": 0.025,
+		"sway": 0.025,
+		"head_tilt": 0.05,
+		"blink": [
+			2.0,
+			5.0
+		],
+		"look": 6.0,
+		"quirk": "knit",
+		"greet": "wave",
+		"talk_bob": 2.0,
+		"tail": 0.08,
+		"ears": true,
+		"hat_spring": 0.4
+	}
+}

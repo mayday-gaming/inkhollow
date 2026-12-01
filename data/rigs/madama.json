@@ -1,0 +1,166 @@
+{
+	"id": "madama",
+	"scale": 0.5,
+	"parts": [
+		{
+			"name": "tail",
+			"texture": "res://assets/art/characters/madama/tail.png",
+			"parent": "body",
+			"at": [
+				-18,
+				-8
+			],
+			"offset": [
+				-88,
+				-80
+			],
+			"z": -2
+		},
+		{
+			"name": "body",
+			"texture": "res://assets/art/characters/madama/body.png",
+			"parent": null,
+			"at": [
+				0,
+				0
+			],
+			"offset": [
+				-56,
+				-132
+			],
+			"z": 0
+		},
+		{
+			"name": "arm_b",
+			"texture": "res://assets/art/characters/madama/arm_b.png",
+			"parent": "body",
+			"at": [
+				-14,
+				-48
+			],
+			"offset": [
+				-12,
+				-8
+			],
+			"z": -1
+		},
+		{
+			"name": "head",
+			"texture": "res://assets/art/characters/madama/head.png",
+			"parent": "body",
+			"at": [
+				0,
+				-60
+			],
+			"offset": [
+				-40,
+				-68
+			],
+			"z": 2
+		},
+		{
+			"name": "ear_b",
+			"texture": "res://assets/art/characters/madama/ear_b.png",
+			"parent": "head",
+			"at": [
+				-10,
+				-24
+			],
+			"offset": [
+				-28,
+				-52
+			],
+			"z": -1
+		},
+		{
+			"name": "ear_f",
+			"texture": "res://assets/art/characters/madama/ear_f.png",
+			"parent": "head",
+			"at": [
+				6,
+				-24
+			],
+			"offset": [
+				-28,
+				-52
+			],
+			"z": 1
+		},
+		{
+			"name": "arm_f",
+			"texture": "res://assets/art/characters/madama/arm_f.png",
+			"parent": "body",
+			"at": [
+				14,
+				-48
+			],
+			"offset": [
+				-12,
+				-8
+			],
+			"z": 4
+		},
+		{
+			"name": "book",
+			"texture": "res://assets/art/characters/madama/book.png",
+			"parent": "arm_f",
+			"at": [
+				8,
+				16
+			],
+			"offset": [
+				-20,
+				-24
+			],
+			"z": 5
+		}
+	],
+	"eyes": {
+		"part": "head",
+		"list": [
+			[
+				10,
+				-14,
+				2.2
+			],
+			[
+				20,
+				-14,
+				1.9
+			]
+		],
+		"lid": [
+			170,
+			160,
+			180
+		]
+	},
+	"mouth": {
+		"part": "head",
+		"at": [
+			21,
+			-3
+		],
+		"w": 4.0,
+		"color": [
+			92,
+			46,
+			54
+		]
+	},
+	"anim": {
+		"breath": 0.025,
+		"sway": 0.02,
+		"head_tilt": 0.06,
+		"blink": [
+			2.0,
+			4.5
+		],
+		"look": 6.0,
+		"quirk": "read",
+		"greet": "shush",
+		"talk_bob": 2.0,
+		"tail": 0.18,
+		"ears": true
+	}
+}

@@ -1,0 +1,152 @@
+{
+	"id": "bruno",
+	"scale": 0.5,
+	"parts": [
+		{
+			"name": "spines",
+			"texture": "res://assets/art/characters/bruno/spines.png",
+			"parent": "body",
+			"at": [
+				-4,
+				-30
+			],
+			"offset": [
+				-92,
+				-156
+			],
+			"z": -2
+		},
+		{
+			"name": "body",
+			"texture": "res://assets/art/characters/bruno/body.png",
+			"parent": null,
+			"at": [
+				0,
+				0
+			],
+			"offset": [
+				-64,
+				-116
+			],
+			"z": 0
+		},
+		{
+			"name": "satchel",
+			"texture": "res://assets/art/characters/bruno/satchel.png",
+			"parent": "body",
+			"at": [
+				-14,
+				-18
+			],
+			"offset": [
+				-28,
+				-24
+			],
+			"z": 3
+		},
+		{
+			"name": "head",
+			"texture": "res://assets/art/characters/bruno/head.png",
+			"parent": "body",
+			"at": [
+				12,
+				-40
+			],
+			"offset": [
+				-28,
+				-60
+			],
+			"z": 2
+		},
+		{
+			"name": "hat",
+			"texture": "res://assets/art/characters/bruno/hat.png",
+			"parent": "head",
+			"at": [
+				2,
+				-20
+			],
+			"offset": [
+				-32,
+				-28
+			],
+			"z": 3
+		},
+		{
+			"name": "arm_f",
+			"texture": "res://assets/art/characters/bruno/arm_f.png",
+			"parent": "body",
+			"at": [
+				10,
+				-26
+			],
+			"offset": [
+				-10,
+				-8
+			],
+			"z": 4
+		},
+		{
+			"name": "arm_b",
+			"texture": "res://assets/art/characters/bruno/arm_b.png",
+			"parent": "body",
+			"at": [
+				-10,
+				-26
+			],
+			"offset": [
+				-10,
+				-8
+			],
+			"z": -1
+		}
+	],
+	"eyes": {
+		"part": "head",
+		"list": [
+			[
+				12,
+				-12,
+				2.4
+			],
+			[
+				20,
+				-12,
+				2.0
+			]
+		],
+		"lid": [
+			200,
+			170,
+			140
+		]
+	},
+	"mouth": {
+		"part": "head",
+		"at": [
+			24,
+			-1
+		],
+		"w": 4.5,
+		"color": [
+			92,
+			46,
+			54
+		]
+	},
+	"anim": {
+		"breath": 0.035,
+		"sway": 0.03,
+		"head_tilt": 0.06,
+		"blink": [
+			1.5,
+			4.0
+		],
+		"look": 5.0,
+		"quirk": "fidget",
+		"greet": "hop",
+		"talk_bob": 3.0,
+		"bristle": true,
+		"hat_spring": 0.6
+	}
+}

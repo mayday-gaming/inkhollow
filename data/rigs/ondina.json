@@ -1,0 +1,120 @@
+{
+	"id": "ondina",
+	"scale": 0.5,
+	"parts": [
+		{
+			"name": "legs",
+			"texture": "res://assets/art/characters/ondina/legs.png",
+			"parent": null,
+			"at": [
+				0,
+				0
+			],
+			"offset": [
+				-24,
+				-128
+			],
+			"z": -1
+		},
+		{
+			"name": "body",
+			"texture": "res://assets/art/characters/ondina/body.png",
+			"parent": "legs",
+			"at": [
+				0,
+				-60
+			],
+			"offset": [
+				-100,
+				-80
+			],
+			"z": 0
+		},
+		{
+			"name": "wing",
+			"texture": "res://assets/art/characters/ondina/wing.png",
+			"parent": "body",
+			"at": [
+				6,
+				-22
+			],
+			"offset": [
+				-92,
+				-16
+			],
+			"z": 2
+		},
+		{
+			"name": "neck",
+			"texture": "res://assets/art/characters/ondina/neck.png",
+			"parent": "body",
+			"at": [
+				18,
+				-24
+			],
+			"offset": [
+				-20,
+				-120
+			],
+			"z": 1
+		},
+		{
+			"name": "head",
+			"texture": "res://assets/art/characters/ondina/head.png",
+			"parent": "neck",
+			"at": [
+				6,
+				-56
+			],
+			"offset": [
+				-44,
+				-32
+			],
+			"z": 3
+		}
+	],
+	"eyes": {
+		"part": "head",
+		"list": [
+			[
+				8,
+				-3,
+				1.9
+			]
+		],
+		"lid": [
+			200,
+			208,
+			220
+		]
+	},
+	"mouth": {
+		"part": "head",
+		"at": [
+			24,
+			1
+		],
+		"w": 0.0,
+		"color": [
+			0,
+			0,
+			0
+		],
+		"beak": true
+	},
+	"anim": {
+		"breath": 0.02,
+		"sway": 0.015,
+		"head_tilt": 0.08,
+		"blink": [
+			3.0,
+			7.0
+		],
+		"look": 0.0,
+		"quirk": "preen",
+		"greet": "bow",
+		"talk_bob": 1.5,
+		"neck": 0.08,
+		"wing": 0.08
+	}
+}

@@ -7,6 +7,11 @@ Avventura 2D fiabesca a scorrimento laterale, in Godot 4.7 (GDScript, renderer C
 - **Web:** `godot --headless --export-release "Web" build/web/index.html`, poi
   `python3 tools/web_postprocess.py build/web` e servi la cartella con un server statico.
 - **Placeholder dipinti:** `python3 tools/gen_placeholders.py` rigenera `assets/art/` (seed fisso).
+- **Personaggi a parti:** `python3 tools/gen_puppets.py` ridisegna gli abitanti e Lumo a pezzi (corpo, testa,
+  braccia, orecchie, coda, cappello) con ombreggiatura a volume, e scrive `data/rigs/<id>.json` con perni,
+  gerarchia e profilo d'animazione. In gioco `src/world/puppet.gd` li anima: respiro, ciglia, sguardo,
+  orecchie, coda, cappello a molla, bocca a tempo con la voce, un vezzo personale e un saluto.
+- **Gioca online:** https://mayday-gaming.github.io/inkhollow/ (ramo `gh-pages`, build web già pronta).
 - **Audio segnaposto:** `python3 tools/gen_audio.py` sintetizza musica a strati, ambienti ed effetti
   (richiede numpy, scipy e ffmpeg con libvorbis). Ogni file si sostituisce con una registrazione vera.
 - **Playtest automatico:** `godot res://tools/playtest.tscn` gioca l'intero capitolo 1 (screenshot in

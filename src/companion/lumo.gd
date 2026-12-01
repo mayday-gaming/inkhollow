@@ -42,10 +42,25 @@ var _glow := 0.0
 var _performing := false
 
 var _rig: Node2D
-var _body: Sprite2D
-var _head: Sprite2D
+var _body: Node2D
+var _head: Node2D
 var _tail: Node2D
-var _legs: Array[Sprite2D] = []
+var _legs: Array[Node2D] = []
+var _tail_segs: Array[Node2D] = []
+var _ear_f: Node2D
+var _ear_b: Node2D
+var _face: Node2D
+var _blink := 0.0
+var _blink_t := 2.5
+var _ear_kick := 0.0
+var _ear_t := 3.0
+var _which_ear := 0
+
+## Parte della marionetta: un perno con la texture già allineata (vedi gen_puppets.py).
+const PART_OFFSETS := {
+	"body": Vector2(-64, -36), "head": Vector2(-34, -36), "ear_b": Vector2(-16, -40), "ear_f": Vector2(-16, -40),
+	"tail1": Vector2(-68, -28), "tail2": Vector2(-68, -28), "tail3": Vector2(-68, -28), "leg": Vector2(-10, -2),
+}
 var _lantern: Node2D
 var _light: PointLight2D
 var _bubble: PanelContainer
@@ -74,44 +89,48 @@ func _build() -> void:
 	rim.shader = load("res://assets/shaders/rim_light.gdshader")
 	var back := Color(0.78, 0.72, 0.72)
 	for i in 4:
-		var leg := Sprite2D.new()
-		leg.texture = load(ART + "leg.png")
-		leg.scale = Vector2.ONE * 0.5
-		leg.offset = Vector2(0, 18)
+		var leg := _part("leg", rim)
 		leg.position = Vector2(16.0 if i < 2 else -16.0, -21.0)
 		leg.z_index = -1 if i % 2 == 1 else 1
 		if i % 2 == 1:
 			leg.modulate = back
-		leg.material = rim
 		_rig.add_child(leg)
 		_legs.append(leg)
+	# Coda in tre segmenti: ognuno segue il precedente con un po' di ritardo.
 	_tail = Node2D.new()
 	_tail.position = Vector2(-26, -36)
 	_rig.add_child(_tail)
-	var tail_spr := Sprite2D.new()
-	tail_spr.texture = load(ART + "tail.png")
-	tail_spr.scale = Vector2.ONE * 0.5
-	tail_spr.flip_h = true
-	tail_spr.position = Vector2(-36, 0)
-	tail_spr.material = rim
-	_tail.add_child(tail_spr)
+	var parent: Node2D = _tail
+	for i in 3:
+		var seg := _part("tail%d" % (i + 1), rim)
+		seg.position = Vector2.ZERO if i == 0 else Vector2(-18, 0)
+		seg.z_index = -1
+		parent.add_child(seg)
+		_tail_segs.append(seg)
+		parent = seg
 	_lantern = preload("res://src/companion/lantern.gd").new()
-	_lantern.position = Vector2(-70, 10)
-	_tail.add_child(_lantern)
-	_body = Sprite2D.new()
-	_body.texture = load(ART + "body.png")
-	_body.scale = Vector2.ONE * 0.5
+	_lantern.position = Vector2(-18, 6)
+	parent.add_child(_lantern)
+	_body = _part("body", rim)
 	_body.position = Vector2(0, -30)
-	_body.material = rim
 	_rig.add_child(_body)
-	_head = Sprite2D.new()
-	_head.texture = load(ART + "head.png")
-	_head.scale = Vector2.ONE * 0.5
-	_head.position = Vector2(30, -46)
-	_head.offset = Vector2(-6, -6)
+	_head = Node2D.new()
+	_head.position = Vector2(26, -46)
 	_head.z_index = 2
-	_head.material = rim
 	_rig.add_child(_head)
+	_ear_b = _part("ear_b", rim)
+	_ear_b.position = Vector2(-6, -12)
+	_ear_b.z_index = -1
+	_head.add_child(_ear_b)
+	var head_spr := _part("head", rim)
+	_head.add_child(head_spr)
+	_ear_f = _part("ear_f", rim)
+	_ear_f.position = Vector2(4, -13)
+	_ear_f.z_index = 1
+	_head.add_child(_ear_f)
+	_face = Node2D.new()
+	_head.add_child(_face)
+	_face.draw.connect(_draw_face)
 
 	_light = PointLight2D.new()
 	_light.texture = load("res://assets/art/fx/glow.png")
@@ -142,6 +161,36 @@ func _build() -> void:
 
 
 # ------------------------------------------------------------------ stato ---
+
+func _part(n: String, mat: Material) -> Node2D:
+	var pivot := Node2D.new()
+	var spr := Sprite2D.new()
+	spr.texture = load(ART + n + ".png")
+	spr.centered = false
+	spr.offset = PART_OFFSETS[n]
+	spr.scale = Vector2.ONE * 0.5
+	spr.material = mat
+	pivot.add_child(spr)
+	return pivot
+
+
+func _draw_face() -> void:
+	var c := Vector2(13, -4)
+	var closed := _blink > 0.0 or anim in ["sleep", "wag", "glow"] or (_sit > 0.8 and anim == "sit" and fmod(_time, 7.0) < 2.5)
+	if closed:
+		_face.draw_arc(c + Vector2(0, 0.4), 2.6, 0.25, PI - 0.25, 8, Color(0.18, 0.1, 0.1), 1.1)
+		return
+	var look := Vector2(0.5, 0.0)
+	if anim == "sniff":
+		look = Vector2(0.6, 0.8)
+	elif anim == "alert":
+		look = Vector2(1.0, -0.6)
+	var p := c + look * 0.8
+	_face.draw_set_transform(p, 0.0, Vector2(1.0, 1.18))
+	_face.draw_circle(Vector2.ZERO, 2.5, Color(0.13, 0.09, 0.1))
+	_face.draw_circle(Vector2(0.5, -1.1), 0.85, Color(1, 1, 1, 0.95))
+	_face.draw_set_transform(Vector2.ZERO)
+
 
 func join() -> void:
 	state = State.FOLLOW
@@ -508,6 +557,41 @@ func _process(delta: float) -> void:
 	for i in 4:
 		_legs[i].rotation = lerp_angle(_legs[i].rotation, legs[i], 1.0 - exp(-20.0 * delta))
 	_rig.scale.x = move_toward(_rig.scale.x, facing, delta * 8.0)
+	# Respiro, ciglia, orecchie e coda a catena.
+	var breathe := sin(_time * (2.4 if not moving else 5.0)) * 0.025
+	_body.scale = Vector2(1.0 - breathe * 0.4, 1.0 + breathe)
+	_blink_t -= delta
+	if _blink_t <= 0.0:
+		_blink = 1.0
+		_blink_t = randf_range(2.0, 5.0) if randf() > 0.2 else 0.25
+	_blink = maxf(_blink - delta / 0.13, 0.0)
+	_ear_t -= delta
+	if _ear_t <= 0.0:
+		_ear_t = randf_range(2.0, 5.5)
+		_ear_kick = 1.0
+		_which_ear = randi() % 2
+	_ear_kick = maxf(_ear_kick - delta * 3.5, 0.0)
+	var flick := -sin(_ear_kick * PI * 3.0) * 0.4 * _ear_kick
+	var ears_back := 0.0
+	if moving:
+		ears_back = 0.25
+	if anim == "alert":
+		ears_back = -0.2
+	elif anim == "hide":
+		ears_back = 0.6
+	elif anim == "sleep":
+		ears_back = 0.5
+	var ek := 1.0 - exp(-18.0 * delta)
+	_ear_f.rotation = lerp_angle(_ear_f.rotation, ears_back + (flick if _which_ear == 0 else 0.0), ek)
+	_ear_b.rotation = lerp_angle(_ear_b.rotation, ears_back * 0.8 + (flick if _which_ear == 1 else 0.0), ek)
+	var wag_amp := 0.45 if anim == "wag" else (0.16 if moving else 0.1)
+	var wag_speed := 14.0 if anim == "wag" else (7.0 if moving else 2.2)
+	for i in _tail_segs.size():
+		if i == 0:
+			continue
+		var target := sin(_time * wag_speed - float(i) * 0.9) * wag_amp * (0.6 + 0.3 * i)
+		_tail_segs[i].rotation = lerp_angle(_tail_segs[i].rotation, target, 1.0 - exp(-12.0 * delta))
+	_face.queue_redraw()
 
 	_bubble_t -= delta
 	_bubble.modulate.a = clampf(_bubble_t * 3.0, 0.0, 1.0)
