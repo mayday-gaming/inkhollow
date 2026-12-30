@@ -1,49 +1,61 @@
+<div align="center">
+
+<a href="https://mayday-gaming.github.io/inkhollow/"><img src="docs/cover.jpg" alt="Title screen: Inkhollow, le pagine perdute, over a painted forest with a floating castle at dusk" width="860"></a>
+
 # Inkhollow — le pagine perdute
 
-Avventura 2D fiabesca a scorrimento laterale, in Godot 4.7 (GDScript, renderer Compatibility).
+**A fairy-tale 2D side-scrolling adventure. Find the pages torn from the Great Book.**
 
-## Avvio
-- **Editor:** apri `project.godot` con Godot 4.7.x e premi F5.
-- **Web:** `godot --headless --export-release "Web" build/web/index.html`, poi
-  `python3 tools/web_postprocess.py build/web` e servi la cartella con un server statico.
-- **Placeholder dipinti:** `python3 tools/gen_placeholders.py` rigenera `assets/art/` (seed fisso).
-- **Personaggi a parti:** `python3 tools/gen_puppets.py` ridisegna gli abitanti e Lumo a pezzi (corpo, testa,
-  braccia, orecchie, coda, cappello) con ombreggiatura a volume, e scrive `data/rigs/<id>.json` con perni,
-  gerarchia e profilo d'animazione. In gioco `src/world/puppet.gd` li anima: respiro, ciglia, sguardo,
-  orecchie, coda, cappello a molla, bocca a tempo con la voce, un vezzo personale e un saluto.
-- **Gioca online:** https://mayday-gaming.github.io/inkhollow/ (ramo `gh-pages`, build web già pronta).
-- **Audio segnaposto:** `python3 tools/gen_audio.py` sintetizza musica a strati, ambienti ed effetti
-  (richiede numpy, scipy e ffmpeg con libvorbis). Ogni file si sostituisce con una registrazione vera.
-- **Playtest automatico:** `godot res://tools/playtest.tscn` gioca l'intero capitolo 1 (screenshot in
-  /tmp/shots); `godot res://tools/playtest_ch2.tscn` gioca il ritorno al Borgo e tutto il capitolo 2
-  (screenshot in /tmp/shots2); `godot res://tools/playtest_prologue.tscn` fotografa il prologo.
+[![Play in your browser](https://img.shields.io/badge/▶_play-in_your_browser-8a6aa8?style=for-the-badge)](https://mayday-gaming.github.io/inkhollow/)
 
-## Storia e capitoli
-La trama completa è in `docs/trama.md`. Ogni capitolo si chiude riportando la pagina ritrovata al
-Grande Libro nel Borgo di Fungaia, il villaggio-centro: lì il mondo si ricolora e si apre la strada
-del capitolo successivo. Giocabili: capitolo 1 (Primalba) e capitolo 2 (Il lago che ricordava).
-La mappa nel menu di pausa è un libro illustrato: dai luoghi già visitati si viaggia con "Vai".
+![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-3f8f88) ![engine: Godot 4.7](https://img.shields.io/badge/engine-Godot_4.7-555) ![language: Italian](https://img.shields.io/badge/language-Italian-555)
 
-## Struttura
-- `assets/` solo file sostituibili (arte, font, shader, audio). Un PNG con lo stesso nome li rimpiazza.
-- `data/` contenuti in JSON: aree, configurazione di movimento e camera, testi.
-- `src/autoload/` Data, Settings, InputHub, GameState, SaveSystem, TimeOfDay, Weather, FxPool,
-  AudioDirector, SceneRouter.
-- `src/player/` controller, rig a ossa (Skeleton2D), sciarpa Verlet.
-- `src/camera/` LivingCamera, zone di camera, letterbox.
-- `src/world/` costruttore d'area, parallasse, oggetti del livello.
-- `src/creatures/` creature (Nebbioline, timide, solo con la nebbia).
-- `src/surprises/` sorprese scritte a mano e i 10 eventi del Direttore delle sorprese.
-- `src/narrative/`, `src/cinema/`, `src/companion/`: condizioni, motore delle cutscene (prologo
-  compreso), Lumo.
-- `data/cutscenes/`, `data/dialogues/`, `data/narrator/`, `data/quests/`, `data/companion/`,
-  `data/surprises.json`, `data/characters.json`: storia, dialoghi, narratore, quest, battute,
-  sorprese. Si estendono senza toccare il codice.
-- `src/ui/` copertina, pausa, comandi touch, titoli dei luoghi.
+</div>
 
-## Comandi
-Frecce/A-D cammina · Shift corri · Spazio salta (tieni premuto per saltare più in alto) ·
-Su arrampicati · Giù mentre corri: scivolata · Salto tenuto premuto in aria col vento: planata ·
-E interagisci (parla, accendi, accarezza Lumo) · Q chiama Lumo · R suona l'ocarina (dal capitolo 2) · Esc pausa (con Imprese, Opzioni e
-Laboratorio per scegliere ora, meteo e tappa del capitolo). Tenere premuto Esc salta una cutscene. Gamepad: stick spinto a fondo per correre. Touch: tieni
-premuta una freccia per correre.
+Every chapter ends by bringing a found page back to the Great Book in the village of Fungaia, the hub of the world: there the world takes its colour back and the road to the next chapter opens.
+
+Playable now: the prologue, chapter 1 (*Primalba*) and chapter 2 (*Il lago che ricordava*).
+
+## Features
+
+- Lumo, a companion who follows you and reacts
+- A living world with time of day, weather and shy creatures that only come out in the fog
+- Hand-written surprises and a surprise director with ten events
+- Villagers animated as puppets: breathing, blinking, looking, ears, tails, springy hats and lip sync
+- An animated storybook prologue, cutscenes and a narrator
+- A pause map drawn as an illustrated book: travel to places you have already visited
+- Running, high jumps, climbing, slides, gliding on the wind and an ocarina
+
+## Controls
+
+Arrows / `A` `D` walk · `Shift` run · `Space` jump (hold to jump higher) · Up to climb · Down while running
+to slide · hold jump in the wind to glide · `E` interact (talk, light, pet Lumo) · `Q` call Lumo · `R` play the
+ocarina (from chapter 2) · `Esc` pause (hold to skip a cutscene). Gamepad and touch are supported.
+
+## Run it locally
+
+- **Editor:** open `project.godot` with Godot 4.7.x and press F5.
+- **Web:** `godot --headless --export-release "Web" build/web/index.html`, then
+  `python3 tools/web_postprocess.py build/web` and serve the folder with a static server.
+- **Automatic playtests:** `godot res://tools/playtest.tscn` plays all of chapter 1; `playtest_ch2.tscn` plays chapter 2.
+
+The web build is published from the `gh-pages` branch.
+
+## Built with
+
+- [Godot](https://godotengine.org) 4.7, GDScript, Compatibility renderer
+- Content in JSON (`data/`): areas, cutscenes, dialogues, quests
+- Python tools that generate placeholder art, puppet rigs and audio
+
+## Changelog and authors
+
+- What changed in each version: [CHANGELOG.md](CHANGELOG.md)
+- Who made what, and the work by others it uses: [AUTHORS.md](AUTHORS.md)
+
+---
+
+<div align="center">
+
+<sub>Part of <a href="https://mayday-gaming.github.io/"><b>Mayday Gaming</b></a>, hand-made games that run in the browser · made by <a href="https://github.com/its-me-mayday">Luca Maggio</a></sub>
+
+</div>
